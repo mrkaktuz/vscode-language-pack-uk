@@ -155,6 +155,18 @@
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="editorView.bracketGuidesUnsupported">
+        <source xml:lang="en">The installed @vscode/editor-view package does not support bracket-pair guides. Update the package to use GPU rendering with bracket-pair guides. Using DOM rendering instead.</source>
+        <target>Встановлений пакет @vscode/editor-view не підтримує направляючі для пар дужок. Оновіть пакет, щоб використовувати рендеринг на GPU з направляючими для пар дужок. Використовується рендеринг DOM замість цього.</target>
+      </trans-unit>
+      <trans-unit id="editorView.verticalLayoutUnsupported">
+        <source xml:lang="en">The installed @vscode/editor-view package does not support view zones or editor padding. Update the package to use GPU rendering with them. Using DOM rendering instead.</source>
+        <target>Встановлений пакет @vscode/editor-view не підтримує зони перегляду або відступи редактора. Оновіть пакет, щоб використовувати GPU-рендеринг з ними. Використовується рендеринг DOM замість цього.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/editor/browser/widget/codeEditor/codeEditorWidget" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="cursors.findAndReplaceLink">
@@ -516,6 +528,10 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
         <source xml:lang="en">The probability (from 0 to 1) that a computed diff is checked for correctness and the result is reported in telemetry.</source>
         <target>Ймовірність (від 0 до 1), що обчислений диф перевіряється на правильність, а результат повідомляється в телеметрії.</target>
       </trans-unit>
+      <trans-unit id="editor.dirtyDiff.useDiffPackage">
+        <source xml:lang="en">Controls whether Format Modified Lines finds the modified lines with the @vscode/diff package instead of the legacy diff algorithm.</source>
+        <target>Контролює, чи знаходить Format Modified Lines змінені рядки за допомогою пакету @vscode/diff замість застарілого алгоритму порівняння.</target>
+      </trans-unit>
       <trans-unit id="editor.experimental.asyncTokenization">
         <source xml:lang="en">Controls whether the tokenization should happen asynchronously on a web worker.</source>
         <target>Контролює, чи має токенізація відбуватися асинхронно на веб-робітнику.</target>
@@ -527,6 +543,26 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
       <trans-unit id="editor.experimental.asyncTokenizationVerification">
         <source xml:lang="en">Controls whether async tokenization should be verified against legacy background tokenization. Might slow down tokenization. For debugging only.</source>
         <target>Контролює, чи слід перевіряти асинхронну токенізацію на відповідність застарілій фоновій токенізації. Може сповільнити токенізацію. Тільки для налагодження.</target>
+      </trans-unit>
+      <trans-unit id="editor.experimental.editorViewGlyphCache">
+        <source xml:lang="en">Controls how the renderer of `#editor.experimentalGpuAcceleration#` `editorView` caches text.</source>
+        <target>Контролює, як рендерер `#editor.experimentalGpuAcceleration#` `editorView` кешує текст.</target>
+      </trans-unit>
+      <trans-unit id="editor.experimental.editorViewGlyphCache.characters">
+        <source xml:lang="en">Rasterize each character of ASCII text in a monospace font once per subpixel position, and place it in its cell.</source>
+        <target>Растеризуйте кожен символ ASCII тексту в моноширинному шрифті один раз на кожну підпіксельну позицію та розмістіть його в його клітинці.</target>
+      </trans-unit>
+      <trans-unit id="editor.experimental.editorViewGlyphCache.runs">
+        <source xml:lang="en">Rasterize each token's text as one image.</source>
+        <target>Растеризуйте текст кожного токена як одне зображення.</target>
+      </trans-unit>
+      <trans-unit id="editor.experimental.editorViewIncrementalRendering">
+        <source xml:lang="en">Controls whether the renderer of `#editor.experimentalGpuAcceleration#` `editorView` keeps its pixels between frames and redraws only what changed. When off, it redraws every frame in full.</source>
+        <target>Контролює, чи рендерер `#editor.experimentalGpuAcceleration#` `editorView` зберігає свої пікселі між кадрами та перерисовує лише те, що змінилося. Коли вимкнено, він перерисовує кожен кадр повністю.</target>
+      </trans-unit>
+      <trans-unit id="editor.experimental.editorViewOverscan">
+        <source xml:lang="en">Controls whether the renderer of `#editor.experimentalGpuAcceleration#` `editorView` draws beyond the visible part of the editor, so that scrolling moves its picture instead of drawing it again. It applies at whole-number display scales, with `#editor.experimental.editorViewIncrementalRendering#`.</source>
+        <target>Контролює, чи рендерер `#editor.experimentalGpuAcceleration#` `editorView` малює за межами видимої частини редактора, так що прокрутка переміщує його зображення замість того, щоб малювати його знову. Це застосовується при цілочисельних масштабах відображення, з `#editor.experimental.editorViewIncrementalRendering#`.</target>
       </trans-unit>
       <trans-unit id="editor.experimental.preferTreeSitter.css">
         <source xml:lang="en">Controls whether tree sitter parsing should be turned on for css. This will take precedence over `#editor.experimental.treeSitterTelemetry#` for css.</source>
@@ -547,6 +583,14 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
       <trans-unit id="editor.experimental.treeSitterTelemetry">
         <source xml:lang="en">Controls whether tree sitter parsing should be turned on and telemetry collected. Setting `#editor.experimental.preferTreeSitter#` for specific languages will take precedence.</source>
         <target>Контролює, чи має бути увімкнено парсинг tree sitter та зібрано телеметрію. Налаштування `#editor.experimental.preferTreeSitter#` для конкретних мов матиме пріоритет.</target>
+      </trans-unit>
+      <trans-unit id="editor.minimalEdits.useDiffPackage">
+        <source xml:lang="en">Controls whether formatting and other edits are reduced to minimal changes with the @vscode/diff package instead of the legacy character diff.</source>
+        <target>Контролює, чи форматування та інші зміни зводяться до мінімальних змін за допомогою пакету @vscode/diff замість застарілого символного порівняння.</target>
+      </trans-unit>
+      <trans-unit id="editor.textMateWebAssembly">
+        <source xml:lang="en">Controls whether TextMate grammars are tokenized by the WebAssembly build of the Rust port of vscode-textmate instead of its JavaScript implementation. Requires a window reload.</source>
+        <target>Контролює, чи граматики TextMate токенізуються за допомогою WebAssembly збірки Rust порту vscode-textmate замість його реалізації на JavaScript. Потрібне перезавантаження вікна.</target>
       </trans-unit>
       <trans-unit id="editorConfigurationTitle">
         <source xml:lang="en">Editor</source>
@@ -599,6 +643,10 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
       <trans-unit id="maxTokenizationLineLength">
         <source xml:lang="en">Lines above this length will not be tokenized for performance reasons</source>
         <target>Рядки, що перевищують цю довжину, не будуть токенізовані з причин продуктивності</target>
+      </trans-unit>
+      <trans-unit id="multiDiffEditor.syncSplitView">
+        <source xml:lang="en">Controls whether resizing the split between the original and modified side of one file in a multi diff editor resizes all files.</source>
+        <target>Контролює, чи зміна розміру розділу між оригінальною та зміненою стороною одного файлу в редакторі багатофайлових відмінностей змінює розмір усіх файлів.</target>
       </trans-unit>
       <trans-unit id="renderGutterMenu">
         <source xml:lang="en">When enabled, the diff editor shows a special gutter for revert and stage actions.</source>
@@ -1364,6 +1412,10 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
         <source xml:lang="en">Controls whether to use the experimental GPU acceleration to render the editor.</source>
         <target>Контролює, чи використовувати експериментальне прискорення GPU для рендерингу редактора.</target>
       </trans-unit>
+      <trans-unit id="experimentalGpuAcceleration.editorView">
+        <source xml:lang="en">Use the experimental @vscode/editor-view (Rust/WASM) GPU renderer when the application includes it, and DOM-based rendering otherwise.</source>
+        <target>Використовуйте експериментальний @vscode/editor-view (Rust/WASM) GPU рендерер, коли додаток його включає, а в іншому випадку - рендеринг на основі DOM.</target>
+      </trans-unit>
       <trans-unit id="experimentalGpuAcceleration.off">
         <source xml:lang="en">Use regular DOM-based rendering.</source>
         <target>Використовуйте звичайне рендеринг на основі DOM.</target>
@@ -1548,9 +1600,9 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
         <source xml:lang="en">Hover is enabled.</source>
         <target>Наведення ввімкнено.</target>
       </trans-unit>
-      <trans-unit id="hover.enabled.onKeyboardModifier">
-        <source xml:lang="en">Hover is shown when holding `{0}` or `Alt` (the opposite modifier of `#editor.multiCursorModifier#`)</source>
-        <target>Ховер відображається при утримуванні `{0}` або `Alt` (протилежний модифікатор до `#editor.multiCursorModifier#`)</target>
+      <trans-unit id="hover.enabled.onKeyboardModifiers">
+        <source xml:lang="en">Hover is shown when holding `{0}` or `{1}` (the opposite modifier of `#editor.multiCursorModifier#`)</source>
+        <target>Підказка відображається при утримуванні `{0}` або `{1}` (протилежний модифікатор `#editor.multiCursorModifier#`)</target>
       </trans-unit>
       <trans-unit id="hover.hidingDelay">
         <source xml:lang="en">Controls the delay in milliseconds after which the hover is hidden. Requires `#editor.hover.sticky#` to be enabled.</source>
@@ -2236,6 +2288,10 @@ Variables 3 and 5 will be "no lines changed", "1 line changed" or "X lines chang
         <source xml:lang="en">Controls whether to preview the suggestion outcome in the editor.</source>
         <target>Контролює, чи потрібно попередньо переглядати результат пропозиції в редакторі.</target>
       </trans-unit>
+      <trans-unit id="suggest.reopenOnDelete">
+        <source xml:lang="en">Controls whether Backspace shows suggestions again after they closed because nothing matched what was typed, and keeps them open when it deletes back to a trigger character.</source>
+        <target>Контролює, чи показувати пропозиції знову після їх закриття, якщо нічого не відповідало введеному, і тримає їх відкритими, коли видаляє до тригерного символу.</target>
+      </trans-unit>
       <trans-unit id="suggest.selectionMode">
         <source xml:lang="en">Controls whether a suggestion is selected when the widget shows. Note that this only applies to automatically triggered suggestions ({0} and {1}) and that a suggestion is always selected when explicitly invoked, e.g via `Ctrl+Space`.</source>
         <target>Контролює, чи вибрано пропозицію, коли віджет відображається. Зверніть увагу, що це стосується лише автоматично викликаних пропозицій ({0} та {1}), і що пропозиція завжди вибирається, коли її явно викликано, наприклад, через `Ctrl+Space`.</target>
@@ -2642,6 +2698,10 @@ char* str="hello\n
       <trans-unit id="editorGutter">
         <source xml:lang="en">Background color of the editor gutter. The gutter contains the glyph margins and the line numbers.</source>
         <target>Колір фону панелі редактора. Панель містить поля гліфів та номери рядків.</target>
+      </trans-unit>
+      <trans-unit id="editorGutter.foldingControlForeground">
+        <source xml:lang="en">Color of the folding control in the editor gutter.</source>
+        <target>Колір згинального елемента в панелі редактора.</target>
       </trans-unit>
       <trans-unit id="editorIndentGuides">
         <source xml:lang="en">Color of the editor indentation guides.</source>

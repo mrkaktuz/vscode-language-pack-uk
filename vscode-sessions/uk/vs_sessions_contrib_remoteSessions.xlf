@@ -103,8 +103,8 @@
         <target>Надайте посилання на сесію та непорожнє повідомлення не більше {0} символів.</target>
       </trans-unit>
       <trans-unit id="remoteMessage.limit">
-        <source xml:lang="en">Remote message limit reached ({0} requests per window).</source>
-        <target>Досягнуто ліміту віддалених повідомлень ({0} запитів за вікно).</target>
+        <source xml:lang="en">Remote message limit reached: this session has sent {0} of {1} messages in the last {2} minutes. Retry after {3} seconds, or turn off {4} in settings.</source>
+        <target>Досягнуто ліміту віддалених повідомлень: ця сесія надіслала {0} з {1} повідомлень за останні {2} хвилин. Спробуйте ще раз через {3} секунд, або вимкніть {4} у налаштуваннях.</target>
       </trans-unit>
       <trans-unit id="remoteMessage.missingChat">
         <source xml:lang="en">The exact target chat no longer exists on its agent host.</source>
@@ -113,6 +113,10 @@
       <trans-unit id="remoteMessage.noOrigin">
         <source xml:lang="en">This session has no saved remote-session origin.</source>
         <target>Ця сесія не має збереженого походження віддаленої сесії.</target>
+      </trans-unit>
+      <trans-unit id="remoteMessage.pendingLimit">
+        <source xml:lang="en">Remote message limit reached: this session has sent {0} of {1} messages in the last {2} minutes, with {3} more in progress. Wait for a send to finish, or turn off {4} in settings.</source>
+        <target>Досягнуто ліміту повідомлень для віддаленого доступу: ця сесія надіслала {0} з {1} повідомлень за останні {2} хвилин, з {3} ще в процесі. Зачекайте, поки відправка завершиться, або вимкніть {4} у налаштуваннях.</target>
       </trans-unit>
       <trans-unit id="remoteMessage.preparationTimeout">
         <source xml:lang="en">Timed out preparing the remote message.</source>
@@ -146,6 +150,14 @@
   </file>
   <file original="src/vs/sessions/contrib/remoteSessions/browser/remoteSessionService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="remoteSessions.ambiguousTrustFolder">
+        <source xml:lang="en">Workspace Trust cannot identify this remote folder unambiguously.</source>
+        <target>Workspace Trust не може однозначно ідентифікувати цю віддалену папку.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.autopilotDefault">
+        <source xml:lang="en">{0} sessions on {1} start in {2} mode, which is only available when the creating chat uses it.</source>
+        <target>{0} сесій на {1} починаються в {2} режимі, який доступний лише тоді, коли створений чат його використовує.</target>
+      </trans-unit>
       <trans-unit id="remoteSessions.changedRetry">
         <source xml:lang="en">A remote session creation request cannot be retried with different arguments.</source>
         <target>Запит на створення віддаленої сесії не може бути повторно виконаний з іншими аргументами.</target>
@@ -157,6 +169,10 @@
       <trans-unit id="remoteSessions.connectionUnavailable">
         <source xml:lang="en">The host connection is not available.</source>
         <target>З'єднання з хостом недоступне.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.contextSizeLocked">
+        <source xml:lang="en">Context size is locked for model {0}.</source>
+        <target>Розмір контексту заблоковано для моделі {0}.</target>
       </trans-unit>
       <trans-unit id="remoteSessions.creationLimit">
         <source xml:lang="en">Remote session creation limit reached ({0} requests per window).</source>
@@ -182,13 +198,69 @@
         <source xml:lang="en">The host is not available in this Agents window.</source>
         <target>Хост недоступний у цьому вікні Агентів.</target>
       </trans-unit>
+      <trans-unit id="remoteSessions.invalidSavedModelOptions">
+        <source xml:lang="en">Saved options for model {0} must contain only JSON primitive values.</source>
+        <target>Збережені параметри для моделі {0} повинні містити лише примітивні значення JSON.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.modeNotConfigurable">
+        <source xml:lang="en">Mode {0} is not available for {1} on {2}; the agent's default behavior is used.</source>
+        <target>Режим {0} недоступний для {1} на {2}; використовується поведінка за замовчуванням агента.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.modeNotInherited">
+        <source xml:lang="en">Mode {0} is not available for {1} on {2}; {3} is used.</source>
+        <target>Режим {0} недоступний для {1} на {2}; використовується {3}.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.modelOptionsUnsupported">
+        <source xml:lang="en">The host cannot apply a reasoning effort or context tier to a new session.</source>
+        <target>Господар не може застосувати зусилля розумування або рівень контексту до нової сесії.</target>
+      </trans-unit>
       <trans-unit id="remoteSessions.noMatchingHost">
         <source xml:lang="en">No connected remote agent host matches this request. {0}</source>
         <target>Не знайдено жодного підключеного хоста віддаленого агента, який відповідає цьому запиту. {0}</target>
       </trans-unit>
+      <trans-unit id="remoteSessions.noReasoningEffort">
+        <source xml:lang="en">Model {0} has no reasoning effort option.</source>
+        <target>Модель {0} не має опції зусилля розумування.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.permissionNotConfigurable">
+        <source xml:lang="en">Permission {0} is not available for {1} on {2}; the agent's default behavior is used.</source>
+        <target>Дозвіл {0} недоступний для {1} на {2}; використовується поведінка за замовчуванням агента.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.permissionNotInherited">
+        <source xml:lang="en">Permission {0} is not available for {1} on {2}; {3} is used.</source>
+        <target>Дозвіл {0} недоступний для {1} на {2}; використовується {3}.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.permissionUnknown">
+        <source xml:lang="en">The creating chat's permissions could not be read; {0} is used.</source>
+        <target>Не вдалося прочитати дозволи на створення чату; використовується {0}.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.reasoningEffortLocked">
+        <source xml:lang="en">Reasoning effort is locked for model {0}.</source>
+        <target>Зусилля на міркування заблоковано для моделі {0}.</target>
+      </trans-unit>
       <trans-unit id="remoteSessions.recursionLimit">
         <source xml:lang="en">Remote session recursion limit reached (maximum depth {0}).</source>
         <target>Досягнуто межі рекурсії віддаленої сесії (максимальна глибина {0}).</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.singleContextWindow">
+        <source xml:lang="en">Model {0} has a single context window, so a context tier does not apply.</source>
+        <target>Модель {0} має одне вікно контексту, тому рівень контексту не застосовується.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.thisComputer">
+        <source xml:lang="en">This Computer</source>
+        <target>Цей комп'ютер</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.trustFolder">
+        <source xml:lang="en">An agent session will be able to read files, run commands, and make changes in this folder.</source>
+        <target>Сесія агента зможе читати файли, виконувати команди та вносити зміни в цю папку.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.unsupportedContextTier">
+        <source xml:lang="en">Model {0} does not support context tier {1}.</source>
+        <target>Модель {0} не підтримує контекстний рівень {1}.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.unsupportedReasoningEffort">
+        <source xml:lang="en">Model {0} does not support reasoning effort {1}. Use one of: {2}.</source>
+        <target>Модель {0} не підтримує зусилля міркування {1}. Використовуйте одне з: {2}.</target>
       </trans-unit>
       <trans-unit id="remoteSessions.unsupportedWorkspace">
         <source xml:lang="en">No agent supports the requested workspace and isolation with an available model or Auto fallback.</source>
@@ -215,8 +287,8 @@
         <target>Робоча область не є каталогом.</target>
       </trans-unit>
       <trans-unit id="remoteSessions.workspaceNotTrusted">
-        <source xml:lang="en">The workspace is not trusted. Trust it before starting an unattended session.</source>
-        <target>Робоча область не є довіреною. Довірте її перед початком сеансу без нагляду.</target>
+        <source xml:lang="en">The remote session was not created because the folder on {0} was not trusted.</source>
+        <target>Віддалену сесію не було створено, оскільки папка на {0} не була довіреною.</target>
       </trans-unit>
       <trans-unit id="remoteSessions.workspaceRequired">
         <source xml:lang="en">The host does not support workspace-less sessions.</source>
@@ -262,21 +334,33 @@
   </file>
   <file original="src/vs/sessions/contrib/remoteSessions/browser/remoteSessionTools" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="remoteSessions.create.automaticHost">
-        <source xml:lang="en">a matching remote host</source>
-        <target>відповідний віддалений хост</target>
-      </trans-unit>
       <trans-unit id="remoteSessions.create.baseBranch">
         <source xml:lang="en">Worktree base branch: {0}</source>
         <target>Гілка бази робочого дерева: {0}</target>
       </trans-unit>
-      <trans-unit id="remoteSessions.create.confirmation">
-        <source xml:lang="en">Start this task on {0}? The host is selected from your connected remote agent hosts using the requested resources and current workload. The new session can send messages back to this chat.</source>
-        <target>Почати це завдання на {0}? Хост обирається з ваших підключених віддалених агентів, використовуючи запитані ресурси та поточне навантаження. Нова сесія може надсилати повідомлення назад у цей чат.</target>
+      <trans-unit id="remoteSessions.create.confirmationAutomatic">
+        <source xml:lang="en">Start this task on a matching remote host? The host is selected from your connected remote agent hosts using the requested resources and current workload. The new session can send messages back to this chat.</source>
+        <target>Розпочати це завдання на відповідному віддаленому хості? Хост обирається з ваших підключених віддалених агентів, використовуючи запитані ресурси та поточне навантаження. Нова сесія може надсилати повідомлення назад у цей чат.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.confirmationContainer">
+        <source xml:lang="en">Start this task in {0} on {1}? The new session can send messages back to this chat.</source>
+        <target>Розпочати це завдання в {0} на {1}? Нова сесія може надсилати повідомлення назад у цей чат.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.confirmationHost">
+        <source xml:lang="en">Start this task on {0}? The new session can send messages back to this chat.</source>
+        <target>Почати це завдання на {0}? Нова сесія може надсилати повідомлення назад у цей чат.</target>
       </trans-unit>
       <trans-unit id="remoteSessions.create.confirmationTitle">
         <source xml:lang="en">Create Remote Session?</source>
         <target>Створити віддалену сесію?</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.contextWindow">
+        <source xml:lang="en">Context window: {0}</source>
+        <target>Вікно контексту: {0}</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.defaultContext">
+        <source xml:lang="en">Default</source>
+        <target>За замовчуванням</target>
       </trans-unit>
       <trans-unit id="remoteSessions.create.description">
         <source xml:lang="en">Delegate work to a matching remote agent host</source>
@@ -289,6 +373,10 @@
       <trans-unit id="remoteSessions.create.invocation">
         <source xml:lang="en">Creating remote session</source>
         <target>Створення віддаленої сесії</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.longContext">
+        <source xml:lang="en">Long context</source>
+        <target>Довгий контекст</target>
       </trans-unit>
       <trans-unit id="remoteSessions.create.missingContext">
         <source xml:lang="en">Remote session creation requires an originating session.</source>
@@ -306,6 +394,10 @@
         <source xml:lang="en">Created remote session</source>
         <target>Створено віддалену сесію</target>
       </trans-unit>
+      <trans-unit id="remoteSessions.create.reasoningEffort">
+        <source xml:lang="en">Reasoning effort: {0}</source>
+        <target>Зусилля на обґрунтування: {0}</target>
+      </trans-unit>
       <trans-unit id="remoteSessions.create.requirements">
         <source xml:lang="en">Requirements: {0}</source>
         <target>Вимоги: {0}</target>
@@ -313,6 +405,18 @@
       <trans-unit id="remoteSessions.create.result">
         <source xml:lang="en">Created remote session on {0}</source>
         <target>Створено віддалену сесію на {0}</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.resultContainer">
+        <source xml:lang="en">Created remote session in {0} on {1}</source>
+        <target>Створено віддалену сесію в {0} на {1}</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.sourceModel">
+        <source xml:lang="en">Model: {0}/{1} from this chat, if the host offers it</source>
+        <target>Модель: {0}/{1} з цього чату, якщо хост це пропонує</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.create.sourceReasoningEffort">
+        <source xml:lang="en">Reasoning effort: {0} from this chat, if the model on the host supports it</source>
+        <target>Зусилля на розумування: {0} з цього чату, якщо модель на хості це підтримує</target>
       </trans-unit>
       <trans-unit id="remoteSessions.create.workspace">
         <source xml:lang="en">Workspace: {0} ({1})</source>
@@ -430,6 +534,10 @@
         <source xml:lang="en">Required {0} GiB of memory; host reports {1} GiB.</source>
         <target>Потрібно {0} GiB пам'яті; хост повідомляє {1} GiB.</target>
       </trans-unit>
+      <trans-unit id="remoteSessions.invalidChoice">
+        <source xml:lang="en">{0} must be one of: {1}.</source>
+        <target>{0} повинен бути одним з: {1}.</target>
+      </trans-unit>
       <trans-unit id="remoteSessions.invalidInteger">
         <source xml:lang="en">{0} must be a positive integer.</source>
         <target>{0} повинен бути додатним цілим числом.</target>
@@ -461,6 +569,10 @@
       <trans-unit id="remoteSessions.memoryUnknown">
         <source xml:lang="en">Required {0} GiB of memory; host reports unknown.</source>
         <target>Потрібно {0} GiB пам'яті; хост повідомляє невідомо.</target>
+      </trans-unit>
+      <trans-unit id="remoteSessions.modelOptionsRequireModel">
+        <source xml:lang="en">{0} and {1} require {2}.</source>
+        <target>{0} та {1} вимагають {2}.</target>
       </trans-unit>
       <trans-unit id="remoteSessions.modelUnavailable">
         <source xml:lang="en">Model {0}/{1} is not available.</source>

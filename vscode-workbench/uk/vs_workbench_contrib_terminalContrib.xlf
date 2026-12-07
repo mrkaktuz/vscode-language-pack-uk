@@ -30,6 +30,14 @@
         <source xml:lang="en">Consider using powershell instead of command prompt for an improved experience</source>
         <target>Розгляньте можливість використання PowerShell замість командного рядка для покращеного досвіду.</target>
       </trans-unit>
+      <trans-unit id="customizeCombined">
+        <source xml:lang="en">A terminal tab's VS Code context menu has an Appearance item. Right Arrow or Enter on it opens a Color row and an Icon row beside the menu; Up and Down Arrow move between the rows and Left and Right Arrow within a row. Choices apply immediately. Each row ends with Reset to Default, which clears only that property, and the Icon row with More Icons, which shows a searchable icon grid. Escape returns to the menu. Use Rename... on a focused tab&lt;keybinding:{0}&gt; to change the name. Native menu items and the Terminal: Change Color and Terminal: Change Icon commands open the same choices on their own, and Escape closes them.</source>
+        <target>Контекстне меню вкладки терміналу в VS Code має пункт Зовнішній вигляд. Стрілка вправо або Enter відкриває рядок Кольори та рядок Іконки поруч з меню; стрілки вгору та вниз переміщують між рядками, а стрілки вліво та вправо - в межах рядка. Вибори застосовуються негайно. Кожен рядок закінчується пунктом Скинути до стандартних значень, який очищає лише цю властивість, а рядок Іконки - пунктом Більше іконок, який показує іконки в пошуковій сітці. Escape повертає до меню. Використовуйте Перейменувати... на активній вкладці&lt;keybinding:{0}&gt;, щоб змінити назву. Нативні пункти меню та команди Terminal: Change Color і Terminal: Change Icon відкривають ті ж самі вибори окремо, а Escape закриває їх.</target>
+      </trans-unit>
+      <trans-unit id="customizeSeparate">
+        <source xml:lang="en">A terminal tab's VS Code context menu has Change Color and Change Icon items. Right Arrow or Enter on one opens its choices beside the menu: color swatches, or a searchable icon grid. Choices apply immediately, Reset to Default clears only that property, and Escape returns to the menu. Use Rename... on a focused tab&lt;keybinding:{0}&gt; to change the name. Native menu items and the Terminal: Change Color and Terminal: Change Icon commands open the same choices on their own, and Escape closes them.</source>
+        <target>Контекстне меню вкладки термінала в VS Code має пункти Змінити колір та Змінити іконку. Стрілка вправо або Enter на одному з них відкриває його вибір поряд з меню: палітри кольорів або пошукова сітка іконок. Вибір застосовується негайно, Скинути до стандартних значень очищає лише цю властивість, а Escape повертає до меню. Використовуйте Перейменувати... на фокусованій вкладці&lt;keybinding:{0}&gt; для зміни назви. Вбудовані пункти меню та команди Термінал: Змінити колір і Термінал: Змінити іконку відкривають ті ж самі вибори самостійно, а Escape закриває їх.</target>
+      </trans-unit>
       <trans-unit id="focusAccessibleTerminalView">
         <source xml:lang="en">The Focus Accessible Terminal View command&lt;keybinding:{0}&gt; enables screen readers to read terminal contents.</source>
         <target>Команда Focus Accessible Terminal View&lt;keybinding:{0}&gt; дозволяє програмам читання з екрану читати вміст терміналу.</target>
@@ -59,8 +67,8 @@
         <target>Перейдіть до Символу&lt;keybinding:{0}&gt;</target>
       </trans-unit>
       <trans-unit id="iconPicker">
-        <source xml:lang="en">Change Icon opens a searchable icon grid. Enter a name to filter, then press Down Arrow to enter the grid. Arrow keys move between icons, Home and End move to the first and last icon, and Up Arrow from the top row returns to search. Tab and Shift+Tab move between search, the grid, and the Reset to default button below the grid. Press Enter to choose an icon or reset the default terminal icon without changing its color. Escape cancels without changing the icon.</source>
-        <target>Зміна значка відкриває пошукову сітку значків. Введіть ім'я для фільтрації, потім натисніть клавішу вниз, щоб увійти в сітку. Клавіші зі стрілками переміщують між значками, Home і End переміщують до першого та останнього значка, а клавіша вгору з верхнього рядка повертає до пошуку. Tab і Shift+Tab переміщують між пошуком, сіткою та кнопкою скидання до значень за замовчуванням під сіткою. Натисніть Enter, щоб вибрати значок або скинути значок терміналу за замовчуванням без зміни його кольору. Escape скасовує без зміни значка.</target>
+        <source xml:lang="en">Change Icon opens a searchable icon grid. Enter a name or search term to filter, then press Down Arrow to enter the grid. Arrow keys move between icons, Home and End move to the first and last icon, and Up Arrow from the top row returns to search. Tab and Shift+Tab move between search, the Reset to Default action after it, and the grid. Press Enter to choose an icon or reset the default terminal icon without changing its color. Escape cancels without changing the icon.</source>
+        <target>Зміна значка відкриває пошукову сітку значків. Введіть ім'я або термін для пошуку, щоб відфільтрувати, а потім натисніть стрілку вниз, щоб увійти в сітку. Стрілки переміщують між значками, Home і End переміщують до першого та останнього значка, а стрілка вгору з верхнього рядка повертає до пошуку. Tab і Shift+Tab переміщують між пошуком, дією скидання до значень за замовчуванням після цього та сіткою. Натисніть Enter, щоб вибрати значок або скинути значок терміналу за замовчуванням без зміни його кольору. Escape скасовує без зміни значка.</target>
       </trans-unit>
       <trans-unit id="newWithProfile">
         <source xml:lang="en">The Create New Terminal (With Profile) command&lt;keybinding:{0}&gt; allows for easy terminal creation using a specific profile.</source>
@@ -412,17 +420,21 @@ Remarks:
   </file>
   <file original="src/vs/workbench/contrib/terminalContrib/chatAgentTools/browser/sandboxProfilesEditor" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="cancel">
-        <source xml:lang="en">Cancel</source>
-        <target>Скасувати</target>
+      <trans-unit id="assignHintAgentsWindow">
+        <source xml:lang="en">To use a profile, run Manage Remote Environments, connect to a host, and choose the profile in its Sandbox Profile column.</source>
+        <target>Щоб використовувати профіль, запустіть Manage Remote Environments, підключіться до хоста та виберіть профіль у його колонці Sandbox Profile.</target>
       </trans-unit>
-      <trans-unit id="create">
-        <source xml:lang="en">Create</source>
-        <target>Створити</target>
+      <trans-unit id="assignHintEditorWindow">
+        <source xml:lang="en">To use a profile, open the Agents window, run Manage Remote Environments, connect to a host, and choose the profile in its Sandbox Profile column.</source>
+        <target>Щоб використовувати профіль, відкрийте вікно Агентів, запустіть Керування віддаленими середовищами, підключіться до хоста та виберіть профіль у його стовпці Профіль пісочниці.</target>
+      </trans-unit>
+      <trans-unit id="autoSaveDescription">
+        <source xml:lang="en">Changes are saved automatically and update the connected hosts using this profile. {0}</source>
+        <target>Зміни зберігаються автоматично та оновлюють підключені хости, використовуючи цей профіль. {0}</target>
       </trans-unit>
       <trans-unit id="created">
-        <source xml:lang="en">Sandbox profile created.</source>
-        <target>Профіль пісочниці створено.</target>
+        <source xml:lang="en">Sandbox profile {0} created.</source>
+        <target>Профіль пісочниці {0} створено.</target>
       </trans-unit>
       <trans-unit id="delete">
         <source xml:lang="en">Delete Profile</source>
@@ -433,16 +445,16 @@ Remarks:
         <target>&amp;&amp;Видалити</target>
       </trans-unit>
       <trans-unit id="deleteDetail">
-        <source xml:lang="en">This removes the profile from this machine. Disconnected hosts using it keep their own copy.</source>
-        <target>Це видаляє профіль з цього пристрою. Відключені хости, які його використовують, зберігають свою власну копію.</target>
+        <source xml:lang="en">This removes the profile from this machine.</source>
+        <target>Це видаляє профіль з цього пристрою.</target>
       </trans-unit>
       <trans-unit id="deleteInUse">
         <source xml:lang="en">Sandbox profile '{0}' can't be deleted because it is in use.</source>
         <target>Профіль пісочниці '{0}' не може бути видалений, оскільки він використовується.</target>
       </trans-unit>
       <trans-unit id="deleteInUseDetail">
-        <source xml:lang="en">It is assigned to these remote environments: {0}. Choose another profile or Default for them in Remote Environments, then delete it.</source>
-        <target>Він призначений для цих віддалених середовищ: {0}. Виберіть інший профіль або За замовчуванням для них у Віддалених середовищах, а потім видаліть його.</target>
+        <source xml:lang="en">It is assigned to these remote environments: {0}. Disconnected environments count by their last-known assignment. Connect and choose another profile or Default for them in Remote Environments, then delete it.</source>
+        <target>Він призначений для цих віддалених середовищ: {0}. Відключені середовища рахуються за їх останнім відомим призначенням. Підключіться та виберіть інший профіль або За замовчуванням для них у Віддалених середовищах, а потім видаліть його.</target>
       </trans-unit>
       <trans-unit id="deletePrompt">
         <source xml:lang="en">Delete sandbox profile '{0}'?</source>
@@ -456,21 +468,9 @@ Remarks:
         <source xml:lang="en">&amp;&amp;Discard Changes</source>
         <target>&amp;&amp;Відкинути зміни</target>
       </trans-unit>
-      <trans-unit id="discardChanges">
-        <source xml:lang="en">Discard Changes</source>
-        <target>Відкинути зміни</target>
-      </trans-unit>
       <trans-unit id="discardPrompt">
         <source xml:lang="en">Discard unsaved profile changes?</source>
         <target>Видалити незбережені зміни профілю?</target>
-      </trans-unit>
-      <trans-unit id="edit">
-        <source xml:lang="en">Edit Profile</source>
-        <target>Редагувати профіль</target>
-      </trans-unit>
-      <trans-unit id="fixJson">
-        <source xml:lang="en">Fix the JSON errors before saving.</source>
-        <target>Виправте помилки JSON перед збереженням.</target>
       </trans-unit>
       <trans-unit id="jsonEditor">
         <source xml:lang="en">{0}, JSON</source>
@@ -488,10 +488,6 @@ Remarks:
         <source xml:lang="en">Sandbox profiles</source>
         <target>Профілі пісочниці</target>
       </trans-unit>
-      <trans-unit id="localOnly">
-        <source xml:lang="en">Profiles are saved on this machine. Assign them to hosts in Remote Environments; saving updates the connected hosts using this profile.</source>
-        <target>Профілі зберігаються на цьому пристрої. Призначте їх хостам у віддалених середовищах; збереження оновлює підключені хости, використовуючи цей профіль.</target>
-      </trans-unit>
       <trans-unit id="name">
         <source xml:lang="en">Name</source>
         <target>Ім'я</target>
@@ -500,13 +496,13 @@ Remarks:
         <source xml:lang="en">New Profile</source>
         <target>Новий профіль</target>
       </trans-unit>
-      <trans-unit id="newHeading">
-        <source xml:lang="en">New Sandbox Profile</source>
-        <target>Новий профіль пісочниці</target>
+      <trans-unit id="noProfiles">
+        <source xml:lang="en">No Sandbox Profiles</source>
+        <target>Немає профілів пісочниці</target>
       </trans-unit>
-      <trans-unit id="newProfile">
-        <source xml:lang="en">New Profile</source>
-        <target>Новий профіль</target>
+      <trans-unit id="noProfilesDescription">
+        <source xml:lang="en">Select New Profile to create a profile from your current sandbox settings. {0}</source>
+        <target>Виберіть Новий профіль, щоб створити профіль на основі ваших поточних налаштувань пісочниці. {0}</target>
       </trans-unit>
       <trans-unit id="pathsArray">
         <source xml:lang="en">"{0}" must be an array of path strings.</source>
@@ -520,33 +516,9 @@ Remarks:
         <source xml:lang="en">Unknown property "{0}". Use readwritePaths, readonlyPaths, or deniedPaths.</source>
         <target>Невідома властивість "{0}". Використовуйте readwritePaths, readonlyPaths або deniedPaths.</target>
       </trans-unit>
-      <trans-unit id="profileActions">
-        <source xml:lang="en">Profile actions</source>
-        <target>Дії профілю</target>
-      </trans-unit>
       <trans-unit id="profileName">
         <source xml:lang="en">Profile Name</source>
         <target>Ім'я профілю</target>
-      </trans-unit>
-      <trans-unit id="profilesHeading">
-        <source xml:lang="en">Profiles</source>
-        <target>Профілі</target>
-      </trans-unit>
-      <trans-unit id="readOnlyDescription">
-        <source xml:lang="en">Saved on this machine and read-only. Use Edit Profile in the list to change it, or assign it to hosts in Remote Environments.</source>
-        <target>Збережено на цьому комп'ютері та доступно тільки для читання. Використовуйте Редагувати профіль у списку, щоб змінити його, або призначте його хостам у Віддалених середовищах.</target>
-      </trans-unit>
-      <trans-unit id="save">
-        <source xml:lang="en">Save</source>
-        <target>Зберегти</target>
-      </trans-unit>
-      <trans-unit id="saved">
-        <source xml:lang="en">Sandbox profile saved.</source>
-        <target>Профіль пісочниці збережено.</target>
-      </trans-unit>
-      <trans-unit id="unsaved">
-        <source xml:lang="en">{0}, unsaved</source>
-        <target>{0}, незбережено</target>
       </trans-unit>
     </body>
   </file>
@@ -657,8 +629,8 @@ Remarks:
         <target>Профілі пісочниці</target>
       </trans-unit>
       <trans-unit id="sandboxProfilesHelp">
-        <source xml:lang="en">Sandbox Profiles lists the profiles saved on this machine on the left and the selected profile's settings on the right. Use New Profile to create a profile from your current VS Code sandbox settings. Use the arrow keys to move between profiles; each profile has Edit Profile and Delete Profile actions. Use Tab to move between settings. Save stores your changes on this machine and updates the connected remote hosts the profile is assigned to. Discard Changes restores the saved values. Assign profiles to remote hosts in the Sandbox Profile column of Remote Environments. A profile cannot be deleted while a connected remote environment is assigned to it; assign those environments another profile or Default first. Disconnected hosts keep their own copy of a deleted profile.</source>
-        <target>Sandbox Profiles відображає профілі, збережені на цьому комп'ютері, зліва, а налаштування вибраного профілю - справа. Використовуйте New Profile, щоб створити профіль на основі ваших поточних налаштувань пісочниці VS Code. Використовуйте клавіші стрілок, щоб переміщатися між профілями; кожен профіль має дії Edit Profile та Delete Profile. Використовуйте Tab, щоб переміщатися між налаштуваннями. Save зберігає ваші зміни на цьому комп'ютері та оновлює підключені віддалені хости, до яких призначено профіль. Discard Changes відновлює збережені значення. Призначайте профілі віддаленим хостам у стовпці Sandbox Profile у Remote Environments. Профіль не можна видалити, поки до нього призначено підключене віддалене середовище; спочатку призначте цим середовищам інший профіль або Default. Відключені хости зберігають власну копію видаленого профілю.</target>
+        <source xml:lang="en">Sandbox Profiles lists the profiles saved on this machine on the left and the selected profile's settings on the right. Use New Profile to create and save a profile from your current VS Code sandbox settings, then rename it in the Name field. Use the arrow keys to move between profiles; each profile has a Delete Profile action. Use Tab to move between settings. Changes to a profile are saved automatically on this machine and update the connected remote hosts the profile is assigned to; changes that aren't valid, such as a duplicate name or invalid JSON, are not saved. To assign a profile to a remote host, open the Agents window, run Manage Remote Environments, connect to the host, and choose the profile in its Sandbox Profile column. A profile cannot be deleted while a remote environment is assigned to it, including a disconnected environment's last-known assignment; assign those environments another profile or Default first.</source>
+        <target>Профілі Sandbox відображають профілі, збережені на цьому комп'ютері, зліва, а налаштування вибраного профілю - справа. Використовуйте Новий профіль, щоб створити та зберегти профіль з ваших поточних налаштувань пісочниці VS Code, а потім перейменуйте його у полі Ім'я. Використовуйте клавіші стрілок, щоб переміщатися між профілями; кожен профіль має дію Видалити профіль. Використовуйте Tab, щоб переміщатися між налаштуваннями. Зміни в профілі автоматично зберігаються на цьому комп'ютері та оновлюють підключені віддалені хости, до яких призначено профіль; зміни, які є недійсними, такі як дублікат імені або недійсний JSON, не зберігаються. Щоб призначити профіль віддаленому хосту, відкрийте вікно Агенти, запустіть Керування віддаленими середовищами, підключіться до хоста та виберіть профіль у його колонці Профіль пісочниці. Профіль не можна видалити, поки до нього призначене віддалене середовище, включаючи останнє відоме призначення відключеного середовища; спочатку призначте цим середовищам інший профіль або За замовчуванням.</target>
       </trans-unit>
       <trans-unit id="terminalSelection">
         <source xml:lang="en">Terminal Selection</source>
@@ -1397,6 +1369,10 @@ Reason for leaving the sandbox: {2}</source>
         <source xml:lang="en">Task `{0}` failed with exit code {1}.</source>
         <target>Завдання `{0}` завершилося з кодом виходу {1}.</target>
       </trans-unit>
+      <trans-unit id="copilotChat.taskInvocationUnavailable">
+        <source xml:lang="en">This task tool requires a live chat request.</source>
+        <target>Цей інструмент завдання вимагає запиту на живий чат.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/workbench/contrib/terminalContrib/chatAgentTools/common/terminalChatAgentToolsConfiguration" source-language="en" datatype="plaintext" target-language="uk">
@@ -1514,8 +1490,12 @@ Reason for leaving the sandbox: {2}</source>
         <target>Контролює, чи працюють сервери MCP у пісочниці, коли пісочниця увімкнена.</target>
       </trans-unit>
       <trans-unit id="agentSandbox.profilesEnabled">
-        <source xml:lang="en">Whether to show sandbox profiles: the **Manage Sandbox Profiles** command and the Sandbox Profile column in Remote Environments. Remote environments keep applying a profile that is already assigned when this is turned off.</source>
-        <target>Чи показувати профілі пісочниці: команда **Управління профілями пісочниці** та стовпець профілю пісочниці в віддалених середовищах. Віддалені середовища продовжують застосовувати профіль, який вже призначений, коли ця опція вимкнена.</target>
+        <source xml:lang="en">Whether to show sandbox profiles: the **Manage Sandbox Profiles** command and the Sandbox Profile column in Remote Environments in the Agents window. Remote environments keep applying a profile that is already assigned when this is turned off.</source>
+        <target>Чи показувати профілі пісочниці: команда **Управління профілями пісочниці** та стовпець профілю пісочниці в віддалених середовищах у вікні Агентів. Віддалені середовища продовжують застосовувати профіль, який вже призначено, коли це вимкнено.</target>
+      </trans-unit>
+      <trans-unit id="agentSandbox.repairEnabled">
+        <source xml:lang="en">Whether the sandbox warning offers **Repair**, which installs missing sandbox dependencies on the session's agent host and then restarts it. Requires an agent host whose Copilot runtime can check sandbox requirements.</source>
+        <target>Чи пропонує попередження пісочниці **Виправлення**, яке встановлює відсутні залежності пісочниці на хості агента сесії, а потім перезапускає його. Потрібен хост агента, чий час виконання Copilot може перевірити вимоги пісочниці.</target>
       </trans-unit>
       <trans-unit id="agentSandbox.retryWithAllowNetworkRequests">
         <source xml:lang="en">Controls whether agent mode terminal commands can retry in the sandbox with unrestricted network access after user confirmation. This applies only when {0} is enabled and preserves file system sandboxing while relaxing network restrictions for an approved command.</source>

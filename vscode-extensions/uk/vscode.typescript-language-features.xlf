@@ -77,6 +77,10 @@
         <source xml:lang="en">Configure JSConfig</source>
         <target>Налаштувати JSConfig</target>
       </trans-unit>
+      <trans-unit id="++CODE++6af5f077d496438913ca9b2ab0da3d7ba62e8be6a77f68c419099ba37d5e91a9">
+        <source xml:lang="en">Configure Memory Limit</source>
+        <target>Налаштувати обмеження пам'яті</target>
+      </trans-unit>
       <trans-unit id="++CODE++da283fdb9276bebfe3103b17be9e83ff5f2e9fbbc92b42eb3d3dde6fddfc6c8c">
         <source xml:lang="en">Configure TSConfig</source>
         <target>Налаштувати TSConfig</target>
@@ -429,15 +433,20 @@
         <source xml:lang="en">TS Server logging is off. Please set 'js/ts.tsserver.log' and restart the TS server to enable logging</source>
         <target>Журналювання сервера TS вимкнено. Будь ласка, встановіть 'js/ts.tsserver.log' і перезапустіть сервер TS, щоб увімкнути журналювання.</target>
       </trans-unit>
-      <trans-unit id="++CODE++fab6a7ed1ed9b87eec1851d4397bc0c0da3050fd4e18467a8d0a7b4fe1eb85ea">
-        <source xml:lang="en">The JS/TS language service crashed 5 times in the last 5 Minutes.</source>
-        <target>Служба мови JS/TS зламалася 5 разів за останні 5 хвилин.</target>
+      <trans-unit id="++CODE++e9ea1b0f57ded7845d1c17fe869397abe54937ba479bf313a21bcd107a5b12a3">
+        <source xml:lang="en">The JS/TS language service crashed 5 times in the last hour. The service will not be restarted.</source>
+        <target>Служба мови JS/TS аварійно завершила роботу 5 разів за останню годину. Служба не буде перезапущена.</target>
       </trans-unit>
-      <trans-unit id="++CODE++66027bbda0a342675b70624b30e7b9cba8600ae5a8f7494eb0081fa4f820db90">
-        <source xml:lang="en">The JS/TS language service crashed 5 times in the last 5 Minutes.
-This may be caused by a plugin contributed by one of these extensions: {0}
+      <trans-unit id="++CODE++48ced1c0e1f28778fe40ac58f4275518d3102668d32e2f375fd6e992aad0b3e3">
+        <source xml:lang="en">The JS/TS language service crashed 5 times in the last hour. The service will not be restarted.
+It ran out of memory. Increase the memory limit, currently {0} MB, to start it again.</source>
+        <target>Служба мови JS/TS зламалася 5 разів за останню годину. Служба не буде перезапущена. Вичерпано пам'ять. Збільшіть ліміт пам'яті, наразі {0} МБ, щоб запустити її знову.</target>
+      </trans-unit>
+      <trans-unit id="++CODE++f46696b2e7365dd9e43561e116c4ef965dc978829ca91f3b17998b4b9718a8be">
+        <source xml:lang="en">The JS/TS language service crashed 5 times in the last hour. The service will not be restarted.
+This may be caused by a plugin contributed by one of these extensions: {0}.
 Please try disabling these extensions before filing an issue against VS Code.</source>
-        <target>Служба мови JS/TS зламалася 5 разів за останні 5 хвилин. Це може бути викликано плагіном, внесеним одним із цих розширень: {0} Будь ласка, спробуйте вимкнути ці розширення перед поданням проблеми до VS Code.</target>
+        <target>Служба мови JS/TS зламалася 5 разів за останню годину. Служба не буде перезапущена. Це може бути спричинено плагіном, внесеним одним із цих розширень: {0}. Будь ласка, спробуйте вимкнути ці розширення перед поданням проблеми до VS Code.</target>
       </trans-unit>
       <trans-unit id="++CODE++c248aa51509819abb988df148ad29b0dc6a9787b3e440733d9a89d0877a630f7">
         <source xml:lang="en">The JS/TS language service crashed.</source>
@@ -449,15 +458,9 @@ This may be caused by a plugin contributed by one of these extensions: {0}.
 Please try disabling these extensions before filing an issue against VS Code.</source>
         <target>Служба мови JS/TS зазнала збою. Це може бути спричинено плагіном, наданим одним із цих розширень: {0}. Будь ласка, спробуйте вимкнути ці розширення перед поданням проблеми щодо VS Code.</target>
       </trans-unit>
-      <trans-unit id="++CODE++17666535ebf86614a3081cbd6f6e3f43d75e71cc8091405c22c2d9563610466b">
-        <source xml:lang="en">The JS/TS language service immediately crashed 5 times. The service will not be restarted.</source>
-        <target>Служба мови JS/TS відразу ж зламалася 5 разів. Служба не буде перезапущена.</target>
-      </trans-unit>
-      <trans-unit id="++CODE++1bee642f6b81661485922334f80ec8755bedd6b1fb8cc88fd15c3fd04a1172f4">
-        <source xml:lang="en">The JS/TS language service immediately crashed 5 times. The service will not be restarted.
-This may be caused by a plugin contributed by one of these extensions: {0}.
-Please try disabling these extensions before filing an issue against VS Code.</source>
-        <target>Служба мови JS/TS відразу ж зламалася 5 разів. Служба не буде перезапущена. Це може бути викликано плагіном, внесеним одним із цих розширень: {0}. Будь ласка, спробуйте вимкнути ці розширення перед тим, як подати запит на виправлення проблеми у VS Code.</target>
+      <trans-unit id="++CODE++abec9207713bf6a63aa0d8127257aa21d592a463067dfb5942ac8362720225d7">
+        <source xml:lang="en">The JS/TS language service ran out of memory and was restarted. If this keeps happening, increase the memory limit, currently {0} MB.</source>
+        <target>Служба мови JS/TS вичерпала пам'ять і була перезапущена. Якщо це продовжуватиметься, збільште ліміт пам'яті, наразі {0} МБ.</target>
       </trans-unit>
       <trans-unit id="++CODE++f042c53a9eee9047d6f2d807ed1266c13253a6848e195a9fd2a5f23bd3e24660">
         <source xml:lang="en">The TypeScript Go extension is not installed.</source>

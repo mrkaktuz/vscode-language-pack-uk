@@ -270,9 +270,21 @@
         <source xml:lang="en">Could not refresh automations: {0}</source>
         <target>Не вдалося оновити автоматизації: {0}</target>
       </trans-unit>
+      <trans-unit id="cancelDelivery">
+        <source xml:lang="en">Cancel Delivery</source>
+        <target>Скасувати доставку</target>
+      </trans-unit>
+      <trans-unit id="cancelScheduledChatDetail">
+        <source xml:lang="en">The message will not be sent. This cannot be undone.</source>
+        <target>Повідомлення не буде надіслано. Це не можна скасувати.</target>
+      </trans-unit>
       <trans-unit id="cloudAutomationsRefreshed">
         <source xml:lang="en">Cloud automations refreshed.</source>
         <target>Автоматизації хмари оновлено.</target>
+      </trans-unit>
+      <trans-unit id="confirmCancelScheduledChat">
+        <source xml:lang="en">Cancel scheduled chat "{0}"?</source>
+        <target>Скасувати запланований чат "{0}"?</target>
       </trans-unit>
       <trans-unit id="confirmDeleteAutomation">
         <source xml:lang="en">Delete automation "{0}"?</source>
@@ -353,6 +365,10 @@
       <trans-unit id="importAutomationDialogTitle">
         <source xml:lang="en">Import Automation</source>
         <target>Імпорт автоматизації</target>
+      </trans-unit>
+      <trans-unit id="keepScheduled">
+        <source xml:lang="en">Keep Scheduled</source>
+        <target>Залишити запланованим</target>
       </trans-unit>
       <trans-unit id="openAutomationOnGitHub">
         <source xml:lang="en">Open on GitHub</source>
@@ -782,6 +798,10 @@
         <source xml:lang="en">Cloud automations are only supported for private repositories.</source>
         <target>Автоматизації в хмарі підтримуються лише для приватних репозиторіїв.</target>
       </trans-unit>
+      <trans-unit id="automation.form.prompt">
+        <source xml:lang="en">Prompt</source>
+        <target>Запит</target>
+      </trans-unit>
       <trans-unit id="automation.form.prompt.placeholder">
         <source xml:lang="en">Describe what you want to automate</source>
         <target>Опишіть, що ви хочете автоматизувати.</target>
@@ -1026,10 +1046,6 @@
         <source xml:lang="en">The automation wasn't saved because its session configuration couldn't be captured. Check the provider connection and try again.</source>
         <target>Автоматизацію не було збережено, оскільки її конфігурацію сеансу не вдалося зафіксувати. Перевірте з'єднання з постачальником і спробуйте ще раз.</target>
       </trans-unit>
-      <trans-unit id="automation.dialog.close">
-        <source xml:lang="en">Close</source>
-        <target>Закрити</target>
-      </trans-unit>
       <trans-unit id="automation.dialog.create">
         <source xml:lang="en">Create</source>
         <target>Створити</target>
@@ -1065,6 +1081,38 @@
       <trans-unit id="automation.owner.repositoryEditWarning">
         <source xml:lang="en">This automation is visible to everyone with repository access, and can be edited by anyone with write access.</source>
         <target>Ця автоматизація видима для всіх, хто має доступ до репозиторію, і може бути відредагована будь-ким, хто має доступ на запис.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/sessions/contrib/automations/browser/automationImportDropTarget" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="automationDragAccept">
+        <source xml:lang="en">Import Automation File</source>
+        <target>Імпорт файлу автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automationDragMultiple">
+        <source xml:lang="en">Can't import {0} files. Drop one at a time.</source>
+        <target>Не вдається імпортувати файли {0}. Перетягніть один за раз.</target>
+      </trans-unit>
+      <trans-unit id="automationDragUnsupportedType">
+        <source xml:lang="en">Can't import this file. Only .automation.md files can be imported.</source>
+        <target>Не вдається імпортувати цей файл. Можна імпортувати лише файли .automation.md.</target>
+      </trans-unit>
+      <trans-unit id="automationDropImport">
+        <source xml:lang="en">Import Automation...</source>
+        <target>Імпорт автоматизації...</target>
+      </trans-unit>
+      <trans-unit id="automationDropMultiple">
+        <source xml:lang="en">Drop one automation file at a time.</source>
+        <target>Скидайте один файл автоматизації за раз.</target>
+      </trans-unit>
+      <trans-unit id="automationDropNotAutomationFile">
+        <source xml:lang="en">{0} isn't an automation file. Only .automation.md files can be imported.</source>
+        <target>{0} не є файлом автоматизації. Тільки файли .automation.md можуть бути імпортовані.</target>
+      </trans-unit>
+      <trans-unit id="automationDropUnsupported">
+        <source xml:lang="en">Only .automation.md files can be imported.</source>
+        <target>Тільки файли .automation.md можуть бути імпортовані.</target>
       </trans-unit>
     </body>
   </file>
@@ -1218,6 +1266,10 @@
         <source xml:lang="en">Last week</source>
         <target>Минулого тижня</target>
       </trans-unit>
+      <trans-unit id="markAllAutomationRunsRead">
+        <source xml:lang="en">Mark All as Read</source>
+        <target>Позначити все як прочитане</target>
+      </trans-unit>
       <trans-unit id="markAllRead">
         <source xml:lang="en">Mark all as read</source>
         <target>Позначити всі як прочитані</target>
@@ -1273,310 +1325,6 @@
       <trans-unit id="yesterday">
         <source xml:lang="en">Yesterday</source>
         <target>Вчора</target>
-      </trans-unit>
-    </body>
-  </file>
-  <file original="src/vs/sessions/contrib/automations/browser/automationRunner" source-language="en" datatype="plaintext" target-language="uk">
-    <body>
-      <trans-unit id="automationDispatchFailed">
-        <source xml:lang="en">Automation '{0}' did not start a session: {1}</source>
-        <target>Автоматизація '{0}' не розпочала сесію: {1}</target>
-      </trans-unit>
-      <trans-unit id="automationDispatchNoSession">
-        <source xml:lang="en">The Agent Host ended the run without a session.</source>
-        <target>Агент-хост завершив виконання без сесії.</target>
-      </trans-unit>
-      <trans-unit id="automationHostLoadError">
-        <source xml:lang="en">Automations from {0} could not be loaded. Reconnect to the Agent Host and try again.</source>
-        <target>Автоматизації з {0} не вдалося завантажити. Перепідключіться до Агентського Хоста та спробуйте ще раз.</target>
-      </trans-unit>
-      <trans-unit id="automationHostLoading">
-        <source xml:lang="en">Automations from {0} are still loading. Wait for loading to finish, then try again.</source>
-        <target>Автоматизації з {0} все ще завантажуються. Зачекайте, поки завантаження завершиться, а потім спробуйте ще раз.</target>
-      </trans-unit>
-      <trans-unit id="automationHostNotConnected">
-        <source xml:lang="en">Connect to this automation's Agent Host and try again.</source>
-        <target>Підключіться до хоста агента цієї автоматизації та спробуйте ще раз.</target>
-      </trans-unit>
-      <trans-unit id="automationHostNotSelected">
-        <source xml:lang="en">This automation has no Agent Host. Duplicate it and select an Agent Host.</source>
-        <target>Ця автоматизація не має Агентського Хоста. Скопіюйте її та виберіть Агентський Хост.</target>
-      </trans-unit>
-      <trans-unit id="automationHostUnavailable">
-        <source xml:lang="en">{0} is unavailable. Reconnect to the Agent Host and try again.</source>
-        <target>{0} недоступний. Перепідключіться до Агентського Хоста та спробуйте ще раз.</target>
-      </trans-unit>
-      <trans-unit id="automationProviderDisabled">
-        <source xml:lang="en">Automations from {0} are disabled.</source>
-        <target>Автоматизації з {0} вимкнені.</target>
-      </trans-unit>
-      <trans-unit id="automationProviderUnsupported">
-        <source xml:lang="en">{0} does not support automations. Use an Agent Host that supports automations.</source>
-        <target>{0} не підтримує автоматизації. Використовуйте Agent Host, який підтримує автоматизації.</target>
-      </trans-unit>
-      <trans-unit id="automationRunFailed">
-        <source xml:lang="en">Automation '{0}' failed: {1}</source>
-        <target>Автоматизація '{0}' не вдалася: {1}</target>
-      </trans-unit>
-      <trans-unit id="automationRunUnavailable">
-        <source xml:lang="en">The automation's Agent Host is not ready to run it.</source>
-        <target>Ця автоматизація більше недоступна для виконання.</target>
-      </trans-unit>
-    </body>
-  </file>
-  <file original="src/vs/sessions/contrib/automations/browser/automationTools" source-language="en" datatype="plaintext" target-language="uk">
-    <body>
-      <trans-unit id="automation.tool.cancelled">
-        <source xml:lang="en">Automation change cancelled</source>
-        <target>Скасування зміни автоматизації</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.conditions.expired">
-        <source xml:lang="en">The final date has passed. The host will disable scheduling immediately. Change or remove the final date to resume scheduled runs.</source>
-        <target>Остаточна дата минула. Ведучий негайно вимкне планування. Змініть або видаліть остаточну дату, щоб відновити заплановані запуски.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.conditions.finalDate">
-        <source xml:lang="en">Disable scheduling at {0}.</source>
-        <target>Вимкнути планування на {0}.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.conditions.futureDate">
-        <source xml:lang="en">The final date must be in the future.</source>
-        <target>Остаточна дата повинна бути в майбутньому.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.conditions.none">
-        <source xml:lang="en">No scheduling end date.</source>
-        <target>Немає дати закінчення розкладу.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.cancelRequest">
-        <source xml:lang="en">Cancel this scheduled request?</source>
-        <target>Скасувати цей запланований запит?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.create.confirmationMessage">
-        <source xml:lang="en">Create the automation **{0}**?</source>
-        <target>Створити автоматизацію **{0}**?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.create.confirmationTitle">
-        <source xml:lang="en">Create Automation?</source>
-        <target>Створити автоматизацію?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.create.invocationMessage">
-        <source xml:lang="en">Configuring a new automation</source>
-        <target>Налаштування нової автоматизації</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.create.pastTenseMessage">
-        <source xml:lang="en">Configured a new automation</source>
-        <target>Налаштовано нову автоматизацію</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.created">
-        <source xml:lang="en">Created automation {0}</source>
-        <target>Створено автоматизацію {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.displayName">
-        <source xml:lang="en">Configure Automation</source>
-        <target>Налаштувати автоматизацію</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.existingChat">
-        <source xml:lang="en">The original conversation</source>
-        <target>Оригінальна розмова</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.newSession">
-        <source xml:lang="en">A new session</source>
-        <target>Нова сесія</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.scheduleConfirmation">
-        <source xml:lang="en">{0}
-
-Send time: {1} ({2})
-
-Destination: {3}
-
-{4}
-
-The local agent host sends when available. This does not approve future tool actions.</source>
-        <target>{0}
-
-Час відправлення: {1} ({2})
-
-Призначення: {3}
-
-{4}
-
-Локальний агент хосту надсилає, коли доступно. Це не затверджує майбутні дії з інструментами.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.scheduleRequest">
-        <source xml:lang="en">Schedule this request once?</source>
-        <target>Запланувати цей запит один раз?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.scheduled">
-        <source xml:lang="en">Scheduled {0} for {1}</source>
-        <target>Заплановано {0} на {1}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.update.confirmationMessage">
-        <source xml:lang="en">Apply the proposed changes to **{0}** (`{1}`)?</source>
-        <target>Застосувати запропоновані зміни до **{0}** (`{1}`)?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.update.confirmationTitle">
-        <source xml:lang="en">Update Automation?</source>
-        <target>Оновлення автоматизації?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.update.invocationMessage">
-        <source xml:lang="en">Configuring automation</source>
-        <target>Налаштування автоматизації</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.update.pastTenseMessage">
-        <source xml:lang="en">Configured automation</source>
-        <target>Налаштована автоматизація</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.updated">
-        <source xml:lang="en">Updated automation {0}</source>
-        <target>Оновлена автоматизація {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.configure.userDescription">
-        <source xml:lang="en">Create or update an automation</source>
-        <target>Створити або оновити автоматизацію</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.cancel">
-        <source xml:lang="en">Cancel</source>
-        <target>Скасувати</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.cancelled">
-        <source xml:lang="en">Automation deletion cancelled</source>
-        <target>Скасовано видалення автоматизації</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.confirm">
-        <source xml:lang="en">Delete</source>
-        <target>Видалити</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.confirmationMessage">
-        <source xml:lang="en">Delete **{0}** (`{1}`)? This will permanently delete the automation, its run history, and the associated sessions. This cannot be undone. Runs already in flight will continue.</source>
-        <target>Видалити **{0}** (`{1}`)? Це назавжди видалить автоматизацію, її історію виконання та пов'язані сесії. Це не можна скасувати. Запуски, які вже виконуються, продовжать працювати.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.confirmationTitle">
-        <source xml:lang="en">Delete Automation?</source>
-        <target>Видалити автоматизацію?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.conversationConfirmation">
-        <source xml:lang="en">Delete **{0}** (`{1}`) and its scheduling history? This does not delete the original conversation or stop a request already queued there. To cancel a pending send without deleting its record, disable its schedule instead.</source>
-        <target>Видалити **{0}** (`{1}`) та його історію розкладу? Це не видаляє оригінальну розмову і не зупиняє запит, який вже знаходиться в черзі. Щоб скасувати очікуване відправлення без видалення його запису, замість цього вимкніть його розклад.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.deleted">
-        <source xml:lang="en">Deleted automation {0}</source>
-        <target>Видалена автоматизація {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.displayName">
-        <source xml:lang="en">Delete Automation</source>
-        <target>Видалити автоматизацію</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.invocationMessage">
-        <source xml:lang="en">Deleting automation {0}</source>
-        <target>Видалення автоматизації {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.pastTenseMessage">
-        <source xml:lang="en">Deleted automation {0}</source>
-        <target>Видалена автоматизація {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.delete.userDescription">
-        <source xml:lang="en">Delete a scheduled agent automation</source>
-        <target>Видалити заплановану автоматизацію агента</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.error">
-        <source xml:lang="en">Automation request failed</source>
-        <target>Запит на автоматизацію не вдався</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.cancelled">
-        <source xml:lang="en">Listing automations cancelled</source>
-        <target>Скасовано автоматизації списків</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.displayName">
-        <source xml:lang="en">List Automations</source>
-        <target>Список автоматизацій</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.invocationMessage">
-        <source xml:lang="en">Reading automations</source>
-        <target>Читання автоматизацій</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.pastTenseMessage">
-        <source xml:lang="en">Read automations</source>
-        <target>Читати автоматизації</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.result.incompleteProviders">
-        <source xml:lang="en">Visible automations: {0}; incomplete providers: {1} of {2}</source>
-        <target>Видимі автоматизації: {0}; неповні постачальники: {1} з {2}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.result.plural">
-        <source xml:lang="en">Listed {0} automations</source>
-        <target>Перераховано {0} автоматизацій</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.result.singular">
-        <source xml:lang="en">Listed 1 automation</source>
-        <target>Перераховано 1 автоматизацію</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.list.userDescription">
-        <source xml:lang="en">List scheduled agent automations</source>
-        <target>Список запланованих автоматизацій агентів</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.accepted">
-        <source xml:lang="en">Requested automation {0}; the provider has not returned a run.</source>
-        <target>Запитана автоматизація {0}; постачальник не повернув виконання.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.alreadyRunning">
-        <source xml:lang="en">Automation {0} is already running</source>
-        <target>Автоматизація {0} вже запущена</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.alreadyRunningResult">
-        <source xml:lang="en">Automation {0} is already running</source>
-        <target>Автоматизація {0} вже запущена</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.cancelled">
-        <source xml:lang="en">Automation run cancelled</source>
-        <target>Скасування виконання автоматизації</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.confirmationMessage">
-        <source xml:lang="en">Run **{0}** (`{1}`) now? This starts a new agent session using the automation's configured prompt and permissions.</source>
-        <target>Запустити **{0}** (`{1}`) зараз? Це запускає нову сесію агента, використовуючи налаштований запит та дозволи автоматизації.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.confirmationTitle">
-        <source xml:lang="en">Run Automation?</source>
-        <target>Запустити автоматизацію?</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.conversationConfirmation">
-        <source xml:lang="en">Send **{0}** (`{1}`) now? This queues the request in its original conversation without interrupting the current turn. Queue acceptance does not mean the requested work has completed.</source>
-        <target>Відправити **{0}** (`{1}`) зараз? Це ставить запит у чергу в його оригінальній розмові, не перериваючи поточний хід. Прийняття черги не означає, що запитувана робота завершена.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.displayName">
-        <source xml:lang="en">Run Automation</source>
-        <target>Запустити автоматизацію</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.invocationMessage">
-        <source xml:lang="en">Running automation {0}</source>
-        <target>Запуск автоматизації {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.pastTenseMessage">
-        <source xml:lang="en">Started automation {0}</source>
-        <target>Почато автоматизацію {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.queued">
-        <source xml:lang="en">Queued {0} in its original conversation. The requested work has not necessarily completed.</source>
-        <target>У черзі {0} у його оригінальній розмові. Запитувана робота не обов'язково завершена.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.started">
-        <source xml:lang="en">Started automation {0}</source>
-        <target>Розпочато автоматизацію {0}</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.userDescription">
-        <source xml:lang="en">Run a configured agent automation now</source>
-        <target>Запустіть налаштовану автоматизацію агента зараз</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.run.wasAlreadyRunning">
-        <source xml:lang="en">Automation {0} was already running</source>
-        <target>Автоматизація {0} вже працює</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.schedule.unknown">
-        <source xml:lang="en">Scheduling outcome unknown. Reconcile the saved request before submitting another.</source>
-        <target>Результат планування невідомий. Відновіть збережений запит перед поданням іншого.</target>
-      </trans-unit>
-      <trans-unit id="automation.tool.unknown">
-        <source xml:lang="en">The request outcome is unknown. Refresh automations before submitting another request.</source>
-        <target>Результат запиту невідомий. Оновіть автоматизації перед поданням іншого запиту.</target>
       </trans-unit>
     </body>
   </file>
@@ -1670,14 +1418,6 @@ The local agent host sends when available. This does not approve future tool act
         <source xml:lang="en">Run requested for automation '{0}'.</source>
         <target>Запит на виконання автоматизації '{0}'.</target>
       </trans-unit>
-      <trans-unit id="chat.automations.cloud.enabled">
-        <source xml:lang="en">Enables managing Only me and Repository cloud automations in known GitHub repositories that support automation management. Disabling this setting does not stop schedules already running on GitHub.</source>
-        <target>Дозволяє керувати автоматизаціями Only me та Repository в відомих репозиторіях GitHub, які підтримують управління автоматизацією. Вимкнення цього налаштування не зупиняє вже запущені розклади на GitHub.</target>
-      </trans-unit>
-      <trans-unit id="chat.automations.enabled">
-        <source xml:lang="en">Enables the Automations feature: scheduling agent sessions to run on a cadence. When disabled, the Automations entry in the Customizations sidebar, the Automations section in the Customizations editor, and the Automation option in the new-session composer are hidden, and scheduled automations are not dispatched.</source>
-        <target>Увімкнення функції Автоматизацій: планування сеансів агентів для виконання з певною періодичністю. Коли вимкнено, запис Автоматизацій у бічній панелі Налаштувань, розділ Автоматизацій у редакторі Налаштувань та опція Автоматизації в композиторі нових сеансів приховані, а заплановані автоматизації не виконуються.</target>
-      </trans-unit>
       <trans-unit id="chat.automations.modal">
         <source xml:lang="en">Opens Automations in an alternative modal catalogue. The default cards and history view is unchanged when disabled.</source>
         <target>Відкриває Автоматизації в альтернативному модальному каталозі. За замовчуванням картки та перегляд історії залишаються незмінними, коли вимкнено.</target>
@@ -1709,6 +1449,14 @@ The local agent host sends when available. This does not approve future tool act
       <trans-unit id="showAutomations">
         <source xml:lang="en">Show Automations</source>
         <target>Показати автоматизації</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/sessions/contrib/automations/browser/automations.desktop.contribution" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="manageAutomations">
+        <source xml:lang="en">Manage Automations</source>
+        <target>Керувати автоматизаціями</target>
       </trans-unit>
     </body>
   </file>
@@ -2032,35 +1780,11 @@ The local agent host sends when available. This does not approve future tool act
       </trans-unit>
     </body>
   </file>
-  <file original="src/vs/sessions/contrib/automations/browser/providerAutomationService" source-language="en" datatype="plaintext" target-language="uk">
+  <file original="src/vs/sessions/contrib/automations/browser/defaultAutomationDialogService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="automationCreateUnavailable">
-        <source xml:lang="en">Connect to an Agent Host that supports automations before creating one.</source>
-        <target>Підключіться до хоста агента, який підтримує автоматизації, перед створенням одного.</target>
-      </trans-unit>
-      <trans-unit id="automationExistingChatUnavailable">
-        <source xml:lang="en">The selected provider does not support scheduling follow-ups in an existing chat.</source>
-        <target>Вибраний постачальник не підтримує планування повторних звернень у вже існуючому чаті.</target>
-      </trans-unit>
-      <trans-unit id="automationOneTimeUnavailable">
-        <source xml:lang="en">The selected provider does not support captured one-time requests.</source>
-        <target>Вибраний постачальник не підтримує захоплені одноразові запити.</target>
-      </trans-unit>
-      <trans-unit id="automationStopUnavailable">
-        <source xml:lang="en">This automation run cannot be stopped from VS Code.</source>
-        <target>Цей запуск автоматизації не можна зупинити з VS Code.</target>
-      </trans-unit>
-      <trans-unit id="automationUnavailable">
-        <source xml:lang="en">Automation '{0}' is unavailable. Its Agent Host may be disconnected or the automation may have been deleted.</source>
-        <target>Автоматизація '{0}' недоступна. Її агент-хост може бути відключений або автоматизацію могли видалити.</target>
-      </trans-unit>
-      <trans-unit id="automations.deleteHistoryUnsupported">
-        <source xml:lang="en">This automation's provider does not support choosing whether to delete run history.</source>
-        <target>Цей постачальник автоматизації не підтримує вибір, чи видаляти історію виконання.</target>
-      </trans-unit>
-      <trans-unit id="automations.deleteRetainedHistoryUnavailable">
-        <source xml:lang="en">This automation's retained run history cannot currently be deleted.</source>
-        <target>Історію виконання цієї автоматизації наразі не можна видалити.</target>
+      <trans-unit id="automation.dialog.close">
+        <source xml:lang="en">Close</source>
+        <target>Закрити</target>
       </trans-unit>
     </body>
   </file>

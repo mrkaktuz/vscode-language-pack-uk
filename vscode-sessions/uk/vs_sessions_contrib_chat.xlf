@@ -50,6 +50,10 @@
         <source xml:lang="en">Your customization was saved, but we couldn't commit it to this session's worktree.</source>
         <target>Ваше налаштування було збережено, але ми не змогли зафіксувати його в робочому дереві цієї сесії.</target>
       </trans-unit>
+      <trans-unit id="customizationsTargetRequired">
+        <source xml:lang="en">Choose a workspace or a chat before managing customizations.</source>
+        <target>Виберіть робочий простір або чат перед управлінням налаштувань.</target>
+      </trans-unit>
       <trans-unit id="deleteFromRepoFailed">
         <source xml:lang="en">Your customization was removed from this session's worktree, but we couldn't apply the change to the default branch. You may need to remove it manually.</source>
         <target>Ваше налаштування було видалено з робочого дерева цієї сесії, але ми не змогли застосувати зміни до основної гілки. Можливо, вам потрібно буде видалити його вручну.</target>
@@ -182,61 +186,13 @@
         <source xml:lang="en">Choose what to customize</source>
         <target>Виберіть, що налаштувати</target>
       </trans-unit>
-      <trans-unit id="sessions.chat.experimental.collapsedSessionOptionsShowIcons">
-        <source xml:lang="en">Controls whether the collapsed session options above the new-session input keep the repository and harness pickers as icons, so they stay accessible without their labels. When disabled, collapsing hides these controls entirely.</source>
-        <target>Контролює, чи згорнуті параметри сесії над полем введення нової сесії зберігають вибірники репозиторію та інструментів у вигляді значків, щоб вони залишалися доступними без своїх міток. Коли вимкнено, згортування повністю приховує ці елементи управління.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.connectorRecommendations">
-        <source xml:lang="en">Controls whether the new-session composer recommends connectors that can add work context to chats.</source>
-        <target>Контролює, чи рекомендує композитор нової сесії з'єднувачі, які можуть додати контекст роботи до чатів.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.environmentPicker">
-        <source xml:lang="en">Controls whether a separate Environment picker chooses where new sessions run in the desktop Agents Window. When disabled, environment choices remain in the workspace and harness pickers.</source>
-        <target>Контролює, чи окремий вибір середовища обирає, де нові сесії виконуються у вікні агентів настільного комп'ютера. Коли вимкнено, вибір середовищ залишається у вибірках робочого простору та системи управління.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.environmentPickerManageRemotes">
-        <source xml:lang="en">Controls whether Remote Environments management and its picker visibility preferences are enabled. Adds a command, a Sessions menu entry, and a Manage Remote Environments entry when the Environment picker and remote agent hosts are enabled. When disabled, saved visibility preferences are ignored but retained.</source>
-        <target>Контролює, чи увімкнено управління віддаленими середовищами та його налаштування видимості вибору. Додає команду, запис у меню Сесії та запис Управління віддаленими середовищами, коли вибір середовища та віддалені хости агентів увімкнені. Коли вимкнено, збережені налаштування видимості ігноруються, але зберігаються.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.newSessionComposerOptionsExpanded">
-        <source xml:lang="en">Controls whether session options are expanded before you first expand or collapse them. Your last choice takes precedence afterward.</source>
-        <target>Контролює, чи параметри сеансу розгортаються перед тим, як ви вперше їх розгорнете або згорнете. Ваш останній вибір має пріоритет після цього.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.remoteEnvironmentsThisComputer">
-        <source xml:lang="en">Controls whether the Remote Environments editor shows a This Computer section for choosing how this computer is shared with other devices. Requires Remote Environments management.</source>
-        <target>Контролює, чи редактор Дистанційних середовищ показує розділ Цей комп'ютер для вибору способу, яким цей комп'ютер ділиться з іншими пристроями. Потрібне управління Дистанційними середовищами.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.welcomeMessages">
-        <source xml:lang="en">Customize the welcome phrases shown above the new-session composer. Use `"mode": "replace"` to use only your phrases, or `"mode": "append"` to add them to the defaults. Use `${name}` inside a phrase to position the welcome name.</source>
-        <target>Налаштуйте вітальні фрази, що відображаються вище композера нової сесії. Використовуйте `"mode": "replace"`, щоб використовувати лише ваші фрази, або `"mode": "append"`, щоб додати їх до стандартних. Використовуйте `${name}` всередині фрази, щоб розмістити вітальне ім'я.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.welcomeMessages.mode">
-        <source xml:lang="en">'replace' uses only your phrases; 'append' adds your phrases to the defaults.</source>
-        <target>'замінити' використовує лише ваші фрази; 'додати' додає ваші фрази до стандартних.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.welcomeMessages.phrases">
-        <source xml:lang="en">Welcome phrases shown above the new-session composer. Use `${name}` to position the welcome name, for example `Back at it, ${name}`. When no name is known, `${name}` and its surrounding separator are removed.</source>
-        <target>Привітальні фрази, що відображаються над композитором нової сесії. Використовуйте `${name}`, щоб розмістити ім'я привітання, наприклад `Знову в справі, ${name}`. Коли ім'я невідоме, `${name}` та його навколишній роздільник видаляються.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.welcomeName">
-        <source xml:lang="en">Specifies the name used in new-session welcome messages. Leave empty to use the first name from your signed-in GitHub profile when available; otherwise, welcome messages omit the name.</source>
-        <target>Вказує ім'я, яке використовується у вітальних повідомленнях нової сесії. Залиште порожнім, щоб використовувати ім'я з вашого профілю GitHub, коли це можливо; в іншому випадку вітальні повідомлення не міститимуть імені.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.welcomePhrases">
-        <source xml:lang="en">Controls whether rotating welcome phrases are shown above the new-session composer.</source>
-        <target>Контролює, чи відображаються обертові привітальні фрази над композитором нової сесії.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.experimental.workspaceOptOut">
-        <source xml:lang="en">Controls whether hovering over or focusing the workspace picker shows a button to chat without a workspace. Requires a compatible harness and environment. Chat remains available in the workspace list when this setting is disabled.</source>
-        <target>Контролює, чи показує наведення курсору або фокусування на виборі робочого простору кнопку для чату без робочого простору. Потрібен сумісний пристрій і середовище. Чат залишається доступним у списку робочих просторів, коли ця настройка вимкнена.</target>
-      </trans-unit>
       <trans-unit id="sessions.chat.hideWelcomeMessage">
         <source xml:lang="en">Hide Welcome Message</source>
         <target>Сховати привітальне повідомлення</target>
       </trans-unit>
-      <trans-unit id="sessions.chat.remoteEnvironments.sharingSetup">
-        <source xml:lang="en">Controls whether the This Computer section of the Remote Environments editor sets up sharing in an expandable form where you compare connection methods and then select Start Sharing, instead of applying each connection method as soon as you select it.</source>
-        <target>Контролює, чи розділ This Computer редактора Remote Environments налаштовує спільний доступ у розширеній формі, де ви порівнюєте методи підключення, а потім обираєте Start Sharing, замість того, щоб застосовувати кожен метод підключення одразу після його вибору.</target>
+      <trans-unit id="sessions.chat.remoteEnvironments.sharingMethodDescriptions">
+        <source xml:lang="en">Controls whether the This Computer section of the Remote Environments editor describes each connection method below its name and, while sharing, says how to connect from another device.</source>
+        <target>Контролює, чи розділ Цей комп'ютер редактора віддалених середовищ описує кожен метод підключення під його назвою і, під час спільного використання, вказує, як підключитися з іншого пристрою.</target>
       </trans-unit>
       <trans-unit id="sessions.chat.setWelcomeName.cleared">
         <source xml:lang="en">Welcome name reset to your GitHub first name when available.</source>
@@ -253,34 +209,6 @@
       <trans-unit id="sessions.chat.setWelcomeName.updated">
         <source xml:lang="en">Welcome name set to {0}.</source>
         <target>Ласкаво просимо, ім'я встановлено на {0}.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic">
-        <source xml:lang="en">Controls which graphic is shown above the welcome message of a new session until you have started two sessions in the Agents window.</source>
-        <target>Контролює, яка графіка відображається над вітальним повідомленням нової сесії, поки ви не почали дві сесії у вікні Агентів.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic.none">
-        <source xml:lang="en">Show no graphic.</source>
-        <target>Не показувати графіку.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic.windowComparison">
-        <source xml:lang="en">Show an animated comparison of one task at a time in the editor window with parallel tasks across copies and projects in the Agents window.</source>
-        <target>Показати анімоване порівняння однієї задачі за раз у вікні редактора з паралельними задачами в копіях та проектах у вікні Агентів.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic.windowOverview">
-        <source xml:lang="en">Show an animation in which the single task of the editor window becomes several tasks side by side in the Agents window.</source>
-        <target>Показати анімацію, в якій єдине завдання вікна редактора перетворюється на кілька завдань поруч у вікні Агентів.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic.windowOverviewStatic">
-        <source xml:lang="en">Show the single task of the editor window next to several tasks side by side in the Agents window.</source>
-        <target>Показати одноразове завдання вікна редактора поруч з кількома завданнями боком до боку у вікні Агентів.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic.workingCopies">
-        <source xml:lang="en">Show an animation in which a project becomes sessions that work in separate copies of that project and in another project.</source>
-        <target>Показати анімацію, в якій проект стає сесіями, що працюють у окремих копіях цього проекту та в іншому проекті.</target>
-      </trans-unit>
-      <trans-unit id="sessions.chat.welcomeGraphic.workingCopiesStatic">
-        <source xml:lang="en">Show a project in the editor window next to sessions that work in separate copies of that project and in another project in the Agents window.</source>
-        <target>Показати проект у вікні редактора поряд із сесіями, які працюють у окремих копіях цього проекту та в іншому проекті у вікні Агентів.</target>
       </trans-unit>
       <trans-unit id="sessions.focusNewSessionBranchPicker">
         <source xml:lang="en">Focus Branch Picker</source>
@@ -388,6 +316,51 @@
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/sessions/contrib/chat/browser/chatFolders.contribution" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chatFolders.addFailed">
+        <source xml:lang="en">Could not add the folder '{0}' to this chat: {1}</source>
+        <target>Не вдалося додати папку '{0}' до цього чату: {1}</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.addFolder">
+        <source xml:lang="en">Folder...</source>
+        <target>Папка...</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.addFolders.open">
+        <source xml:lang="en">&amp;&amp;Add</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Додати</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.addFolders.title">
+        <source xml:lang="en">Add Folders to Chat</source>
+        <target>Додати папки до чату</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.pill">
+        <source xml:lang="en">Folder of this chat, {0} in {1} (Delete to remove it from the chat)</source>
+        <target>Папка цього чату, {0} у {1} (Видалити, щоб прибрати з чату)</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.pills">
+        <source xml:lang="en">Folders of this chat</source>
+        <target>Папки цього чату</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.removeFailed">
+        <source xml:lang="en">Could not remove the folder '{0}' from this chat: {1}</source>
+        <target>Не вдалося видалити папку '{0}' з цього чату: {1}</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.removeFolder">
+        <source xml:lang="en">Remove Folder from Chat</source>
+        <target>Видалити папку з чату</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.trust">
+        <source xml:lang="en">The agent in this chat will read and change files in this folder.</source>
+        <target>Агент у цьому чаті буде читати та змінювати файли в цій папці.</target>
+      </trans-unit>
+      <trans-unit id="chatFolders.trustMany">
+        <source xml:lang="en">The agent in this chat will read and change files in these folders.</source>
+        <target>Агент у цьому чаті буде читати та змінювати файли в цих папках.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/sessions/contrib/chat/browser/getThemeColorsTool" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="getThemeColors.disabled">
@@ -421,30 +394,6 @@
       <trans-unit id="sessions.compareModels">
         <source xml:lang="en">Compare Models</source>
         <target>Порівняти моделі</target>
-      </trans-unit>
-    </body>
-  </file>
-  <file original="src/vs/sessions/contrib/chat/browser/newSessionFolderQuickPickAction" source-language="en" datatype="plaintext" target-language="uk">
-    <body>
-      <trans-unit id="sessions.newSession.pickFolderQuickPick.browse">
-        <source xml:lang="en">Browse...</source>
-        <target>Перегляд...</target>
-      </trans-unit>
-      <trans-unit id="sessions.newSession.pickFolderQuickPick.failed">
-        <source xml:lang="en">Unable to select the folder for the new session.</source>
-        <target>Неможливо вибрати папку для нової сесії.</target>
-      </trans-unit>
-      <trans-unit id="sessions.newSession.pickFolderQuickPick.label">
-        <source xml:lang="en">New Session in Folder...</source>
-        <target>Нова сесія в папці...</target>
-      </trans-unit>
-      <trans-unit id="sessions.newSession.pickFolderQuickPick.placeholder">
-        <source xml:lang="en">Select a folder to start a new session in</source>
-        <target>Виберіть папку, щоб розпочати нову сесію в</target>
-      </trans-unit>
-      <trans-unit id="sessions.newSession.pickFolderQuickPick.recent">
-        <source xml:lang="en">Recent</source>
-        <target>Останній</target>
       </trans-unit>
     </body>
   </file>
@@ -1002,6 +951,10 @@
         <source xml:lang="en">Use a chat tab's Close button to close it without deleting it. Reopen it from the Chats menu.</source>
         <target>Використовуйте кнопку Закрити на вкладці чату, щоб закрити її без видалення. Відкрийте її з меню Чати.</target>
       </trans-unit>
+      <trans-unit id="sessionsChat.closeOtherChats">
+        <source xml:lang="en">To close every other chat tab in the tab row at once, focus a chat tab, open its context menu{0}, and choose Close Others. This includes the main chat. Chats closed this way are not offered by Reopen Closed Chat or Session; reopen them from the Chats menu, or open the main chat from its row in the Sessions list. A new chat that was never sent is deleted.</source>
+        <target>Щоб закрити всі інші вкладки чату в рядку вкладок одночасно, зосередьтеся на вкладці чату, відкрийте її контекстне меню{0} і виберіть Закрити інші. Це включає основний чат. Чати, закриті таким чином, не пропонуються для повторного відкриття закритого чату або сесії; повторно відкрийте їх з меню Чати або відкрийте основний чат з його рядка в списку Сесії. Новий чат, який ніколи не був надісланий, видаляється.</target>
+      </trans-unit>
       <trans-unit id="sessionsChat.closePane">
         <source xml:lang="en">When multiple session panes are visible, move focus to a pane header and activate Close to remove that pane from the grid. Closing a pane keeps the session and its worktree available in the Sessions list.</source>
         <target>Коли видно кілька панелей сесій, перемістіть фокус на заголовок панелі та активуйте Закрити, щоб видалити цю панель з сітки. Закриття панелі зберігає сесію та її робоче дерево доступними в списку Сесій.</target>
@@ -1278,6 +1231,10 @@
         <source xml:lang="en">In Inbox Mode, use Tab to reach the workspace and environment pickers above the list. Enter, Space, or Down Arrow opens a dropdown. Use Up and Down Arrow and Enter to choose, or Escape to return focus. Choose All Workspaces and All Environments to clear the scope.</source>
         <target>У режимі Вхідних повідомлень використовуйте Tab, щоб дістатися до вибору робочого простору та середовища над списком. Enter, Space або стрілка вниз відкриває випадаюче меню. Використовуйте стрілки вгору та вниз і Enter для вибору, або Escape, щоб повернути фокус. Виберіть Усі робочі простори та Усі середовища, щоб очистити область.</target>
       </trans-unit>
+      <trans-unit id="sessionsChat.inboxScopeHidden">
+        <source xml:lang="en">Enable {0} to show workspace and environment pickers above the list in Inbox Mode.</source>
+        <target>Увімкніть {0}, щоб показати вибір робочого простору та середовища над списком у режимі "Вхідні".</target>
+      </trans-unit>
       <trans-unit id="sessionsChat.inboxSendNavigation">
         <source xml:lang="en">The {0} setting controls navigation after replying or approving a request in Inbox. Its default, auto, keeps you in the current conversation when a screen reader is attached. Set it to off to always stay, on to always advance to another Inbox session, or newSession to open New Session and focus its input.</source>
         <target>Налаштування {0} контролює навігацію після відповіді або затвердження запиту в Inbox. Його значення за замовчуванням, auto, дозволяє залишатися в поточній розмові, коли підключено екранний читач. Встановіть його на off, щоб завжди залишатися, на on, щоб завжди переходити до іншої сесії Inbox, або на newSession, щоб відкрити Нову сесію та зосередити увагу на її введенні.</target>
@@ -1359,12 +1316,12 @@
         <target>Перейдіть до попередньої сесії в списку{0}.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.nestedCustomGroups">
-        <source xml:lang="en">Focus a group's heading and open its context menu{0} for Create Subgroup and other group actions. Each group's level is announced.</source>
-        <target>Зосередьтеся на заголовку групи та відкрийте її контекстне меню{0} для створення підгрупи та інших дій з групою. Рівень кожної групи оголошується.</target>
+        <source xml:lang="en">Focus a group's heading and open its context menu{0} for Pin, Unpin, Create Subgroup and other group actions. A pinned group is listed in the Pinned section. Each group's level is announced.</source>
+        <target>Зосередьтеся на заголовку групи та відкрийте її контекстне меню{0} для закріплення, зняття закріплення, створення підгрупи та інших дій з групою. Закріплена група відображається в розділі Закріплені. Рівень кожної групи оголошується.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.nestedGroupingSections">
-        <source xml:lang="en">Focus a section heading and open its context menu{0} for Move to Group or Remove from Group.</source>
-        <target>Зосередьтеся на заголовку розділу та відкрийте його контекстне меню{0} для Перемістити до групи або Видалити з групи.</target>
+        <source xml:lang="en">Focus a section heading and open its context menu{0} for Pin, Unpin, Move to Group or Remove from Group.</source>
+        <target>Зосередьтеся на заголовку секції та відкрийте його контекстне меню{0} для Закріпити, Відкріпити, Перемістити до групи або Видалити з групи.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.nestedSessionWorkspace">
         <source xml:lang="en">New Nested Session{0} opens a composer for the session's host. Use its folder picker to choose a workspace or No Workspace. For a Git folder, the New Worktree checkbox and branch picker configure isolation.</source>
@@ -1377,6 +1334,10 @@
       <trans-unit id="sessionsChat.newChatAgentPicker">
         <source xml:lang="en">When a session supports several harnesses, use Tab to reach Harness for New Chat in its session options and Enter or Space to open it. Use arrow keys and Enter to choose. Unavailable options describe why they cannot be selected.</source>
         <target>Коли сесія підтримує кілька ременів, використовуйте Tab, щоб дістатися до Ремінь для Нового Чату у його параметрах сесії, і натисніть Enter або Space, щоб відкрити його. Використовуйте стрілки і Enter, щоб вибрати. Непридатні опції описують, чому їх не можна вибрати.</target>
+      </trans-unit>
+      <trans-unit id="sessionsChat.newWorkspace">
+        <source xml:lang="en">To create a workspace, run New Workspace... from the Command Palette. When New Session in the Sessions header is a split button, you can also focus it, press Right Arrow to reach More Actions, and choose New Workspace... there. In the Workspace editor, open accessibility help{0} for its fields.</source>
+        <target>Щоб створити робочий простір, запустіть Новий робочий простір... з палітри команд. Коли Новий сеанс у заголовку Сеанси є кнопкою з розділенням, ви також можете навести на неї фокус, натиснути Стрілка вправо, щоб дістатися до Більше дій, і вибрати там Новий робочий простір.... У редакторі робочого простору відкрийте допомогу з доступності{0} для його полів.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.offlineDraft">
         <source xml:lang="en">While a cloud sandbox connects, you can read history and compose a draft; Send, mode, and permissions remain unavailable until it is ready. If connecting fails, use Tab to reach Retry in the banner and press Enter or Space. Retry does not send your draft.</source>
@@ -1519,12 +1480,16 @@
         <target>Відкрийте фільтр сесій для середовища, створеного в, Harness та покажіть параметри. Вибрані параметри включені. Скидання фільтрів відновлює значення за замовчуванням; його повідомлення про скасування відновлює ваші попередні фільтри. На настільному комп'ютері, Додаткові дії пропонують компактний вигляд та згортання всіх груп. На телефоні використовуйте сортування та пошук.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.sessionGrid">
-        <source xml:lang="en">Session panes form a separate grid from each session's chat groups. Focus the session to the left{0}, right{1}, above{2}, or below{3}. Navigate to the View on the Left{4}, Right{5}, Above{6}, and Below{7} do the same in this grid. The Session Layout menu and Command Palette offer movement, resizing, and Arrange Sessions in a Balanced Grid commands.</source>
-        <target>Панелі сесії формують окрему сітку для груп чатів кожної сесії. Сфокусуйте сесію ліворуч{0}, праворуч{1}, зверху{2} або знизу{3}. Перейдіть до Перегляду зліва{4}, справа{5}, зверху{6} та знизу{7}, щоб зробити те ж саме в цій сітці. Меню макета сесії та палітра команд пропонують команди переміщення, зміни розміру та впорядкування сесій у збалансованій сітці.</target>
+        <source xml:lang="en">Session panes form a separate grid from each session's chat groups. Focus the session to the left{0}, right{1}, above{2}, or below{3}. Navigate to the View on the Left{4}, Right{5}, Above{6}, and Below{7} do the same in this grid. Move the focused session left{8}, right{9}, above{10}, or below{11}, swapping places with the pane there, a chat split out of its session included. Dock the focused session to the left{13}, right{14}, above{15}, or below{16} of the session there to change the arrangement. Reset Session Sizes{12} gives the panes, and the chats split within each session, equal sizes. Maximize{17} lets the focused session fill the grid, or restores its size. Dropping a session that a pane already shows on the middle of another pane swaps the two; any other session replaces what that pane shows. The Session Layout menu and Command Palette also offer resizing and Arrange Sessions in a Balanced Grid commands.</source>
+        <target>Панелі сесій формують окрему сітку для груп чатів кожної сесії. Зосередьте сесію зліва{0}, справа{1}, зверху{2} або знизу{3}. Перейдіть до Перегляду зліва{4}, справа{5}, зверху{6} та знизу{7}, щоб зробити те ж саме в цій сітці. Перемістіть зосереджену сесію вліво{8}, вправо{9}, вгору{10} або вниз{11}, обмінюючись місцями з панеллю там, включаючи чат, що вийшов зі своєї сесії. Прикрепіть зосереджену сесію зліва{13}, справа{14}, зверху{15} або знизу{16} від сесії там, щоб змінити розташування. Скидання розмірів сесій{12} надає панелям та чатам, що розділені в кожній сесії, однакові розміри. Максимізувати{17} дозволяє зосередженій сесії заповнити сітку або відновити її розмір. Переміщення сесії, яку панель вже показує, в середину іншої панелі обмінює їх місцями; будь-яка інша сесія замінює те, що показує ця панель. Меню Розклад сесій та Палітра команд також пропонують команди зміни розміру та Упорядкувати сесії в збалансованій сітці.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.sessionOrdering">
         <source xml:lang="en">On desktop, the Filter Sessions menu offers Ordering and Grouping submenus. Grouping by Repository lists the sessions of each GitHub repository together, whether they run on This Computer, in Cloud, or on a remote host. Sessions without a GitHub repository stay in their workspace section. Grouping by Environment lists sessions together under This Computer, Cloud, or their remote host, across agents and workspaces. When grouping by Workspace, Repository, or Environment, Show switches between Recent and All sessions. Current choices are checked inside the submenus. Use the Right arrow key to open a submenu, the Left arrow key to return, and Enter or Space to choose an option.</source>
         <target>На десктопі меню Фільтрувати сесії пропонує підменю Замовлення та Групування. Групування за Репозиторієм перераховує сесії кожного репозиторію GitHub разом, незалежно від того, чи вони виконуються на Цьому Комп'ютері, у Хмарі або на віддаленому хості. Сесії без репозиторію GitHub залишаються у своїй секції робочого простору. Групування за Середовищем перераховує сесії разом під Цим Комп'ютером, Хмарою або їх віддаленим хостом, через агентів та робочі простори. При групуванні за Робочим простором, Репозиторієм або Середовищем, Показати перемикається між Останніми та Усіма сесіями. Поточні вибори відмічені всередині підменю. Використовуйте клавішу Стрілка вправо, щоб відкрити підменю, клавішу Стрілка вліво, щоб повернутися, та Enter або Пробіл, щоб вибрати опцію.</target>
+      </trans-unit>
+      <trans-unit id="sessionsChat.sessionWorkspaces">
+        <source xml:lang="en">When This Computer is selected, the workspace picker lists your workspaces, named sets of folders, under Workspaces. Choosing one starts the session in its default folder, with its other folders when the harness can work in several. Press Tab from a workspace to move through its actions, such as Edit Workspace and Remove Workspace.</source>
+        <target>Коли цей комп'ютер вибрано, вибір робочого простору перераховує ваші робочі простори, які є іменованими наборами папок, під Робочі простори. Вибір одного з них починає сесію у його папці за замовчуванням, з іншими папками, коли система може працювати з кількома. Натисніть Tab з робочого простору, щоб переміщатися між його діями, такими як Редагувати робочий простір та Видалити робочий простір.</target>
       </trans-unit>
       <trans-unit id="sessionsChat.sessionsListChatContextMenu">
         <source xml:lang="en">Open a nested chat's context menu to rename it, open it to the side, or, when supported, permanently delete it. Agent Host chats also offer Copy Link.</source>
@@ -1610,6 +1575,10 @@
         <source xml:lang="en">In a new session, the welcome heading is announced when shown. To disable this announcement, set accessibility.verbosity.newSessionWelcome to false. Press Tab to reach Customize Welcome Message beside the welcome heading, or open its context menu{0}. Choose Name to enter a custom name, or clear it to use your GitHub first name when available. Choose Phrases to open the setting where you add or replace welcome phrases, using {1} to position the name.</source>
         <target>У новій сесії заголовок привітання оголошується, коли його показують. Щоб вимкнути це оголошення, встановіть accessibility.verbosity.newSessionWelcome в false. Натисніть Tab, щоб дістатися до Налаштувати повідомлення про привітання поруч із заголовком привітання, або відкрийте його контекстне меню{0}. Виберіть Ім'я, щоб ввести власне ім'я, або очистіть його, щоб використовувати своє ім'я з GitHub, якщо воно доступне. Виберіть Фрази, щоб відкрити налаштування, де ви можете додати або замінити фрази привітання, використовуючи {1} для розміщення імені.</target>
       </trans-unit>
+      <trans-unit id="sessionsChat.workPresentation">
+        <source xml:lang="en">An agent can end its work with a presentation: a summary with recordings, screenshots, or diagrams, and buttons for the next step, such as Create PR. Choosing a button sends its message to the agent, and the buttons stay available after you decide. Under Needs your call, each item has its own option buttons; pressing one selects it and pressing it again clears it, and Send Decisions sends every choice as one message. Use Tab to move through a presentation and arrow keys to switch between its visual tabs. Under a recording, Comment at the current time opens a field for a comment on that moment; Enter adds it with the frame to the chat input, and each comment's marker seeks back to it. The Annotate button of a screenshot or recording opens a dialog to draw on it and add a note; Add to Chat attaches the result to the chat input, and Escape closes the dialog. The chat Accessible View{0} presents each presentation as text.</source>
+        <target>Агент може завершити свою роботу з презентацією: резюме з записами, скріншотами або діаграмами, а також кнопками для наступного кроку, такими як Створити PR. Вибір кнопки надсилає своє повідомлення агенту, а кнопки залишаються доступними після вашого рішення. Під Needs your call кожен елемент має свої кнопки опцій; натискання однієї вибирає її, а повторне натискання очищає, а Надіслати рішення надсилає кожен вибір як одне повідомлення. Використовуйте Tab для переміщення по презентації та стрілки для перемикання між її візуальними вкладками. Під записом, Коментар на поточний момент відкриває поле для коментаря про цей момент; Enter додає його з кадром до чату, а маркер кожного коментаря повертає до нього. Кнопка Анотувати на скріншоті або запису відкриває діалог для малювання на ньому та додавання нотатки; Додати до чату прикріплює результат до чату, а Escape закриває діалог. Доступний перегляд чату {0} представляє кожну презентацію у вигляді тексту.</target>
+      </trans-unit>
       <trans-unit id="sessionsChat.workspace">
         <source xml:lang="en">Use Tab or Shift+Tab to navigate to the workspace picker and choose a workspace for your session. Opening the picker focuses its search input so you can immediately type to filter workspaces. If quick chats are available, you can also choose Chat to start a workspace-less chat.</source>
         <target>Використовуйте Tab або Shift+Tab, щоб перейти до вибору робочого простору та обрати робочий простір для вашої сесії. Відкриття вибору фокусується на його полі пошуку, тому ви можете відразу почати вводити текст для фільтрації робочих просторів. Якщо доступні швидкі чати, ви також можете обрати Чат, щоб розпочати чат без робочого простору.</target>
@@ -1617,6 +1586,10 @@
       <trans-unit id="sessionsChat.worktreeCleanupSuggestion">
         <source xml:lang="en">Use Open Worktree Cleanup from the Command Palette or Sessions More Actions to review session storage. In a storage suggestion, Tab reaches Open Worktree Cleanup, Don't Show Again, and Dismiss Session Storage Suggestion. Enter or Space activates them; Escape dismisses the suggestion. Don't Show Again disables future suggestions and announcements.</source>
         <target>Використовуйте Open Worktree Cleanup з палітри команд або Додаткові дії сесій, щоб переглянути зберігання сесій. У пропозиції зберігання Tab переходить до Open Worktree Cleanup, Don't Show Again та Dismiss Session Storage Suggestion. Enter або Space активують їх; Escape закриває пропозицію. Don't Show Again вимикає майбутні пропозиції та оголошення.</target>
+      </trans-unit>
+      <trans-unit id="sessionsChat.worktreeForAllFolders">
+        <source xml:lang="en">When a new session's folders are in several Git repositories, the isolation picker also offers New Worktree for All Folders, which creates a worktree of each repository. New Worktree then creates a worktree of the default folder only.</source>
+        <target>Коли папки нової сесії знаходяться в кількох репозиторіях Git, вибір ізоляції також пропонує Новий робочий каталог для всіх папок, що створює робочий каталог для кожного репозиторію. Новий робочий каталог тоді створює робочий каталог лише для папки за замовчуванням.</target>
       </trans-unit>
     </body>
   </file>
@@ -1681,6 +1654,10 @@
       <trans-unit id="agentsHandoff.sessionNotFound">
         <source xml:lang="en">The linked session could not be found: {0}</source>
         <target>Не вдалося знайти пов'язану сесію: {0}</target>
+      </trans-unit>
+      <trans-unit id="agentsHandoff.trustDevContainerFolder">
+        <source xml:lang="en">An agent session will be able to read files, run commands, and make changes in this folder.</source>
+        <target>Сесія агента зможе читати файли, виконувати команди та вносити зміни в цю папку.</target>
       </trans-unit>
       <trans-unit id="savingAgentsWindowRequestActivity">
         <source xml:lang="en">Saving Agent Host request activity</source>

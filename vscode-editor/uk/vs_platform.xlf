@@ -528,8 +528,8 @@ A keybinding</note>
         <target>Пісочниця в контейнері розробки</target>
       </trans-unit>
       <trans-unit id="agentHostSandboxToggle.devContainerTitle">
-        <source xml:lang="en">Start the Dev Container with the additional Docker options that terminal sandboxing requires. This relaxes the outer container's isolation; terminal commands still run inside their own sandbox.</source>
-        <target>Запустіть Dev Container з додатковими параметрами Docker, які вимагає пісочниця терміналу. Це знижує ізоляцію зовнішнього контейнера; команди терміналу все ще виконуються у своїй власній пісочниці.</target>
+        <source xml:lang="en">Start the Dev Container with the additional Docker options that sandboxing requires. This relaxes the outer container's isolation; commands and tools still run inside their own sandbox.</source>
+        <target>Запустіть Dev Container з додатковими параметрами Docker, які вимагає пісочниця. Це послаблює ізоляцію зовнішнього контейнера; команди та інструменти все ще виконуються у своїй власній пісочниці.</target>
       </trans-unit>
       <trans-unit id="agentHostSandboxToggle.devContainerUnavailableEnabledTitle">
         <source xml:lang="en">Sandboxing is requested for this session, but this Dev Container was started without the required Docker options. Recreate it with sandboxing enabled, or turn sandboxing off for this session if your organization permits it.</source>
@@ -540,8 +540,8 @@ A keybinding</note>
         <target>Цей Dev Container був запущений без параметрів Docker, необхідних для пісочниці. Створіть його заново з увімкненою пісочницею, щоб використовувати цю опцію.</target>
       </trans-unit>
       <trans-unit id="agentHostSandboxToggle.label">
-        <source xml:lang="en">Sandboxing for terminal</source>
-        <target>Пісочниця для терміналу</target>
+        <source xml:lang="en">Sandbox</source>
+        <target>Пісочниця</target>
       </trans-unit>
       <trans-unit id="agentHostSandboxToggle.managedBypassTitle">
         <source xml:lang="en">Your organization allows you to turn sandboxing off for this session. Changes are subject to runtime approval.</source>
@@ -552,8 +552,8 @@ A keybinding</note>
         <target>Пісочниця є обов'язковою для вашої організації.</target>
       </trans-unit>
       <trans-unit id="agentHostSandboxToggle.title">
-        <source xml:lang="en">Run this session's terminal commands inside a sandbox that restricts file system and network access. The applied setting is saved for this session and checked against your organization's current requirements when restored.</source>
-        <target>Запустіть термінальні команди цієї сесії в пісочниці, яка обмежує доступ до файлової системи та мережі. Застосоване налаштування зберігається для цієї сесії та перевіряється на відповідність поточним вимогам вашої організації під час відновлення.</target>
+        <source xml:lang="en">Run this session's commands and tools inside a sandbox that restricts file system and network access. The applied setting is saved for this session and checked against your organization's current requirements when restored.</source>
+        <target>Запустіть команди та інструменти цієї сесії в пісочниці, яка обмежує доступ до файлової системи та мережі. Застосоване налаштування зберігається для цієї сесії та перевіряється на відповідність поточним вимогам вашої організації під час відновлення.</target>
       </trans-unit>
     </body>
   </file>
@@ -764,8 +764,8 @@ Close this dialog to apply the change with your next message after the current t
         <target>Copilot керовані налаштування обмежують виявлення під час виконання, включаючи виконувані розширення Copilot, але значення, що надходять лише через політику VS Code, не досягають цих шляхів, а автономні інструкції все ще не мають еквівалентного покриття під час виконання.</target>
       </trans-unit>
       <trans-unit id="policyGap.hooks">
-        <source xml:lang="en">Copilot sessions skip repository and custom agent hooks, but the Copilot runtime still runs user hooks and the hooks of plugins it loads from a folder.</source>
-        <target>Сесії Copilot пропускають хуки репозиторіїв та кастомних агентів, але середовище виконання Copilot все ще виконує хуки користувачів та хуки плагінів, які воно завантажує з папки.</target>
+        <source xml:lang="en">Copilot sessions skip repository, user, plugin and custom agent hooks, but still run hooks set by Copilot managed policy and the hooks of plugins it requires, which Local does not run.</source>
+        <target>Сесії Copilot пропускають хуки репозиторію, користувача, плагіна та користувацького агента, але все ще виконують хуки, встановлені політикою, керованою Copilot, та хуки плагінів, які він вимагає, які Local не виконує.</target>
       </trans-unit>
       <trans-unit id="policyGap.managedHooks">
         <source xml:lang="en">Shared prompt discovery filters hooks, but the VS Code-only requirement is not delivered to runtime file hooks. Runtime-native managed-hook and SDK callback behavior needs separate verification.</source>
@@ -976,12 +976,20 @@ Close this dialog to apply the change with your next message after the current t
         <target>Codex Агент</target>
       </trans-unit>
       <trans-unit id="agentHost.config.computerUseEnabled.description">
-        <source xml:lang="en">Whether local Copilot agent sessions on macOS and Windows offer GitHub's Computer Use plugin.</source>
-        <target>Чи пропонують локальні сесії агента Copilot на macOS та Windows плагін GitHub для використання комп'ютера.</target>
+        <source xml:lang="en">Whether Copilot agent sessions on macOS and Windows offer GitHub's Computer Use plugin to operate desktop applications on the machine running the agent host.</source>
+        <target>Чи пропонують сесії агента Copilot на macOS та Windows плагін Computer Use від GitHub для роботи з настільними додатками на машині, що виконує хост агента.</target>
       </trans-unit>
       <trans-unit id="agentHost.config.computerUseEnabled.title">
         <source xml:lang="en">Computer Use</source>
         <target>Використання комп'ютера</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.defaultUrlAllowRules.description">
+        <source xml:lang="en">Allow rules that mirror built-in URL approval defaults. They never satisfy a confirmation that a permissions reviewer requires.</source>
+        <target>Дозволити правила, які відображають вбудовані за замовчуванням налаштування схвалення URL. Вони ніколи не задовольняють підтвердження, яке вимагає рецензент дозволів.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.defaultUrlAllowRules.title">
+        <source xml:lang="en">Default URL Allow Rules</source>
+        <target>Правила дозволу URL за замовчуванням</target>
       </trans-unit>
       <trans-unit id="agentHost.config.deferredTitleGeneration.description">
         <source xml:lang="en">Seed titles immediately and refine them in the background if the first response turn completes successfully, without asking the active agent to name chats. Explicit rename tools remain available. Overrides active agent title generation for new sessions; existing sessions and their chats retain their strategy.</source>
@@ -1016,8 +1024,8 @@ Close this dialog to apply the change with your next message after the current t
         <target>Редагувати телеметрію</target>
       </trans-unit>
       <trans-unit id="agentHost.config.extensionPermissionApprovals.description">
-        <source xml:lang="en">Per-extension-identity decisions for letting Copilot extensions load with privileged capabilities, such as registering hooks, or read sensitive environment variables, in all sessions on this agent host. Identities include the extension name and the requested capabilities or variable names. Decisions about a project's extensions to read sensitive environment variables are never stored. Remove an entry to ask again.</source>
-        <target>Рішення щодо ідентичності за розширенням для дозволу завантаження розширень Copilot з привілейованими можливостями, такими як реєстрація хуків або читання чутливих змінних середовища, у всіх сеансах на цьому хості агента. Ідентичності включають назву розширення та запитувані можливості або назви змінних. Рішення щодо розширень проекту для читання чутливих змінних середовища ніколи не зберігаються. Видаліть запис, щоб запитати знову.</target>
+        <source xml:lang="en">Per-extension-identity decisions for letting Copilot extensions start, or read sensitive environment variables, in all sessions on this agent host. Identities are the extension name, followed by the requested variable names for environment variables. Decisions about a project's extensions to read sensitive environment variables are never stored. Remove an entry to ask again.</source>
+        <target>Рішення щодо ідентичності за розширенням для дозволу розширенням Copilot починати або читати чутливі змінні середовища у всіх сеансах на цьому хосту агента. Ідентичності - це назва розширення, за якою слідують запитані назви змінних для змінних середовища. Рішення щодо розширень проекту для читання чутливих змінних середовища ніколи не зберігаються. Видаліть запис, щоб запитати знову.</target>
       </trans-unit>
       <trans-unit id="agentHost.config.extensionPermissionApprovals.entry">
         <source xml:lang="en">Extension Permission Decision</source>
@@ -1026,6 +1034,14 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.extensionPermissionApprovals.title">
         <source xml:lang="en">Extension Permission Approvals</source>
         <target>Схвалення дозволів на розширення</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.gitTurnCheckpoints.description">
+        <source xml:lang="en">Whether the Agent Host captures git checkpoints when a session starts and at the start and end of each turn.</source>
+        <target>Чи агент-хост захоплює контрольні точки git, коли сесія починається, а також на початку та в кінці кожного ходу.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.gitTurnCheckpoints.title">
+        <source xml:lang="en">Git Turn Checkpoints</source>
+        <target>Git Перевірка контрольних точок</target>
       </trans-unit>
       <trans-unit id="agentHost.config.githubArtifactIgnoredChecks.description">
         <source xml:lang="en">Check-name patterns that do not need to pass before a pull request artifact is automatically marked ready.</source>
@@ -1056,8 +1072,8 @@ Close this dialog to apply the change with your next message after the current t
         <target>Глобальне автоматичне схвалення</target>
       </trans-unit>
       <trans-unit id="agentHost.config.hooksEnabled.description">
-        <source xml:lang="en">Whether VS Code's `chat.useHooks` setting allows hooks. When `false`, Copilot sessions run no repository hooks, custom agent hooks, or plugin hooks that VS Code runs itself.</source>
-        <target>Чи дозволяє налаштування `chat.useHooks` у VS Code використання хуків. Коли `false`, сесії Copilot не виконують жодних хуків репозиторію, хуків користувацького агента або хуків плагінів, які самостійно виконує VS Code.</target>
+        <source xml:lang="en">Whether VS Code's `chat.useHooks` setting allows hooks. When `false`, Copilot sessions run no repository, user, plugin or custom agent hooks. Managed policy hooks, and hooks of plugins that managed policy requires, still run.</source>
+        <target>Чи дозволяє налаштування `chat.useHooks` у VS Code використовувати хуки. Коли `false`, сесії Copilot не виконують жодних хуків репозиторію, користувача, плагіна чи кастомного агента. Хуки керованої політики та хуки плагінів, які вимагає керована політика, все ще виконуються.</target>
       </trans-unit>
       <trans-unit id="agentHost.config.hooksEnabled.title">
         <source xml:lang="en">Hooks</source>
@@ -1130,6 +1146,14 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.httpSystemCertificatesNode.title">
         <source xml:lang="en">HTTP System Certificates Node</source>
         <target>HTTP Системні Сертифікати Вузла</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.inboxPrioritiesDecisions.description">
+        <source xml:lang="en">Whether directly connected clients may ask Copilot decision models with the host's account which of the user's priorities a session matches.</source>
+        <target>Чи можуть безпосередньо підключені клієнти запитувати у моделей рішень Copilot з облікового запису хоста, які з пріоритетів користувача відповідають сесії.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.inboxPrioritiesDecisions.title">
+        <source xml:lang="en">Inbox Priorities Decisions</source>
+        <target>Пріоритети вхідних повідомлень Рішення</target>
       </trans-unit>
       <trans-unit id="agentHost.config.keepAwake.always">
         <source xml:lang="en">Prevent idle sleep while a chat is working, even on battery power.</source>
@@ -1299,13 +1323,29 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">MCP Tool Routing</source>
         <target>MCP Інструмент Маршрутизації</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.modelRouterDecisionModel.description">
+        <source xml:lang="en">The id of the decision model that picks a model router's route for each turn. Empty uses the default decision model.</source>
+        <target>Ідентифікатор моделі рішення, яка вибирає маршрут маршрутизатора моделі для кожного повороту. Пустий використовує модель рішення за замовчуванням.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.modelRouterDecisionModel.title">
+        <source xml:lang="en">Model Router Decision Model</source>
+        <target>Модель маршрутизатора рішення</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.modelRouterEnabled.description">
-        <source xml:lang="en">Whether model routers from ~/.agents/model-routers are offered as Copilot models.</source>
-        <target>Чи моделі маршрутизаторів з ~/.agents/model-routers пропонуються як моделі Copilot.</target>
+        <source xml:lang="en">Whether model routers are offered as Copilot models: the routers in ~/.agents/model-routers and ~/.copilot/model-routers, and the routers that clients register.</source>
+        <target>Чи моделі маршрутизаторів пропонуються як моделі Copilot: маршрутизатори в ~/.agents/model-routers та ~/.copilot/model-routers, а також маршрутизатори, які реєструють клієнти.</target>
       </trans-unit>
       <trans-unit id="agentHost.config.modelRouterEnabled.title">
         <source xml:lang="en">Model Routers</source>
         <target>Моделі маршрутизаторів</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.needsYouDecisions.description">
+        <source xml:lang="en">Whether directly connected clients may ask Copilot decision models with the host's account whether a finished session needs the user.</source>
+        <target>Чи можуть безпосередньо підключені клієнти запитувати у моделей рішень Copilot з облікового запису хоста, чи потрібен користувач для завершеної сесії.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.needsYouDecisions.title">
+        <source xml:lang="en">Needs You Decisions</source>
+        <target>Потребуєте Ви Рішення</target>
       </trans-unit>
       <trans-unit id="agentHost.config.overlapProviderPreparation.description">
         <source xml:lang="en">Whether agents prepare their session for a turn while the turn-start checkpoint is captured, instead of after it.</source>
@@ -1322,6 +1362,26 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.prewarmSessions.title">
         <source xml:lang="en">Prewarm Sessions</source>
         <target>Попереднє прогрівання сесій</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.resumeSessions.afterRestart">
+        <source xml:lang="en">Continue working sessions after VS Code restarts itself, for example to install an update, but not after it quits.</source>
+        <target>Продовжуйте робочі сесії після перезапуску VS Code, наприклад, для встановлення оновлення, але не після його виходу.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.resumeSessions.afterShutdown">
+        <source xml:lang="en">Continue working sessions whenever VS Code starts again after it shut down, including after it quits.</source>
+        <target>Продовжуйте сесії роботи щоразу, коли VS Code знову запускається після закриття, включаючи після виходу.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.resumeSessions.off">
+        <source xml:lang="en">Never continue working sessions automatically.</source>
+        <target>Ніколи не продовжуйте робочі сесії автоматично.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.resumeSessionsAfterRestart.description">
+        <source xml:lang="en">Controls after which shutdowns chats that were working continue automatically once the Agent Host has started again.</source>
+        <target>Контролі, після яких закриті чати, що працювали, продовжують автоматично, як тільки Агент Хост знову запуститься.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.resumeSessionsAfterRestart.title">
+        <source xml:lang="en">Resume Sessions After Restart</source>
+        <target>Відновити сесії після перезавантаження</target>
       </trans-unit>
       <trans-unit id="agentHost.config.sessionModelOptions.description">
         <source xml:lang="en">Controls whether agents can choose a model's reasoning effort and context size in `create_session`, and how they find the models and options.</source>
@@ -1430,6 +1490,14 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.utilitySmallModel.title">
         <source xml:lang="en">Utility Model</source>
         <target>Корисна модель</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.workPresentation.description">
+        <source xml:lang="en">Whether agents can present finished work to the user with the `present_work` tool.</source>
+        <target>Чи можуть агенти представити завершену роботу користувачу за допомогою інструменту `present_work`.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.workPresentation.title">
+        <source xml:lang="en">Work Presentations</source>
+        <target>Презентації на роботі</target>
       </trans-unit>
       <trans-unit id="agentHost.config.workspaceSnapshot.description">
         <source xml:lang="en">Whether the first turn of a new Copilot chat includes a bounded file-name snapshot of its working directories.</source>
@@ -1596,8 +1664,8 @@ Close this dialog to apply the change with your next message after the current t
   <file original="src/vs/platform/agentHost/common/agentHostStarter.config.contribution" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="chat.agentHost.agentOrchestrationLimits">
-        <source xml:lang="en">Controls per-session limits, over a sliding one-hour window, on sessions and chats created and messages sent, and the depth of recursive session spawning, by Agent Host session tools. Confirmation requirements and input validation are unchanged.</source>
-        <target>Контролює обмеження за сесією, протягом ковзного одногодинного вікна, на сесії та чати, що створюються, і повідомлення, що надсилаються, а також глибину рекурсивного створення сесій за допомогою інструментів сесії Агентського Хоста. Вимоги до підтвердження та валідація введення залишилися незмінними.</target>
+        <source xml:lang="en">Controls per-session limits, over a sliding one-hour window, on sessions and chats created and messages sent, and the depth of recursive session spawning, by Agent Host session tools. When a session reaches its limit on sessions, chats, or messages, you're asked whether to allow more, except in Autopilot or with auto-reply on, where the tool is refused. Remote session messages have the same limit, counted separately in each Agents window. Confirmation requirements and input validation are unchanged.</source>
+        <target>Контролює обмеження за сесією, протягом ковзного одногодинного вікна, на сесії та чати, що створюються, і повідомлення, що надсилаються, а також глибину рекурсивного створення сесій за допомогою інструментів сесії Agent Host. Коли сесія досягає свого ліміту на сесії, чати або повідомлення, вам запитують, чи дозволити більше, за винятком режиму Autopilot або з увімкненою автоматичною відповіддю, де інструмент відмовляється. Повідомлення віддаленої сесії мають той же ліміт, який обліковується окремо в кожному вікні Agents. Вимоги до підтвердження та валідація введення залишаються незмінними.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.agentOrchestrationLimits.off">
         <source xml:lang="en">Do not enforce the limits.</source>
@@ -1647,10 +1715,6 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Experimental, for local SDK development only. Absolute path to a directory containing `node_modules/@openai/codex`. When set, the agent host spawns the Codex binary from this tree instead of downloading the SDK. Empty (the default) falls through to the SDK distribution shipped with this build. The agent host process must be restarted for changes to take effect.</source>
         <target>Експериментальний, лише для локальної розробки SDK. Абсолютний шлях до каталогу, що містить `node_modules/@openai/codex`. Коли встановлено, хост агента запускає бінарний файл Codex з цього дерева замість завантаження SDK. Порожній (за замовчуванням) переходить до розподілу SDK, що постачається з цією збіркою. Процес хоста агента повинен бути перезапущений, щоб зміни набрали чинності.</target>
       </trans-unit>
-      <trans-unit id="chat.agentHost.computerUse.enabled">
-        <source xml:lang="en">When enabled, local Copilot agent sessions on macOS and Windows offer GitHub's Computer Use plugin, which can operate desktop applications. The plugin is downloaded on first use. Turn it on with `/computer on` in a Copilot chat, or when the agent asks. Each application still requires your approval. Changes take effect after a restart.</source>
-        <target>Коли увімкнено, локальні сесії агента Copilot на macOS та Windows пропонують плагін Computer Use від GitHub, який може керувати настільними додатками. Плагін завантажується при першому використанні. Увімкніть його за допомогою `/computer on` у чаті Copilot або коли агент запитає. Кожен додаток все ще потребує вашого схвалення. Зміни набирають чинності після перезавантаження.</target>
-      </trans-unit>
       <trans-unit id="chat.agentHost.experimental.autoAttachPullRequests">
         <source xml:lang="en">Controls whether the Agent Host automatically discovers and associates a pull request for the currently checked-out branch. When disabled, only pull requests recorded by the agent as artifacts or explicitly selected or created through session actions are considered.</source>
         <target>Контролює, чи Agent Host автоматично виявляє та асоціює запит на злиття для поточної перевіреної гілки. Коли вимкнено, враховуються лише запити на злиття, зафіксовані агентом як артефакти, або явно вибрані чи створені через дії сесії.</target>
@@ -1670,6 +1734,10 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="chat.agentHost.experimental.prewarmSessions">
         <source xml:lang="en">When enabled, new Agent Host Copilot chats start their runtime and MCP servers before the first message is sent, so connectors are ready sooner. Changes apply to new chats.</source>
         <target>Коли увімкнено, нові чати Agent Host Copilot запускають свої сервери виконання та MCP перед відправкою першого повідомлення, тому конектори готові раніше. Зміни застосовуються до нових чатів.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.git.turnCheckpoints">
+        <source xml:lang="en">Controls whether the Agent Host captures git checkpoints when a session starts and at the start and end of each turn. Changes are computed from tracked file edits and do not use these checkpoints.</source>
+        <target>Контролює, чи агент-хост захоплює контрольні точки git, коли сесія починається, а також на початку та в кінці кожного ходу. Зміни обчислюються на основі редагувань відстежуваних файлів і не використовують ці контрольні точки.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.githubMcpServer.enabled">
         <source xml:lang="en">When enabled, agent-host sessions include the GitHub MCP server.</source>
@@ -1779,6 +1847,10 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Controls the enterprise-managed OTel `service.name` resource attribute for Copilot OpenTelemetry export.</source>
         <target>Контролює атрибут ресурсу OTel `service.name`, керований підприємством, для експорту OpenTelemetry Copilot.</target>
       </trans-unit>
+      <trans-unit id="chat.agentHost.resumeSessionsAfterRestart">
+        <source xml:lang="en">Controls when local Copilot sessions that are working as VS Code shuts down continue automatically once it has started again. VS Code doesn't ask for confirmation before such a shutdown while only these sessions are working. Sessions waiting for your input, such as a confirmation or an answer, don't continue.</source>
+        <target>Контролює, коли локальні сесії Copilot, які працюють як VS Code, продовжують автоматично після повторного запуску. VS Code не запитує підтвердження перед таким завершенням, коли працюють лише ці сесії. Сесії, які чекають на вашу відповідь, такі як підтвердження або відповідь, не продовжують.</target>
+      </trans-unit>
       <trans-unit id="chat.agentHost.sessionModelOptions">
         <source xml:lang="en">Controls whether Agent Host agents can choose the reasoning effort and context size of the model when they create a session or chat, and how they find the available models and options.</source>
         <target>Контролює, чи можуть агенти Agent Host вибирати зусилля розумування та розмір контексту моделі, коли вони створюють сесію або чат, а також як вони знаходять доступні моделі та опції.</target>
@@ -1863,9 +1935,13 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Controls whether Copilot sessions can use Canvases to present interactive content.</source>
         <target>Контролює, чи можуть сесії Copilot використовувати Canvases для представлення інтерактивного контенту.</target>
       </trans-unit>
+      <trans-unit id="chat.copilot.modelRouter.decisionModel">
+        <source xml:lang="en">The id of the Copilot decision model that picks a model router's route for each turn, such as `{0}` or `{1}`. The model must be one your account can use; otherwise routers use their first route. Empty uses the default decision model. Requires `#{2}#`.</source>
+        <target>Ідентифікатор моделі прийняття рішень Copilot, яка вибирає маршрут маршрутизатора моделі для кожного повороту, наприклад, `{0}` або `{1}`. Модель повинна бути такою, яку може використовувати ваш обліковий запис; в іншому випадку маршрутизатори використовують свій перший маршрут. Порожнє значення використовує модель прийняття рішень за замовчуванням. Потребує `#{2}#`.</target>
+      </trans-unit>
       <trans-unit id="chat.copilot.modelRouter.enabled">
-        <source xml:lang="en">When enabled, Copilot in Agent Host sessions offers each model router in `~/.agents/model-routers/` as a model. A router picks a model for each turn from the routes you write. The built-in `model-router` skill can write and check routers.</source>
-        <target>Коли увімкнено, Copilot у сесіях Agent Host пропонує кожен маршрутизатор моделі в `~/.agents/model-routers/` як модель. Маршрутизатор обирає модель для кожного ходу з маршрутів, які ви пишете. Вбудований навик `model-router` може писати та перевіряти маршрутизатори.</target>
+        <source xml:lang="en">When enabled, Copilot in Agent Host sessions offers each model router in `~/.agents/model-routers/` and `~/.copilot/model-routers/` as a model. A router picks a model for each turn from the routes you write. The routers on this machine are also registered with the remote agent hosts that VS Code connects to directly, such as over SSH, a tunnel, WSL or a dev container, so that sessions there offer them too. Every client connected to such a host can read the text of a registered router. Routers are not registered with a machine reached through GitHub Environments, which offers the routers in its own folders. The built-in `model-router` skill can write and check routers.</source>
+        <target>Коли увімкнено, Copilot у сесіях Agent Host пропонує кожен маршрутизатор моделі в `~/.agents/model-routers/` та `~/.copilot/model-routers/` як модель. Маршрутизатор обирає модель для кожного ходу з маршрутів, які ви пишете. Маршрутизатори на цьому комп'ютері також зареєстровані з віддаленими агентами, до яких VS Code підключається безпосередньо, такими як через SSH, тунель, WSL або контейнер розробки, щоб сесії там також їх пропонували. Кожен клієнт, підключений до такого хоста, може читати текст зареєстрованого маршрутизатора. Маршрутизатори не реєструються з машиною, до якої отримано доступ через GitHub Environments, який пропонує маршрутизатори у своїх власних папках. Вбудований навик `model-router` може писати та перевіряти маршрутизатори.</target>
       </trans-unit>
       <trans-unit id="chat.experimental.workspaceSnapshot">
         <source xml:lang="en">When enabled, the first turn of a new Copilot agent host chat includes a bounded file-name snapshot of its working directories, so the agent can orient itself without listing the workspace first. File contents are never included.</source>
@@ -2307,6 +2383,18 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Whether this Agent Host may run automations.</source>
         <target>Чи може цей Агент Хост виконувати автоматизації.</target>
       </trans-unit>
+      <trans-unit id="agentHost.automationsRunInBackground">
+        <source xml:lang="en">Run Automations in Background</source>
+        <target>Запустіть автоматизації у фоновому режимі</target>
+      </trans-unit>
+      <trans-unit id="agentHost.automationsRunInBackground.description">
+        <source xml:lang="en">Whether this Agent Host can restart for scheduled automations and reuse cached authentication without a connected client.</source>
+        <target>Чи може цей Агент Хост перезапуститися для запланованих автоматизацій та повторно використовувати кешовану аутентифікацію без підключеного клієнта.</target>
+      </trans-unit>
+      <trans-unit id="chat.automations.runInBackground">
+        <source xml:lang="en">Allows scheduled automations to run in the background on supported Agent Hosts, using cached authentication when available. Disabling does not stop connected automations or manual runs.</source>
+        <target>Дозволяє запланованим автоматизаціям працювати у фоновому режимі на підтримуваних хостах агентів, використовуючи кешовану аутентифікацію, коли це можливо. Вимкнення не зупиняє підключені автоматизації або ручні запуски.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/platform/agentHost/common/automationCron" source-language="en" datatype="plaintext" target-language="uk">
@@ -2493,6 +2581,22 @@ Close this dialog to apply the change with your next message after the current t
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/common/byokModelSource" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="byokModelSource.azureWithoutKey">
+        <source xml:lang="en">The Azure model {0} requires an API key.</source>
+        <target>Модель Azure {0} вимагає ключ API.</target>
+      </trans-unit>
+      <trans-unit id="byokModelSource.invalid">
+        <source xml:lang="en">The model source definition is not valid.</source>
+        <target>Визначення джерела моделі недійсне.</target>
+      </trans-unit>
+      <trans-unit id="byokModelSource.invalidModel">
+        <source xml:lang="en">The model source definition has a model that is not valid.</source>
+        <target>Визначення джерела моделі має модель, яка є недійсною.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/common/changesetUri" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentMergeChangeset.description">
@@ -2597,8 +2701,24 @@ Close this dialog to apply the change with your next message after the current t
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/common/computerUseConfiguration" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chat.agentHost.computerUse.enabled">
+        <source xml:lang="en">When enabled, local and remote Copilot agent sessions on macOS and Windows offer GitHub's Computer Use plugin, which can operate desktop applications on the machine running the agent host. For remote sessions, this is the remote machine, not your client. The plugin is downloaded on first use. Turn it on with `/computer on` in a Copilot chat, or when the agent asks. Each application still requires your approval. Changes take effect after a restart.</source>
+        <target>Коли увімкнено, локальні та віддалені сесії агента Copilot на macOS та Windows пропонують плагін Computer Use від GitHub, який може керувати настільними додатками на машині, що виконує хост агента. Для віддалених сесій це віддалена машина, а не ваш клієнт. Плагін завантажується при першому використанні. Увімкніть його за допомогою `/computer on` у чаті Copilot або коли агент запитує. Кожен додаток все ще вимагає вашого схвалення. Зміни набирають чинності після перезавантаження.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/common/copilotCliConfig" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="agentHost.config.adaptivePromptCache.description">
+        <source xml:lang="en">When enabled, Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime for each request, and keep the cache warm with small background requests while the session is idle or a tool is running.</source>
+        <target>Коли увімкнено, сесії Copilot SDK, що використовують моделі Claude, вибирають тривалість кешу запитів на 5 хвилин або 1 годину для кожного запиту та підтримують кеш у теплому стані за допомогою невеликих фонових запитів, поки сесія бездіяльна або інструмент працює.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.adaptivePromptCache.title">
+        <source xml:lang="en">Adaptive Prompt Cache</source>
+        <target>Адаптивний кеш запитів</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.autoModeTierOverride.description">
         <source xml:lang="en">Overrides Auto's "Optimize for" preference. Accepts efficiency, balance, or intelligence. Applied when a session is created or resumed and when its model changes. Empty or unsupported values use the picker or service defaults.</source>
         <target>Перезаписує перевагу Auto "Оптимізувати для". Приймає ефективність, баланс або інтелект. Застосовується, коли сесія створюється або відновлюється, а також коли змінюється її модель. Порожні або непідтримувані значення використовують значення за замовчуванням вибірника або служби.</target>
@@ -2915,6 +3035,14 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Opus 4.8 Agent Prompt</source>
         <target>Opus 4.8 Запит агента</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.programmaticToolCalling.description">
+        <source xml:lang="en">When enabled, Copilot SDK sessions offer a run_program tool that runs a sandboxed JavaScript program to call other tools and return a reduced result, and the system prompt explains when to use it. Tool calls inside a program keep their normal permissions. Replaces model-hosted programmatic tool calling.</source>
+        <target>Коли увімкнено, сесії Copilot SDK пропонують інструмент run_program, який виконує ізольовану JavaScript-програму для виклику інших інструментів і повернення скороченого результату, а системний запит пояснює, коли його використовувати. Виклики інструментів всередині програми зберігають свої звичайні дозволи. Замінює виклики програмних інструментів, що хостяться в моделі.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.programmaticToolCalling.title">
+        <source xml:lang="en">Programmatic Tool Calling</source>
+        <target>Програмний інструмент виклику</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.progressUpdatesPrompt.description">
         <source xml:lang="en">When enabled, Copilot SDK sessions running a GPT model or Auto are asked to send brief user-visible progress updates before and between tool calls.</source>
         <target>Коли увімкнено, сесії Copilot SDK, що використовують модель GPT або Auto, просять надсилати короткі видимі для користувача оновлення прогресу перед і між викликами інструментів.</target>
@@ -2971,6 +3099,26 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Security Review Secret Detection</source>
         <target>Огляд безпеки виявлення секретів</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.sessionSync.description">
+        <source xml:lang="en">Sync eligible Copilot conversations to GitHub for read-only access.</source>
+        <target>Синхронізуйте відповідні розмови Copilot з GitHub для доступу лише для читання.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.sessionSync.title">
+        <source xml:lang="en">Session Sync</source>
+        <target>Синхронізація сесії</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.sessionSyncExclusions.description">
+        <source xml:lang="en">Repositories excluded from Copilot session sync.</source>
+        <target>Репозиторії, виключені з синхронізації сесії Copilot.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.sessionSyncExclusions.item">
+        <source xml:lang="en">Repository Pattern</source>
+        <target>Шаблон Репозиторію</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.sessionSyncExclusions.title">
+        <source xml:lang="en">Session Sync Repository Exclusions</source>
+        <target>Виключення репозиторію синхронізації сесій</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.shellAuthentication.description">
         <source xml:lang="en">When enabled, Copilot SDK sessions ask in chat for the passwords, passphrases, and confirmations that `sudo -A`, `ssh`, and `git` request, and send the answer only to that program. Applied when a session starts or resumes.</source>
         <target>Коли увімкнено, сесії Copilot SDK запитують у чаті паролі, фрази для доступу та підтвердження, які вимагають `sudo -A`, `ssh` та `git`, і надсилають відповідь лише цій програмі. Застосовується, коли сесія починається або відновлюється.</target>
@@ -2986,14 +3134,6 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.skillCharBudget.title">
         <source xml:lang="en">Skill Character Budget</source>
         <target>Бюджет навичок персонажа</target>
-      </trans-unit>
-      <trans-unit id="agentHost.config.stabilityOrderedPrompt.description">
-        <source xml:lang="en">When enabled, Copilot SDK sessions order the system prompt by how often each section changes, so sessions with the same tools and workspace can reuse each other's prompt cache. This moves per-session sections, such as the environment and session folder, to the end of the system prompt.</source>
-        <target>Коли увімкнено, сесії Copilot SDK впорядковують системний запит за частотою змін кожного розділу, тому сесії з однаковими інструментами та робочим простором можуть повторно використовувати кеш запитів один одного. Це переміщує секції на сесію, такі як середовище та папка сесії, в кінець системного запиту.</target>
-      </trans-unit>
-      <trans-unit id="agentHost.config.stabilityOrderedPrompt.title">
-        <source xml:lang="en">Stability-Ordered System Prompt</source>
-        <target>Система запитів з порядком стабільності</target>
       </trans-unit>
     </body>
   </file>
@@ -3075,17 +3215,25 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">When collaborators or Copilot leave review comments, the agent addresses them and pushes the changes.</source>
         <target>Коли співробітники або Copilot залишають коментарі до огляду, агент їх обробляє та вносить зміни.</target>
       </trans-unit>
-      <trans-unit id="prArtifact.mergeAlways">
-        <source xml:lang="en">Always</source>
-        <target>Завжди</target>
+      <trans-unit id="prArtifact.mergeAlways.description">
+        <source xml:lang="en">Merges when ready, even after Autopilot has changed the pull request.</source>
+        <target>Зливається, коли готовий, навіть після того, як Autopilot змінив запит на злиття.</target>
       </trans-unit>
       <trans-unit id="prArtifact.mergeOff">
         <source xml:lang="en">Off</source>
         <target>Вимкнено</target>
       </trans-unit>
+      <trans-unit id="prArtifact.mergeOn">
+        <source xml:lang="en">On</source>
+        <target>На</target>
+      </trans-unit>
       <trans-unit id="prArtifact.mergeUnchanged">
-        <source xml:lang="en">When No Changes Were Made</source>
-        <target>Коли зміни не були внесені</target>
+        <source xml:lang="en">When Not Changed</source>
+        <target>Коли не змінено</target>
+      </trans-unit>
+      <trans-unit id="prArtifact.mergeUnchanged.description">
+        <source xml:lang="en">Merges only if Autopilot has not changed the pull request. If a repair changes it, automatic merging turns off so you can review the changes.</source>
+        <target>Об'єднує лише якщо Autopilot не змінив запит на злиття. Якщо виправлення змінює його, автоматичне злиття вимикається, щоб ви могли переглянути зміни.</target>
       </trans-unit>
     </body>
   </file>
@@ -4089,11 +4237,27 @@ These charges are in addition to the conversation model. Rates may change; these
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/common/meta/vscode/agentBaseBranchOperationMeta" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="agentHost.baseBranch.invalidCandidates">
+        <source xml:lang="en">Invalid base branch list.</source>
+        <target>Недійсний список базових гілок.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.baseBranch.invalidMeta">
+        <source xml:lang="en">Invalid base branch operation metadata.</source>
+        <target>Недійсні метадані операції базової гілки.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/common/meta/vscode/agentPullRequestOperationMeta" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.pr.agentMergeOptionsWithoutEnablement">
         <source xml:lang="en">Enable Agent Merge to configure it for this pull request.</source>
         <target>Увімкніть злиття агентів, щоб налаштувати його для цього запиту на витяг.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pr.conflictingAutopilotOptions">
+        <source xml:lang="en">Autopilot cannot be combined with Agent Merge or GitHub auto-merge.</source>
+        <target>Автопілот не може бути поєднаний з об'єднанням агентів або автоматичним об'єднанням GitHub.</target>
       </trans-unit>
       <trans-unit id="agentHost.pr.conflictingMergeOptions">
         <source xml:lang="en">Agent Merge and GitHub auto-merge cannot be enabled together.</source>
@@ -4106,6 +4270,10 @@ These charges are in addition to the conversation model. Rates may change; these
       <trans-unit id="agentHost.pr.invalidAgentMergeOptions">
         <source xml:lang="en">Invalid Agent Merge configuration.</source>
         <target>Неправильна конфігурація об'єднання агентів.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pr.invalidAutopilotOptions">
+        <source xml:lang="en">Invalid Autopilot configuration.</source>
+        <target>Неправильна конфігурація автопілота.</target>
       </trans-unit>
       <trans-unit id="agentHost.pr.invalidContext">
         <source xml:lang="en">Invalid pull request preparation context.</source>
@@ -4168,16 +4336,16 @@ These charges are in addition to the conversation model. Rates may change; these
   <file original="src/vs/platform/agentHost/common/meta/vscode/computerUse" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="computerUseActivation.message">
-        <source xml:lang="en">Computer Use lets Copilot see and control apps on this computer. It stays on for Copilot, including the Copilot CLI, until you run `/computer off`.</source>
-        <target>Використання комп'ютера дозволяє Copilot бачити та контролювати програми на цьому комп'ютері. Воно залишається активним для Copilot, включаючи Copilot CLI, поки ви не виконаєте команду `/computer off`.</target>
+        <source xml:lang="en">Computer Use lets Copilot see and control apps on the machine running the agent host. In a remote session, this is the remote machine, not your client. It stays on for Copilot on that machine, including the Copilot CLI, until you run `/computer off`.</source>
+        <target>Використання комп'ютера дозволяє Copilot бачити та контролювати програми на машині, що виконує хост агента. У віддаленій сесії це віддалена машина, а не ваш клієнт. Воно залишається активним для Copilot на цій машині, включаючи Copilot CLI, поки ви не виконаєте команду `/computer off`.</target>
       </trans-unit>
       <trans-unit id="computerUseActivation.messageWithReason">
         <source xml:lang="en">{0}
 
-Computer Use lets Copilot see and control apps on this computer. It stays on for Copilot, including the Copilot CLI, until you run `/computer off`.</source>
+Computer Use lets Copilot see and control apps on the machine running the agent host. In a remote session, this is the remote machine, not your client. It stays on for Copilot on that machine, including the Copilot CLI, until you run `/computer off`.</source>
         <target>{0}
 
-Використання комп'ютера дозволяє Copilot бачити та контролювати програми на цьому комп'ютері. Воно залишається активним для Copilot, включаючи Copilot CLI, поки ви не виконаєте команду `/computer off`.</target>
+Використання комп'ютера дозволяє Copilot бачити та контролювати програми на машині, що виконує хост агента. У віддаленій сесії це віддалена машина, а не ваш клієнт. Воно залишається активним для Copilot на цій машині, включаючи Copilot CLI, поки ви не виконаєте команду `/computer off`.</target>
       </trans-unit>
     </body>
   </file>
@@ -4455,6 +4623,10 @@ Computer Use lets Copilot see and control apps on this computer. It stays on for
         <source xml:lang="en">Sandbox Profile</source>
         <target>Профіль пісочниці</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.sandboxProfile.updatedAt.title">
+        <source xml:lang="en">Updated At</source>
+        <target>Оновлено о</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/platform/agentHost/common/sandboxPathGrant" source-language="en" datatype="plaintext" target-language="uk">
@@ -4516,6 +4688,14 @@ Computer Use lets Copilot see and control apps on this computer. It stays on for
       <trans-unit id="sessionPath.thisSession">
         <source xml:lang="en">This session</source>
         <target>Ця сесія</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/common/sshRemoteAgentHost" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="sshProxyExited">
+        <source xml:lang="en">SSH ProxyCommand exited ({0}): {1}</source>
+        <target>SSH ProxyCommand вийшов ({0}): {1}</target>
       </trans-unit>
     </body>
   </file>
@@ -4727,6 +4907,14 @@ Computer Use lets Copilot see and control apps on this computer. It stays on for
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/common/workPresentationConfiguration" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chat.workPresentation.enabled">
+        <source xml:lang="en">When enabled, agents in the Agents window can end a task with a presentation of their work: a short summary with recordings, screenshots, diagrams or metrics, and buttons for the next step, such as creating a pull request. Choosing a button sends its message to the agent.</source>
+        <target>Коли увімкнено, агенти у вікні Агенти можуть завершити завдання з презентацією своєї роботи: коротке резюме з записами, скріншотами, діаграмами або метриками, а також кнопками для наступного кроку, такими як створення запиту на злиття. Вибір кнопки надсилає її повідомлення агенту.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/electron-browser/localAgentHostService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.startFailed">
@@ -4863,6 +5051,38 @@ Verify this fingerprint matches the host before continuing.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/agentHostBaseBranchOperationProvider" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="agentHost.changeset.listBaseBranches">
+        <source xml:lang="en">List Base Branches</source>
+        <target>Список базових гілок</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.listBaseBranches.description">
+        <source xml:lang="en">List the branches that Branch Changes can compare against.</source>
+        <target>Перерахуйте гілки, з якими зміни гілок можуть порівнюватися.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.setBaseBranch">
+        <source xml:lang="en">Change Base Branch</source>
+        <target>Змінити базову гілку</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.setBaseBranch.description">
+        <source xml:lang="en">Compare Branch Changes against another branch.</source>
+        <target>Порівняти зміни в гілці з іншою гілкою.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.setBaseBranch.folderOnly">
+        <source xml:lang="en">The base branch of one folder of a session cannot be changed.</source>
+        <target>Базову гілку однієї папки сесії змінити не можна.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.setBaseBranch.invalid">
+        <source xml:lang="en">Branch Changes cannot compare against '{0}'.</source>
+        <target>Зміни в гілці не можуть порівнюватися з '{0}'.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.setBaseBranch.missing">
+        <source xml:lang="en">Select a base branch.</source>
+        <target>Виберіть базову гілку.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/agentHostChangesetService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="ambiguousTurnDiff">
@@ -4877,9 +5097,21 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">Branch changes could not be computed.</source>
         <target>Зміни гілки не вдалося обчислити.</target>
       </trans-unit>
+      <trans-unit id="compareTurnsUnavailable">
+        <source xml:lang="en">The compared turns are not available.</source>
+        <target>Порівнювані оберти недоступні.</target>
+      </trans-unit>
+      <trans-unit id="folderChangesFailed">
+        <source xml:lang="en">The changes of this folder could not be computed.</source>
+        <target>Зміни цієї папки не можуть бути обчислені.</target>
+      </trans-unit>
       <trans-unit id="sessionGitDiffUnavailable">
         <source xml:lang="en">Git diff is unavailable for the session changeset.</source>
         <target>Git diff недоступний для набору змін сесії.</target>
+      </trans-unit>
+      <trans-unit id="turnChangesAllFoldersFailed">
+        <source xml:lang="en">The changes of the turn could not be computed in any folder.</source>
+        <target>Зміни повороту не вдалося обчислити в жодній папці.</target>
       </trans-unit>
       <trans-unit id="turnGitDiffCheckpointsUnavailable">
         <source xml:lang="en">No checkpoint pair is available to compute turn changes using Git.</source>
@@ -4993,6 +5225,10 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">No uncommitted changes to commit.</source>
         <target>Немає незакріплених змін для коміту.</target>
       </trans-unit>
+      <trans-unit id="agentHost.changeset.commit.noUtilityModel">
+        <source xml:lang="en">Your Copilot account has no model to generate a commit message.</source>
+        <target>Ваш обліковий запис Copilot не має моделі для генерації повідомлення про коміт.</target>
+      </trans-unit>
       <trans-unit id="agentHost.changeset.commit.notGitRepository">
         <source xml:lang="en">Changeset owner's working directory is not a Git repository: {0}</source>
         <target>Каталог робочого середовища власника змін не є репозиторієм Git: {0}</target>
@@ -5032,6 +5268,10 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="agentHost.changeset.discardChanges.discarded">
         <source xml:lang="en">Discarded changes to `{0}`.</source>
         <target>Скасовані зміни до `{0}`.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.discardChanges.noEmptyTree">
+        <source xml:lang="en">Unable to resolve the empty tree of repository '{0}'.</source>
+        <target>Не вдалося вирішити порожнє дерево репозиторію '{0}'.</target>
       </trans-unit>
       <trans-unit id="agentHost.changeset.discardRecordedChanges.outsideWorkspace">
         <source xml:lang="en">Changes can only be discarded for files in this session's workspace.</source>
@@ -5147,6 +5387,26 @@ Verify this fingerprint matches the host before continuing.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/agentHostGitService" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="agentHostGit.worktreeAdd.gitLfsMissing">
+        <source xml:lang="en">The repository uses Git LFS, but Git LFS isn't installed or can't be found on the PATH.</source>
+        <target>Репозиторій використовує Git LFS, але Git LFS не встановлено або його не можна знайти в PATH.</target>
+      </trans-unit>
+      <trans-unit id="agentHostGit.worktreeAdd.locked">
+        <source xml:lang="en">Another Git process is using the repository. If no Git process is running, delete the lock file '{0}'.</source>
+        <target>Інший процес Git використовує репозиторій. Якщо жоден процес Git не працює, видаліть файл блокування '{0}'.</target>
+      </trans-unit>
+      <trans-unit id="agentHostGit.worktreeAdd.pathTooLong">
+        <source xml:lang="en">A file path in the worktree is too long for the file system.</source>
+        <target>Шлях до файлу в робочому дереві занадто довгий для файлової системи.</target>
+      </trans-unit>
+      <trans-unit id="agentHostGit.worktreeAdd.pathTooLongWindows">
+        <source xml:lang="en">A file path in the worktree is too long for Windows. If the full path is longer than 260 characters, run `git config --global core.longpaths true` to allow long paths in Git. If a file or folder name is longer than 255 characters, shorten it in the repository.</source>
+        <target>Шлях до файлу в робочому дереві занадто довгий для Windows. Якщо повний шлях перевищує 260 символів, виконайте команду `git config --global core.longpaths true`, щоб дозволити довгі шляхи в Git. Якщо ім'я файлу або папки перевищує 255 символів, скоротіть його в репозиторії.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/agentHostMain" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost">
@@ -5239,6 +5499,26 @@ Verify this fingerprint matches the host before continuing.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/agentHostModelSourceRegistry" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="modelSource.credentialRejected">
+        <source xml:lang="en">The endpoint rejected the API key.</source>
+        <target>Точка доступу відхилила ключ API.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/agentHostPullRequestAutopilot" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="agentHost.pr.autopilotDisabled">
+        <source xml:lang="en">Autopilot is unavailable because artifact integrations are disabled in the host configuration.</source>
+        <target>Автопілот недоступний, оскільки інтеграції артефактів вимкнені в конфігурації хоста.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pr.autopilotIntegrationUnavailable">
+        <source xml:lang="en">The pull request integration does not apply to this pull request.</source>
+        <target>Інтеграція запиту на злиття не застосовується до цього запиту на злиття.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/agentHostPullRequestLifecycleOperationHandler" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.changeset.pr.accountMismatch">
@@ -5309,6 +5589,18 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">The repository does not allow the requested auto-merge method.</source>
         <target>Репозиторій не дозволяє запитуваний метод автоматичного злиття.</target>
       </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.autopilotDisabled">
+        <source xml:lang="en">Autopilot is unavailable because artifact integrations are disabled in the host configuration.</source>
+        <target>Автопілот недоступний, оскільки інтеграції артефактів вимкнені в конфігурації хоста.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.autopilotNotRecorded">
+        <source xml:lang="en">The pull request could not be recorded as an artifact.</source>
+        <target>Запит на злиття не вдалося зафіксувати як артефакт.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.autopilotUnavailableRules">
+        <source xml:lang="en">{0} These Autopilot rules are unavailable and stayed off: {1}.</source>
+        <target>{0} Ці правила автопілота недоступні та залишаються вимкненими: {1}.</target>
+      </trans-unit>
       <trans-unit id="agentHost.changeset.pr.body">
         <source xml:lang="en">Created from `{0}` targeting `{1}`.</source>
         <target>Створено з `{0}`, націлюючись на `{1}`.</target>
@@ -5341,6 +5633,14 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">Created pull request [#{0}]({1}), but auto-merge could not be enabled: {2}</source>
         <target>Створено запит на злиття [#{0}]({1}), але автоматичне злиття не вдалося увімкнути: {2}</target>
       </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.created.autopilot">
+        <source xml:lang="en">Created pull request [#{0}]({1}) and enabled Autopilot.</source>
+        <target>Створено запит на злиття [#{0}]({1}) та увімкнено Autopilot.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.created.autopilotFailed">
+        <source xml:lang="en">Created pull request [#{0}]({1}), but Autopilot could not be enabled: {2}</source>
+        <target>Створено запит на злиття [#{0}]({1}), але Autopilot не вдалося активувати: {2}</target>
+      </trans-unit>
       <trans-unit id="agentHost.changeset.pr.createdDraft">
         <source xml:lang="en">Created draft pull request [#{0}]({1}).</source>
         <target>Створено чернетку запиту на злиття [#{0}]({1}).</target>
@@ -5348,6 +5648,14 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="agentHost.changeset.pr.createdDraft.agentMerge">
         <source xml:lang="en">Created draft pull request [#{0}]({1}) and enabled Agent Merge.</source>
         <target>Створено чернетку запиту на злиття [#{0}]({1}) та увімкнено злиття агента.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.createdDraft.autopilot">
+        <source xml:lang="en">Created draft pull request [#{0}]({1}) and enabled Autopilot.</source>
+        <target>Створено чернетку запиту на злиття [#{0}]({1}) та увімкнено Autopilot.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.createdDraft.autopilotFailed">
+        <source xml:lang="en">Created draft pull request [#{0}]({1}), but Autopilot could not be enabled: {2}</source>
+        <target>Створено чернетку запиту на злиття [#{0}]({1}), але Автопілот не вдалося ввімкнути: {2}</target>
       </trans-unit>
       <trans-unit id="agentHost.changeset.pr.existing">
         <source xml:lang="en">Pull request [#{0}]({1}) already exists.</source>
@@ -5365,6 +5673,14 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">Pull request [#{0}]({1}) already exists, but auto-merge could not be enabled: {2}</source>
         <target>Запит на злиття [#{0}]({1}) вже існує, але автоматичне злиття не вдалося увімкнути: {2}</target>
       </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.existing.autopilot">
+        <source xml:lang="en">Pull request [#{0}]({1}) already exists; enabled Autopilot.</source>
+        <target>Запит на злиття [#{0}]({1}) вже існує; увімкнено Autopilot.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.existing.autopilotFailed">
+        <source xml:lang="en">Pull request [#{0}]({1}) already exists, but Autopilot could not be enabled: {2}</source>
+        <target>Запит на злиття [#{0}]({1}) вже існує, але Autopilot не вдалося увімкнути: {2}</target>
+      </trans-unit>
       <trans-unit id="agentHost.changeset.pr.generationAuthRequired">
         <source xml:lang="en">Sign in to Copilot to generate a pull request title and description, or enter them manually.</source>
         <target>Увійдіть до Copilot, щоб згенерувати заголовок і опис запиту на злиття, або введіть їх вручну.</target>
@@ -5372,6 +5688,10 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="agentHost.changeset.pr.generationByokModelUnavailable">
         <source xml:lang="en">The BYOK model used to generate a pull request title and description is unavailable. Enter them manually.</source>
         <target>Модель BYOK, що використовується для генерації заголовка та опису запиту на злиття, недоступна. Введіть їх вручну.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.pr.generationCopilotUtilityModelUnavailable">
+        <source xml:lang="en">Your Copilot account has no model to generate a pull request title and description. Enter them manually.</source>
+        <target>Ваш обліковий запис Copilot не має моделі для генерації заголовка та опису запиту на злиття. Введіть їх вручну.</target>
       </trans-unit>
       <trans-unit id="agentHost.changeset.pr.generationInvalidResponse">
         <source xml:lang="en">The model did not return a pull request title and description. Enter them manually.</source>
@@ -5497,6 +5817,10 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">This worktree is inside another registered worktree.</source>
         <target>Ця робоча директорія знаходиться всередині іншої зареєстрованої робочої директорії.</target>
       </trans-unit>
+      <trans-unit id="worktreeCleanup.unknownOwner">
+        <source xml:lang="en">This host does not own this worktree. It may belong to another agent host on this machine.</source>
+        <target>Цей хост не володіє цим робочим деревом. Воно може належати іншому агенту-хосту на цьому комп'ютері.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/platform/agentHost/node/agentService" source-language="en" datatype="plaintext" target-language="uk">
@@ -5552,6 +5876,30 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="agentHost.importedSessionFallback">
         <source xml:lang="en">New Session</source>
         <target>Нова сесія</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.chatChanged">
+        <source xml:lang="en">This chat was removed or moved while isolating its folder.</source>
+        <target>Цей чат був видалений або переміщений під час ізоляції його папки.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.noIsolation">
+        <source xml:lang="en">This session's folders cannot be moved into worktrees.</source>
+        <target>Ці папки сесії не можуть бути переміщені в робочі дерева.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.notChatFolder">
+        <source xml:lang="en">{0} is not a folder of this chat.</source>
+        <target>{0} не є папкою цього чату.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.notGit">
+        <source xml:lang="en">{0} is not in a Git repository, so it cannot be isolated in a worktree.</source>
+        <target>{0} не знаходиться в репозиторії Git, тому його не можна ізолювати в робочому дереві.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.primary">
+        <source xml:lang="en">{0} is the primary folder of this chat, which moves only with the chat.</source>
+        <target>{0} є основною папкою цього чату, яка переміщується лише разом з чатом.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolders.progress">
+        <source xml:lang="en">Creating a worktree for {0} ({1} of {2})</source>
+        <target>Створення робочого дерева для {0} ({1} з {2})</target>
       </trans-unit>
       <trans-unit id="agentHost.sessionArchivedWhilePreparingChat">
         <source xml:lang="en">The session was archived while preparing the new chat. Unarchive it before trying again.</source>
@@ -5633,6 +5981,14 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">Address Comments</source>
         <target>Адреса коментарів</target>
       </trans-unit>
+      <trans-unit id="prArtifact.approvalSummary">
+        <source xml:lang="en">1 approval of the latest commit, by {0}.</source>
+        <target>1 схвалення останнього коміту, від {0}.</target>
+      </trans-unit>
+      <trans-unit id="prArtifact.approvalsSummary">
+        <source xml:lang="en">{0} approvals of the latest commit, by {1}.</source>
+        <target>{0} схвалень останнього коміту від {1}.</target>
+      </trans-unit>
       <trans-unit id="prArtifact.authenticationRequired">
         <source xml:lang="en">Sign in to GitHub to see the state of this pull request.</source>
         <target>Увійдіть до GitHub, щоб переглянути стан цього запиту на злиття.</target>
@@ -5660,6 +6016,10 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="prArtifact.cannotMerge">
         <source xml:lang="en">GitHub has not confirmed that this pull request can be merged, or it is already queued for merging.</source>
         <target>GitHub не підтвердив, що цей запит на злиття може бути об'єднаний, або він вже поставлений у чергу на об'єднання.</target>
+      </trans-unit>
+      <trans-unit id="prArtifact.changesRequestedSummary">
+        <source xml:lang="en">Changes requested by {0}.</source>
+        <target>Зміни, запитані {0}.</target>
       </trans-unit>
       <trans-unit id="prArtifact.chatMismatch">
         <source xml:lang="en">The repair chat no longer belongs to this artifact's session.</source>
@@ -6057,11 +6417,55 @@ Showing {1}-{2} of {3}.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/chatContributions/folderIsolation/folderIsolation" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="agentHost.continueInFolderWorktree">
+        <source xml:lang="en">Continue in Worktree</source>
+        <target>Продовжити в Worktree</target>
+      </trans-unit>
+      <trans-unit id="agentHost.folderIsolationPending">
+        <source xml:lang="en">Wait for the folder to move to its worktree before sending another message.</source>
+        <target>Зачекайте, поки папка переміститься до свого робочого дерева, перш ніж надіслати інше повідомлення.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.activeTurnRequired">
+        <source xml:lang="en">Isolating a folder with this tool requires an active turn.</source>
+        <target>Ізоляція папки за допомогою цього інструменту вимагає активного обертання.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.isolateFolder.chatMovePending">
+        <source xml:lang="en">This chat is already moving to a new worktree in this turn; name all the folders to move in one request.</source>
+        <target>Цей чат вже переходить до нового робочого дерева в цьому ході; назвіть усі папки для переміщення в одному запиті.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/chatContributions/modelRouterDecisions/modelRouterDecisionsContribution" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="modelRouterDecision.chatTitle">
+        <source xml:lang="en">{0} routing decisions</source>
+        <target>{0} рішення маршрутизації</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.name">
+        <source xml:lang="en">Model Router Decision</source>
+        <target>Модель маршрутизатора рішення</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.title">
+        <source xml:lang="en">{0}: {1}</source>
+        <target>{0}: {1}</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/chatContributions/pullRequest/pullRequestChatContribution" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.pullRequestChat.agentMergeDisabled">
         <source xml:lang="en">Agent Merge is disabled in the host configuration.</source>
         <target>Злиття агентів вимкнено в конфігурації хоста.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pullRequestChat.autopilotArtifactToolsDisabled">
+        <source xml:lang="en">Autopilot cannot apply to a pull request the agent creates because artifact tools are disabled in the host configuration. Turn on the {0} setting, or use Create PR to create the pull request directly.</source>
+        <target>Автопілот не може застосувати до запиту на злиття, який створює агент, оскільки інструменти артефактів вимкнені в конфігурації хоста. Увімкніть налаштування {0} або використайте Create PR, щоб безпосередньо створити запит на злиття.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pullRequestChat.autopilotDisabled">
+        <source xml:lang="en">Autopilot is unavailable because artifact integrations are disabled in the host configuration.</source>
+        <target>Автопілот недоступний, оскільки інтеграції артефактів вимкнені в конфігурації хоста.</target>
       </trans-unit>
     </body>
   </file>
@@ -6075,9 +6479,21 @@ Showing {1}-{2} of {3}.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/chatContributions/sessionWorkspaceConversion/sessionWorkspaceConversionService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="agentHost.chatIsolationFolders">
+        <source xml:lang="en">Only other folders of this chat can move into worktrees with it.</source>
+        <target>Тільки інші папки цього чату можуть переміщатися в робочі дерева разом з ним.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.chatIsolationFoldersPending">
+        <source xml:lang="en">Other folders of this chat are already moving into worktrees in this turn; name all the folders to move in one request.</source>
+        <target>Інші папки цього чату вже переміщуються в робочі дерева в цьому запиті; назвіть усі папки для переміщення в одному запиті.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.chatIsolationPrimaryChanged">
+        <source xml:lang="en">This chat's main folder changed to {0}; ask again to move it.</source>
+        <target>Головну папку цього чату змінено на {0}; запитайте знову, щоб перемістити її.</target>
+      </trans-unit>
       <trans-unit id="agentHost.chatIsolationRequirements">
-        <source xml:lang="en">This chat's workspace cannot be changed to a new worktree. It must work in one local folder and must not already use a worktree or be changing workspace.</source>
-        <target>Цей робочий простір чату не може бути змінений на новий робочий каталог. Він повинен працювати в одній локальній папці і не повинен вже використовувати робочий каталог або змінювати робочий простір.</target>
+        <source xml:lang="en">This chat's workspace cannot be changed to a new worktree. Its primary folder must be a local folder, and it must not already use a worktree or be changing workspace.</source>
+        <target>Цей робочий простір чату не може бути змінений на новий робочий каталог. Його основна папка повинна бути локальною папкою, і вона не повинна вже використовувати робочий каталог або змінювати робочий простір.</target>
       </trans-unit>
       <trans-unit id="agentHost.chatIsolationRequiresTurn">
         <source xml:lang="en">Changing a chat's workspace with this tool requires an active turn initiated by a connected client.</source>
@@ -7163,6 +7579,10 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Optimize for</source>
         <target>Оптимізувати для</target>
       </trans-unit>
+      <trans-unit id="copilot.modelSourceCompletionUnavailable">
+        <source xml:lang="en">The model {0} isn't available.</source>
+        <target>Модель {0} недоступна.</target>
+      </trans-unit>
       <trans-unit id="copilot.modelThinkingLevel.description">
         <source xml:lang="en">Controls how much reasoning effort the model uses.</source>
         <target>Контролює, скільки зусиль на розумування використовує модель.</target>
@@ -7214,6 +7634,10 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="copilot.runtimeModelConfiguration">
         <source xml:lang="en">Runtime Model Configuration</source>
         <target>Конфігурація моделі під час виконання</target>
+      </trans-unit>
+      <trans-unit id="copilot.sandbox.requirementsUnsupported">
+        <source xml:lang="en">This Copilot runtime cannot check sandbox requirements. Update the Copilot SDK.</source>
+        <target>Цей час виконання Copilot не може перевірити вимоги пісочниці. Оновіть SDK Copilot.</target>
       </trans-unit>
       <trans-unit id="copilot.sandboxCertificate.chatUnavailable">
         <source xml:lang="en">The chat is no longer running. Reopen it before changing sandbox certificate trust.</source>
@@ -7295,6 +7719,14 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="modelRouter.rowWarning">
         <source xml:lang="en">{0} has errors: {1}</source>
         <target>{0} має помилки: {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouter.sourceModelsUnavailable">
+        <source xml:lang="en">This chat's model router can't route right now, because the models of this agent host could not be listed. Try again, or choose another model.</source>
+        <target>Модельний маршрутизатор цього чату не може маршрутизувати в даний момент, оскільки моделі цього агента не вдалося перерахувати. Спробуйте ще раз або виберіть іншу модель.</target>
+      </trans-unit>
+      <trans-unit id="modelRouter.sourceUnavailable">
+        <source xml:lang="en">This chat's model router is no longer available on this agent host. Choose another model, or reconnect the window that provides the router.</source>
+        <target>Модель маршрутизатора цього чату більше недоступна на цьому агентському хості. Виберіть іншу модель або повторно підключіть вікно, яке надає маршрутизатор.</target>
       </trans-unit>
     </body>
   </file>
@@ -7460,6 +7892,14 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Waiting for the local model ({0} in queue)…</source>
         <target>Очікування локальної моделі ({0} у черзі)…</target>
       </trans-unit>
+      <trans-unit id="copilotAgentSession.modelSourceUnavailable">
+        <source xml:lang="en">The model {0} is unavailable. Check that its provider is still configured and has a valid API key, or choose another model.</source>
+        <target>Модель {0} недоступна. Перевірте, чи її постачальник все ще налаштований і має дійсний API-ключ, або виберіть іншу модель.</target>
+      </trans-unit>
+      <trans-unit id="copilotAgentSession.modelSourceWithdrawn">
+        <source xml:lang="en">The model's provider was removed or its API key was revoked. Check the provider, or choose another model.</source>
+        <target>Постачальника моделі було видалено або його API-ключ було відкликано. Перевірте постачальника або виберіть іншу модель.</target>
+      </trans-unit>
       <trans-unit id="copilotSlashCommand.selectSubcommandResult">
         <source xml:lang="en">The /{0} command requires selecting a subcommand. Available options: {1}</source>
         <target>Команда /{0} вимагає вибору підкоманди. Доступні варіанти: {1}</target>
@@ -7480,6 +7920,10 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Extension '{0}' ({1}) wants to read these sensitive environment variables: {2}. Their values may be credentials, which the extension could send anywhere or pass to processes it starts.</source>
         <target>Розширення '{0}' ({1}) хоче прочитати ці чутливі змінні середовища: {2}. Їх значення можуть бути обліковими даними, які розширення може надіслати куди завгодно або передати процесам, які воно запускає.</target>
       </trans-unit>
+      <trans-unit id="extensionLaunchConsentInvocation">
+        <source xml:lang="en">Extension '{0}' ({1}) wants to start. Its code runs with access to this session.</source>
+        <target>Розширення '{0}' ({1}) хоче запуститися. Його код працює з доступом до цієї сесії.</target>
+      </trans-unit>
       <trans-unit id="extensionPermissionConsentAllowed">
         <source xml:lang="en">Allowed extension {0}</source>
         <target>Дозволене розширення {0}</target>
@@ -7495,10 +7939,6 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="extensionPermissionConsentDisplayName">
         <source xml:lang="en">Extensions</source>
         <target>Розширення</target>
-      </trans-unit>
-      <trans-unit id="extensionPermissionConsentInvocation">
-        <source xml:lang="en">Extension '{0}' ({1}) wants to load with these permissions: {2}.</source>
-        <target>Розширення '{0}' ({1}) хоче завантажитися з цими дозволами: {2}.</target>
       </trans-unit>
       <trans-unit id="mcpSamplingAllowAlways">
         <source xml:lang="en">Always Allow for This Server</source>
@@ -7576,6 +8016,10 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Not Now</source>
         <target>Не зараз</target>
       </trans-unit>
+      <trans-unit id="projectExtensionRevocationUnconfirmed">
+        <source xml:lang="en">Couldn't confirm that project extensions whose workspace trust was revoked ({0}) stopped: {1}</source>
+        <target>Не вдалося підтвердити, що розширення проекту, довіра до робочого простору яких була відкликана ({0}), зупинилися: {1}</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/platform/agentHost/node/copilot/copilotApprovalPolicy" source-language="en" datatype="plaintext" target-language="uk">
@@ -7619,6 +8063,18 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="copilot.builtinTroubleshoot.description">
         <source xml:lang="en">Investigate unexpected Copilot session behavior, slow requests, tool failures, and customization loading by analyzing session event logs.</source>
         <target>Досліджуйте несподівану поведінку сесій Copilot, повільні запити, збої інструментів та завантаження налаштувань, аналізуючи журнали подій сесій.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/copilot/copilotCompletionSessions" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilot.modelSourceCompletionWithdrawn">
+        <source xml:lang="en">The model {0} is no longer available.</source>
+        <target>Модель {0} більше недоступна.</target>
+      </trans-unit>
+      <trans-unit id="copilot.noUtilityModel">
+        <source xml:lang="en">The Copilot account has no utility model.</source>
+        <target>Обліковий запис Copilot не має корисної моделі.</target>
       </trans-unit>
     </body>
   </file>
@@ -8180,6 +8636,10 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">None of the models in the model router {0} are available, so this chat kept its current model.</source>
         <target>Жодна з моделей у маршрутизаторі моделей {0} недоступна, тому цей чат зберіг свою поточну модель.</target>
       </trans-unit>
+      <trans-unit id="modelRouter.sourceNoModels">
+        <source xml:lang="en">None of the models in the model router {0} are available on this agent host. Choose another model.</source>
+        <target>Жодна з моделей у маршрутизаторі моделей {0} недоступна на цьому агентському хості. Виберіть іншу модель.</target>
+      </trans-unit>
       <trans-unit id="modelRouter.unavailable">
         <source xml:lang="en">The model router {0} used {1}, its first model, because routing was unavailable.</source>
         <target>Модель маршрутизатора {0} використовувала {1}, свою першу модель, оскільки маршрутизація була недоступна.</target>
@@ -8207,6 +8667,16 @@ Showing {1}-{2} of {3}.</source>
         <note>{0} names a route, such as "Route 2"&#xD;
 {1} is the list of model ids the route names</note>
         <target>{0} ({1}) пропущено: жодна з його моделей недоступна на цьому обліковому записі.</target>
+      </trans-unit>
+      <trans-unit id="modelRouter.source.errors">
+        <source xml:lang="en">{0} has errors: {1}</source>
+        <note>{0} is the name of a model router file&#xD;
+{1} is the first error found in it</note>
+        <target>{0} має помилки: {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouter.source.invalid">
+        <source xml:lang="en">The model router definition is not valid.</source>
+        <target>Визначення маршрутизатора моделі є недійсним.</target>
       </trans-unit>
       <trans-unit id="modelRouter.unusable.ambiguousFamily">
         <source xml:lang="en">{0}: `{1}` matches more than one model family; use one of {2}.</source>
@@ -8237,6 +8707,162 @@ Showing {1}-{2} of {3}.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/copilot/copilotModelRouterDecision" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="modelRouterDecision.answeredIn">
+        <source xml:lang="en">{0} answered in {1}.</source>
+        <target>{0} відповів у {1}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.carriesOn">
+        <source xml:lang="en">Carries on with earlier work on {0}: {1}</source>
+        <target>Продовжує попередню роботу над {0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.details">
+        <source xml:lang="en">Decision details</source>
+        <target>Деталі рішення</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.effort">
+        <source xml:lang="en">Effort: {0} on a scale from 0 (low) to 4 (max).</source>
+        <target>Зусилля: {0} за шкалою від 0 (низький) до 4 (максимум).</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.effort.fixed">
+        <source xml:lang="en">Not used: the {0} route sets {1}.</source>
+        <target>Не використовується: маршрут {0} встановлює {1}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.effort.used">
+        <source xml:lang="en">The turn runs on {0} effort.</source>
+        <target>Поворот виконується з {0} зусиллям.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.instructions">
+        <source xml:lang="en">Instructions: {0}</source>
+        <target>Інструкції: {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.newWork">
+        <source xml:lang="en">New work, not carrying on with an earlier turn: {0}</source>
+        <target>Нова робота, не продовжуючи попередній хід: {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.noAnswer">
+        <source xml:lang="en">{0} gave no answer after {1}.</source>
+        <target>{0} не дав відповіді після {1}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.outcome.defaulted">
+        <source xml:lang="en">Used {0}, the first route</source>
+        <target>Використано {0}, перший маршрут</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.outcome.kept">
+        <source xml:lang="en">Stayed on {0}</source>
+        <target>Залишився на {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.outcome.moved">
+        <source xml:lang="en">Moved to {0}</source>
+        <target>Переміщено до {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.outcome.picked">
+        <source xml:lang="en">Picked {0}</source>
+        <target>Вибрано {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.ran">
+        <source xml:lang="en">This turn</source>
+        <target>Цей поворот</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.route">
+        <source xml:lang="en">Route</source>
+        <target>Маршрут</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.routes">
+        <source xml:lang="en">Routes offered ({0})</source>
+        <target>Маршрути, що пропонуються ({0})</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.score">
+        <source xml:lang="en">Score</source>
+        <target>Рахунок</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.scoresNotUsed">
+        <source xml:lang="en">The routes' scores, which were not used:</source>
+        <target>Оцінки маршрутів, які не були використані:</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.sent">
+        <source xml:lang="en">Sent with the message</source>
+        <target>Надіслано з повідомленням</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.sent.effort">
+        <source xml:lang="en">Current effort</source>
+        <target>Поточні зусилля</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.sent.facts">
+        <source xml:lang="en">Facts</source>
+        <target>Факти</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.sent.soFar">
+        <source xml:lang="en">So far</source>
+        <target>На даний момент</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.sent.soFarValue">
+        <source xml:lang="en">Turns: {0} · Last turn: {1} · Tool calls: {2}, failed: {3}</source>
+        <target>Повороти: {0} · Останній поворот: {1} · Виклики інструментів: {2}, не вдалося: {3}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.turn.agent">
+        <source xml:lang="en">Agent:</source>
+        <target>Агент:</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.turn.route">
+        <source xml:lang="en">Route:</source>
+        <target>Маршрут:</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.turn.user">
+        <source xml:lang="en">User:</source>
+        <target>Користувач:</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.turns">
+        <source xml:lang="en">Earlier turns ({0})</source>
+        <target>Раніше ходи ({0})</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.was">
+        <source xml:lang="en">The chat was here</source>
+        <target>Чат був тут</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.carriedOn">
+        <source xml:lang="en">Carries on with the {0} work.</source>
+        <target>Продовжує виконувати {0} роботу.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.fits">
+        <source xml:lang="en">New work that fits {0}.</source>
+        <target>Нова робота, яка підходить {0}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.freshPick">
+        <source xml:lang="en">{0} fit best.</source>
+        <target>{0} найкраще підходить.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.noClearFit">
+        <source xml:lang="en">No route was a clear fit.</source>
+        <target>Жоден маршрут не підходив чітко.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.noClearFitClosest">
+        <source xml:lang="en">No route was a clear fit. {0} came closest.</source>
+        <target>Жоден маршрут не підходив чітко. {0} підійшов найближче.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.noRouteWon">
+        <source xml:lang="en">No route stood out.</source>
+        <target>Жоден маршрут не виділявся.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.routeUnavailable">
+        <source xml:lang="en">The route it fit can't be used.</source>
+        <target>Маршрут, який підходить, не може бути використаний.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.wentBack">
+        <source xml:lang="en">Carries on with earlier {0} work.</source>
+        <target>Продовжує раніше виконану {0} роботу.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/copilot/copilotModelSources" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotModelSource.unsupportedFormat">
+        <source xml:lang="en">Copilot can't read model sources in the format {0}.</source>
+        <target>Copilot не може читати джерела моделей у форматі {0}.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/copilot/copilotRepositoryPluginSettings" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="copilot.repositoryPluginSettings.invalid">
@@ -8250,6 +8876,22 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="copilot.repositoryPluginSettings.readInvalid">
         <source xml:lang="en">Cannot read repository plugin enablement because '{0}' is not a valid settings object.</source>
         <target>Не вдається прочитати увімкнення плагіна репозиторію, оскільки '{0}' не є дійсним об'єктом налаштувань.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/copilot/copilotRuntimeOpenSsl" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilot.openSslFailed">
+        <source xml:lang="en">Copilot couldn't use OpenSSL on this Linux machine: {0}. Check how OpenSSL is installed and configured, then restart the agent host.</source>
+        <target>Copilot не зміг використати OpenSSL на цьому Linux-обладнанні: {0}. Перевірте, як OpenSSL встановлений і налаштований, а потім перезапустіть хост-агент.</target>
+      </trans-unit>
+      <trans-unit id="copilot.openSslLoadFailed">
+        <source xml:lang="en">Copilot couldn't load OpenSSL on this Linux machine: {0}. If you use the VS Code snap, update VS Code; otherwise, reinstall OpenSSL 3. Then restart the agent host.</source>
+        <target>Copilot не зміг завантажити OpenSSL на цьому Linux-обладнанні: {0}. Якщо ви використовуєте snap VS Code, оновіть VS Code; в іншому випадку перевстановіть OpenSSL 3. Потім перезапустіть хост агента.</target>
+      </trans-unit>
+      <trans-unit id="copilot.openSslUnavailable">
+        <source xml:lang="en">Copilot needs OpenSSL 3 on this Linux machine. Install it, for example with the libssl3t64 or libssl3 package on Debian and Ubuntu, or openssl3-libs on Fedora, then restart the agent host.</source>
+        <target>Copilot потребує OpenSSL 3 на цьому Linux-обладнанні. Встановіть його, наприклад, за допомогою пакета libssl3t64 або libssl3 на Debian і Ubuntu, або openssl3-libs на Fedora, а потім перезапустіть хост агента.</target>
       </trans-unit>
     </body>
   </file>
@@ -9827,6 +10469,10 @@ stderr: {2}</target>
         <source xml:lang="en">Docker failed to {0} Dev Container '{1}' (exit {2}): {3}</source>
         <target>Docker не вдалося {0} контейнер розробки '{1}' (вихід {2}): {3}</target>
       </trans-unit>
+      <trans-unit id="devContainerAgentHost.containerNotRunning">
+        <source xml:lang="en">The Dev Container for '{0}' is not running.</source>
+        <target>Контейнер розробника для '{0}' не працює.</target>
+      </trans-unit>
       <trans-unit id="devContainerAgentHost.containerSessionCheckFailed">
         <source xml:lang="en">Unable to check active VS Code sessions in Dev Container '{0}' (exit {1}): {2}</source>
         <target>Неможливо перевірити активні сесії VS Code у Dev Container '{0}' (вихід {1}): {2}</target>
@@ -9842,6 +10488,10 @@ stderr: {2}</target>
       <trans-unit id="devContainerAgentHost.dockerUnavailable">
         <source xml:lang="en">Docker is not available.</source>
         <target>Docker недоступний.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.environmentEngineUnknown">
+        <source xml:lang="en">Could not check the container engines for the environment's volume: {0}</source>
+        <target>Не вдалося перевірити контейнерні двигуни для обсягу середовища: {0}</target>
       </trans-unit>
       <trans-unit id="devContainerAgentHost.environmentRemoved">
         <source xml:lang="en">Dev Container '{0}' was deleted.</source>
@@ -9880,6 +10530,25 @@ stderr: {2}</target>
         <source xml:lang="en">Unsupported Dev Container platform: {0} {1}</source>
         <target>Непідтримувана платформа Dev Container: {0} {1}</target>
       </trans-unit>
+      <trans-unit id="devContainerAgentHost.wslcNotResponding">
+        <source xml:lang="en">WSL containers (wslc) did not respond within {0} seconds.
+</source>
+        <target>Контейнери WSL (wslc) не відповіли протягом {0} секунд.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.wslcNotWorking">
+        <source xml:lang="en">WSL containers (wslc) are not working (exit {0}): {1}
+</source>
+        <target>Контейнери WSL (wslc) не працюють (вихід {0}): {1}</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.wslcSandboxUnsupported">
+        <source xml:lang="en">Sandboxing is not supported in WSL containers.
+</source>
+        <target>Пісочниця не підтримується в контейнерах WSL.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.wslcUnavailable">
+        <source xml:lang="en">WSL containers (wslc) are not available.</source>
+        <target>Контейнери WSL (wslc) недоступні.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/platform/agentHost/node/devContainerEnvironments" source-language="en" datatype="plaintext" target-language="uk">
@@ -9915,6 +10584,11 @@ stderr: {2}</target>
       <trans-unit id="devContainerSample.buildUnsupported">
         <source xml:lang="en">This sample requires an image build. Samples using Dockerfiles, Docker Compose, or Features are not supported yet.</source>
         <target>Цей зразок вимагає створення образу. Зразки, що використовують Dockerfiles, Docker Compose або функції, поки що не підтримуються.</target>
+      </trans-unit>
+      <trans-unit id="devContainerSample.cliErrorResult">
+        <source xml:lang="en">{0} {1}</source>
+        <note>{0} is the Dev Container CLI's description of a failure, e.g., "postCreateCommand from devcontainer.json failed.", and {1} its error message, e.g., "Command failed: /bin/sh -c exit 7".</note>
+        <target>{0} є описом помилки CLI контейнера розробки, наприклад, "postCreateCommand з devcontainer.json не вдалося.", а {1} — це повідомлення про помилку, наприклад, "Команда не вдалася: /bin/sh -c exit 7".</target>
       </trans-unit>
       <trans-unit id="devContainerSample.commandFailed">
         <source xml:lang="en">{0} failed (exit {1}): {2}</source>
@@ -9959,6 +10633,42 @@ stderr: {2}</target>
       <trans-unit id="devContainerShell.exited">
         <source xml:lang="en">Dev Container shell exited ({0}): {1}</source>
         <target>Контейнер оболонки Dev вийшов ({0}): {1}</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/localCommands/agentLocalCommand" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="agentHostAgent.ambiguous">
+        <source xml:lang="en">More than one agent is named '{0}'. Use the agent picker to choose one.</source>
+        <target>Більше ніж один агент має ім'я '{0}'. Використайте вибір агента, щоб обрати одного.</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.available">
+        <source xml:lang="en">Available agents: {0}. Use `/agent &lt;name&gt;` to select one, or `/agent Agent` for the default agent.</source>
+        <target>Доступні агенти: {0}. Використайте `/agent &lt;name&gt;`, щоб вибрати одного, або `/agent Agent`, щоб вибрати агента за замовчуванням.</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.completion">
+        <source xml:lang="en">Select the agent for the next request</source>
+        <target>Виберіть агента для наступного запиту</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.completion.default">
+        <source xml:lang="en">Use the default agent</source>
+        <target>Використовуйте агента за замовчуванням</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.default">
+        <source xml:lang="en">Selected the default agent.</source>
+        <target>Вибрано агента за замовчуванням.</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.none">
+        <source xml:lang="en">No custom agents are available. The default agent is selected.</source>
+        <target>Немає доступних користувацьких агентів. Вибрано агент за замовчуванням.</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.notFound">
+        <source xml:lang="en">No selectable agent is named '{0}'.</source>
+        <target>Жодного вибраного агента з ім'ям '{0}' не існує.</target>
+      </trans-unit>
+      <trans-unit id="agentHostAgent.selected">
+        <source xml:lang="en">Selected agent: {0}</source>
+        <target>Вибраний агент: {0}</target>
       </trans-unit>
     </body>
   </file>
@@ -10012,6 +10722,10 @@ stderr: {2}</target>
   </file>
   <file original="src/vs/platform/agentHost/node/protocolServerHandler" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="agentHost.detachSessionsFromWorkspace.relayed">
+        <source xml:lang="en">Detaching sessions from a workspace is not available over a relayed connection.</source>
+        <target>Від'єднання сесій від робочого простору недоступне через ретрансляційне з'єднання.</target>
+      </trans-unit>
       <trans-unit id="agentHost.readOnlyConnection">
         <source xml:lang="en">This connection is read-only. You can view sessions, but you cannot create sessions, send messages, or make changes.</source>
         <target>Це з'єднання є лише для читання. Ви можете переглядати сесії, але не можете створювати сесії, надсилати повідомлення або вносити зміни.</target>
@@ -10442,6 +11156,82 @@ stderr: {2}</target>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/shared/orchestrationLimitGate" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="orchestrationLimit.allowMore">
+        <source xml:lang="en">Allow {0} More</source>
+        <target>Дозволити {0} більше</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.allowUnlimited">
+        <source xml:lang="en">Allow for This Session</source>
+        <target>Дозволити для цього сеансу</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.chats.message">
+        <source xml:lang="en">This session reached its limit of {0} new chats in {1} minutes.
+
+- **Allow {0} More**: you're asked again after {0} more chats.
+- **Allow for This Session**: no limit on new chats for this session until the agent host restarts.
+- **Don't Allow**: this chat isn't created.
+
+To turn off agent orchestration limits for every session, set `{2}` to `off`.</source>
+        <target>Ця сесія досягла свого ліміту в {0} нових чатів за {1} хвилин.
+
+- **Дозволити ще {0}**: вам знову задають питання після ще {0} чатів.
+- **Дозволити для цієї сесії**: немає обмежень на нові чати для цієї сесії, поки агент не перезапустить хост.
+- **Не дозволяти**: цей чат не створено.
+
+Щоб вимкнути обмеження оркестрації агентів для кожної сесії, встановіть `{2}` на `off`.</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.chats.title">
+        <source xml:lang="en">Chat Limit Reached</source>
+        <target>Досягнуто ліміту чату</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.deny">
+        <source xml:lang="en">Don't Allow</source>
+        <target>Не дозволяти</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.messages.message">
+        <source xml:lang="en">This session reached its limit of {0} messages sent to other chats in {1} minutes.
+
+- **Allow {0} More**: you're asked again after {0} more messages.
+- **Allow for This Session**: no message limit for this session until the agent host restarts.
+- **Don't Allow**: this message isn't sent.
+
+To turn off agent orchestration limits for every session, set `{2}` to `off`.</source>
+        <target>Ця сесія досягла свого ліміту в {0} повідомлень, надісланих в інші чати за {1} хвилин.
+
+- **Дозволити ще {0}**: вам знову задають питання після ще {0} повідомлень.
+- **Дозволити для цієї сесії**: немає обмеження на повідомлення для цієї сесії, поки хост агента не перезапуститься.
+- **Не дозволяти**: це повідомлення не надсилається.
+
+Щоб вимкнути обмеження оркестрації агента для кожної сесії, встановіть `{2}` на `off`.</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.messages.title">
+        <source xml:lang="en">Message Limit Reached</source>
+        <target>Досягнуто ліміту повідомлень</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.sessions.message">
+        <source xml:lang="en">This session reached its limit of {0} new sessions in {1} minutes.
+
+- **Allow {0} More**: you're asked again after {0} more sessions.
+- **Allow for This Session**: no limit on new sessions for this session until the agent host restarts.
+- **Don't Allow**: this session isn't created.
+
+To turn off agent orchestration limits for every session, set `{2}` to `off`.</source>
+        <target>Ця сесія досягла свого ліміту в {0} нових сесій за {1} хвилин.
+
+- **Дозволити ще {0}**: вам знову запитують після ще {0} сесій.
+- **Дозволити для цієї сесії**: немає обмежень на нові сесії для цієї сесії, поки хост агента не перезапуститься.
+- **Не дозволяти**: ця сесія не створена.
+
+Щоб вимкнути обмеження оркестрації агента для кожної сесії, встановіть `{2}` на `off`.</target>
+      </trans-unit>
+      <trans-unit id="orchestrationLimit.sessions.title">
+        <source xml:lang="en">Session Limit Reached</source>
+        <target>Досягнуто межі сесії</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/shared/pullRequestResolver" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.pullRequest.fork">
@@ -10473,28 +11263,56 @@ stderr: {2}</target>
   <file original="src/vs/platform/agentHost/node/shared/sessionIsolationTools" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="isolateSession.activeTurnRequired">
-        <source xml:lang="en">Changing a chat's workspace with this tool requires an active turn.</source>
-        <target>Зміна робочого простору чату за допомогою цього інструменту вимагає активного ходу.</target>
+        <source xml:lang="en">Moving folders to worktrees with this tool requires an active turn.</source>
+        <target>Переміщення папок до робочих дерев за допомогою цього інструмента вимагає активного повороту.</target>
       </trans-unit>
       <trans-unit id="isolateSession.complete">
-        <source xml:lang="en">Requested a workspace change to a new worktree</source>
-        <target>Запитано зміну робочого простору на новий робочий каталог.</target>
+        <source xml:lang="en">Requested a new worktree</source>
+        <target>Запитано нову робочу деревину</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.completeMany">
+        <source xml:lang="en">Requested worktrees for {0} folders</source>
+        <target>Запрошені робочі дерева для {0} папок</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.completeOne">
+        <source xml:lang="en">Requested a worktree for {0}</source>
+        <target>Запитано робочу директорію для {0}</target>
       </trans-unit>
       <trans-unit id="isolateSession.confirm">
-        <source xml:lang="en">Change only this chat's workspace to a new worktree? Other chats and the original folder are left unchanged. Uncommitted edits are not copied, except configured worktree include-files.</source>
-        <target>Змінити лише робочий простір цього чату на новий worktree? Інші чати та оригінальна папка залишаються незмінними. Непідтверджені редагування не копіюються, за винятком налаштованих файлів включення worktree.</target>
+        <source xml:lang="en">Move this chat's folders to new worktrees? Your checkouts and other chats are left unchanged. Uncommitted edits are not copied, except configured worktree include-files. Skip to keep working where you are.</source>
+        <target>Перемістити папки цього чату до нових робочих дерев? Ваші чекаути та інші чати залишаються незмінними. Непідтверджені зміни не копіюються, за винятком налаштованих файлів включення робочого дерева. Пропустіть, щоб продовжити роботу там, де ви є.</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.confirmMany">
+        <source xml:lang="en">Move {0} folders to new worktrees for this chat: {1}? Your checkouts and other chats are left unchanged. Uncommitted edits are not copied, except configured worktree include-files. Skip to keep working where you are.</source>
+        <target>Перемістіть {0} папок до нових робочих дерев для цього чату: {1}? Ваші перевірки та інші чати залишаються незмінними. Непідтверджені зміни не копіюються, за винятком налаштованих файлів включення робочого дерева. Пропустіть, щоб продовжити працювати там, де ви є.</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.confirmOne">
+        <source xml:lang="en">Move {0} to a new worktree for this chat? Your checkout and other chats are left unchanged. Uncommitted edits are not copied, except configured worktree include-files. Skip to keep working where you are.</source>
+        <target>Перемістити {0} до нового робочого дерева для цього чату? Ваше переведення та інші чати залишаються незмінними. Непідтверджені зміни не копіюються, за винятком налаштованих файлів включення робочого дерева. Пропустіть, щоб продовжити працювати там, де ви є.</target>
       </trans-unit>
       <trans-unit id="isolateSession.confirmTitle">
-        <source xml:lang="en">Change Workspace?</source>
-        <target>Змінити робоче середовище?</target>
+        <source xml:lang="en">Move to a New Worktree?</source>
+        <target>Перейти до нового робочого дерева?</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.confirmTitleMany">
+        <source xml:lang="en">Move Folders to New Worktrees?</source>
+        <target>Перемістити папки до нових робочих дерев?</target>
       </trans-unit>
       <trans-unit id="isolateSession.invocation">
-        <source xml:lang="en">Requesting a workspace change to a new worktree</source>
-        <target>Запит на зміну робочого простору на нове дерево робіт</target>
+        <source xml:lang="en">Requesting a new worktree</source>
+        <target>Запит на нове робоче дерево</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.invocationMany">
+        <source xml:lang="en">Requesting worktrees for {0} folders</source>
+        <target>Запит на робочі дерева для {0} папок</target>
+      </trans-unit>
+      <trans-unit id="isolateSession.invocationOne">
+        <source xml:lang="en">Requesting a worktree for {0}</source>
+        <target>Запит на робочу деревину для {0}</target>
       </trans-unit>
       <trans-unit id="isolateSession.name">
-        <source xml:lang="en">Change Workspace to a New Worktree</source>
-        <target>Змінити Робочий Простір на Новий Робочий Дерево</target>
+        <source xml:lang="en">Move to a New Worktree</source>
+        <target>Перейти до нового робочого дерева</target>
       </trans-unit>
     </body>
   </file>
@@ -10623,6 +11441,98 @@ stderr: {2}</target>
       <trans-unit id="toolName.moveSession">
         <source xml:lang="en">Move Session</source>
         <target>Перемістити сесію</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/shared/sessionPullRequestTools" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="checkoutPullRequest.activeTurnRequired">
+        <source xml:lang="en">Checking out a pull request with this tool requires an active turn.</source>
+        <target>Перегляд запиту на злиття за допомогою цього інструменту вимагає активного черги.</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.cancelled">
+        <source xml:lang="en">Pull request not checked out</source>
+        <target>Запит на злиття не перевірено</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.checkoutMessage">
+        <source xml:lang="en">{0} is on its default branch with no changes. Check out pull request {1} in a new worktree, or directly in {0}?</source>
+        <target>{0} знаходиться на своїй гілці за замовчуванням без змін. Перегляньте запит на злиття {1} у новому робочому дереві або безпосередньо в {0}?</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.checkoutShared">
+        <source xml:lang="en">Pull request {0} was not checked out in {1}, because another chat or session now works there. Check it out again to use a new worktree.</source>
+        <target>Запит на злиття {0} не був перевірений у {1}, оскільки там зараз працює інший чат або сесія. Перевірте його знову, щоб використати нове робоче дерево.</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.checkoutTitle">
+        <source xml:lang="en">Check Out Pull Request {0}</source>
+        <target>Переглянути запит на злиття {0}</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.cloneMessage">
+        <source xml:lang="en">Pull request {0} can be checked out from several local clones of {1}/{2}. Which one should this chat use?</source>
+        <target>Запит на злиття {0} можна перевірити з кількох локальних клонів {1}/{2}. Який з них має використовувати цей чат?</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.cloneTitle">
+        <source xml:lang="en">Choose a Local Clone</source>
+        <target>Виберіть локальний клон</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.complete">
+        <source xml:lang="en">Checked out pull request {0}</source>
+        <target>Переглянуто запит на злиття {0}</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.completeGeneric">
+        <source xml:lang="en">Checked out a pull request</source>
+        <target>Переглянуто запит на злиття</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.confirm">
+        <source xml:lang="en">Check out pull request {0} from a local clone of {1}/{2} and move this chat to it? If there is a choice, you are asked which clone to use and whether to use a new worktree. Other chats keep their workspaces.</source>
+        <target>Перегляньте запит на злиття {0} з локального клонування {1}/{2} і перемістіть цей чат туди? Якщо є вибір, вас запитають, який клон використовувати і чи використовувати новий worktree. Інші чати зберігають свої робочі простори.</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.confirmGeneric">
+        <source xml:lang="en">Check out a pull request from a local clone of its repository and move this chat to it? Other chats keep their workspaces.</source>
+        <target>Перегляньте запит на злиття з локального клонування його репозиторію та перемістіть цей чат туди? Інші чати зберігають свої робочі простори.</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.confirmTitle">
+        <source xml:lang="en">Check Out Pull Request {0}?</source>
+        <target>Переглянути запит на злиття {0}?</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.confirmTitleGeneric">
+        <source xml:lang="en">Check Out a Pull Request?</source>
+        <target>Переглянути запит на злиття?</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.inPlace">
+        <source xml:lang="en">Check Out in {0}</source>
+        <target>Оформити замовлення в {0}</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.inPlaceDescription">
+        <source xml:lang="en">Switches {0} to a new branch '{1}'</source>
+        <target>Перемикає {0} на нову гілку '{1}'</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.invocation">
+        <source xml:lang="en">Checking out pull request {0}</source>
+        <target>Перевірка запиту на злиття {0}</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.invocationGeneric">
+        <source xml:lang="en">Checking out a pull request</source>
+        <target>Перегляд запиту на злиття</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.name">
+        <source xml:lang="en">Check Out Pull Request</source>
+        <target>Переглянути запит на злиття</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.notFound">
+        <source xml:lang="en">Repository not found locally</source>
+        <target>Репозиторій не знайдено локально</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.scheduled">
+        <source xml:lang="en">Requested checking out pull request {0}</source>
+        <target>Запит на перевірку злиття запиту {0}</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.worktree">
+        <source xml:lang="en">New Worktree</source>
+        <target>Новий Worktree</target>
+      </trans-unit>
+      <trans-unit id="checkoutPullRequest.worktreeDescription">
+        <source xml:lang="en">Leaves {0} as it is</source>
+        <target>Залишає {0} як є</target>
       </trans-unit>
     </body>
   </file>
@@ -10816,6 +11726,14 @@ stderr: {2}</target>
         <source xml:lang="en">No isolated worktree was created.</source>
         <target>Не було створено ізольованого робочого дерева.</target>
       </trans-unit>
+      <trans-unit id="agentHost.pullRequest.branchNameTaken">
+        <source xml:lang="en">Couldn't find a free branch name for pull request #{0}: '{1}' and its numbered variants already exist.</source>
+        <target>Не вдалося знайти вільну назву гілки для запиту на злиття #{0}: '{1}' та його нумеровані варіанти вже існують.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pullRequest.cannotCheckOutInPlace">
+        <source xml:lang="en">Pull request #{0} can no longer be checked out in '{1}': it must be on its default branch with no uncommitted changes, and without a branch named '{2}'.</source>
+        <target>Запит на злиття #{0} більше не може бути перевірений у '{1}': він повинен бути на своїй основній гілці без незакінчених змін і без гілки з назвою '{2}'.</target>
+      </trans-unit>
       <trans-unit id="agentHost.pullRequest.fetchFailed">
         <source xml:lang="en">Couldn't fetch branch '{0}' of pull request #{1} from remote '{2}': {3}</source>
         <target>Не вдалося отримати гілку '{0}' запиту на злиття #{1} з віддаленого '{2}': {3}</target>
@@ -10879,6 +11797,30 @@ stderr: {2}</target>
       <trans-unit id="agentHost.sessionConfig.worktreeBranchPrefixDescription">
         <source xml:lang="en">Prefix applied to the branch created for an isolated worktree.</source>
         <target>Префікс, застосований до гілки, створеної для ізольованого робочого дерева.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolders">
+        <source xml:lang="en">Worktree Folders</source>
+        <target>Папки робочого дерева</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolders.all">
+        <source xml:lang="en">All Folders</source>
+        <target>Усі папки</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolders.allDescription">
+        <source xml:lang="en">Create a worktree for the main folder and for every other Git repository the session starts with; the agent asks before changing a Git folder without a worktree</source>
+        <target>Створіть робочу директорію для основної папки та для кожного іншого репозиторію Git, з якого починається сесія; агент запитує перед зміною папки Git без робочої директорії.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolders.primary">
+        <source xml:lang="en">Main Folder</source>
+        <target>Головна папка</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolders.primaryDescription">
+        <source xml:lang="en">Create a worktree for the main folder; the agent asks before changing another folder</source>
+        <target>Створіть робочу деревину для основної папки; агент запитує перед зміною іншої папки.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFoldersDescription">
+        <source xml:lang="en">Which folders of the session get a Git worktree of their own</source>
+        <target>Які папки сесії отримують власне Git worktree</target>
       </trans-unit>
       <trans-unit id="agentHost.sessionConfig.worktreeIncludeFiles">
         <source xml:lang="en">Worktree Include Files</source>
@@ -10948,6 +11890,10 @@ stderr: {2}</target>
         <source xml:lang="en">Creating isolated worktree (fetching pull request)</source>
         <target>Створення ізольованого робочого дерева (отримання запиту на злиття)</target>
       </trans-unit>
+      <trans-unit id="agentHost.worktreeGitLfsUnavailable">
+        <source xml:lang="en">Git LFS isn't installed or can't be found on the PATH, so files stored with Git LFS are pointer files in this worktree. Changes to those files can't be committed. Install Git LFS, then run {0} in the worktree to get their contents.</source>
+        <target>Git LFS не встановлено або його не можна знайти в PATH, тому файли, збережені за допомогою Git LFS, є файлами-показниками в цьому робочому дереві. Зміни в цих файлах не можуть бути зафіксовані. Встановіть Git LFS, а потім виконайте {0} у робочому дереві, щоб отримати їх вміст.</target>
+      </trans-unit>
       <trans-unit id="agentHost.worktreeNamingBranch">
         <source xml:lang="en">Creating isolated worktree (naming branch)</source>
         <target>Створення ізольованого робочого дерева (іменування гілки)</target>
@@ -11000,10 +11946,6 @@ stderr: {2}</target>
   </file>
   <file original="src/vs/platform/agentHost/node/sshProxyCommand" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="sshProxyExited">
-        <source xml:lang="en">SSH ProxyCommand exited ({0}): {1}</source>
-        <target>SSH ProxyCommand вийшов ({0}): {1}</target>
-      </trans-unit>
       <trans-unit id="sshProxyUnsafeToken">
         <source xml:lang="en">SSH ProxyCommand cannot safely expand this host or username on Windows.</source>
         <target>SSH ProxyCommand не може безпечно розширити цього хоста або ім'я користувача на Windows.</target>
@@ -11096,6 +12038,18 @@ stderr: {2}</target>
         <source xml:lang="en">Enter passphrase for SSH key {0}.</source>
         <target>Введіть парольну фразу для SSH ключа {0}.</target>
       </trans-unit>
+      <trans-unit id="sshNoMatchingHostKeyFormat">
+        <source xml:lang="en">{0}. The server only offers host key types that are not supported here, such as OpenSSH host certificates. To connect, the server also needs to offer a plain host key, for example by adding ssh-ed25519 to HostKeyAlgorithms in its sshd_config.</source>
+        <target>{0}. Сервер пропонує лише типи ключів хоста, які тут не підтримуються, такі як сертифікати хоста OpenSSH. Щоб підключитися, сервер також повинен запропонувати звичайний ключ хоста, наприклад, додавши ssh-ed25519 до HostKeyAlgorithms у своєму sshd_config.</target>
+      </trans-unit>
+      <trans-unit id="sshPasswordAuthPrompt">
+        <source xml:lang="en">Enter the password for {0}@{1}.</source>
+        <target>Введіть пароль для {0}@{1}.</target>
+      </trans-unit>
+      <trans-unit id="sshPasswordName">
+        <source xml:lang="en">SSH Password</source>
+        <target>SSH Пароль</target>
+      </trans-unit>
       <trans-unit id="sshProgressAwaitingAgent">
         <source xml:lang="en">Waiting for the new agent host to register...</source>
         <target>Очікування реєстрації нового хоста агента...</target>
@@ -11158,8 +12112,44 @@ stderr: {2}</target>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/wslRemoteAgentHostHelpers" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="wslAgentHostEmptyResponse">
+        <source xml:lang="en">The agent host in '{0}' responded with HTTP {1}.</source>
+        <target>Агент-хост у '{0}' відповів з HTTP {1}.</target>
+      </trans-unit>
+      <trans-unit id="wslAgentHostResponse">
+        <source xml:lang="en">The agent host in '{0}' responded with HTTP {1}: {2}</source>
+        <target>Агент-хост у '{0}' відповів з HTTP {1}: {2}</target>
+      </trans-unit>
+      <trans-unit id="wslServerLibrariesOutdated">
+        <source xml:lang="en">The VS Code server can't run in '{0}' because the distribution's system libraries are too old ({1} not found). Update the distribution's packages, upgrading to a newer release if needed, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}', оскільки системні бібліотеки дистрибутива занадто старі ({1} не знайдено). Оновіть пакети дистрибутива, оновивши до новішої версії, якщо це необхідно, а потім підключіться знову.</target>
+      </trans-unit>
+      <trans-unit id="wslServerLibraryMissing">
+        <source xml:lang="en">The VS Code server can't run in '{0}' because {1} is missing. Install the package that provides it in the distribution as root, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}', оскільки {1} відсутній. Встановіть пакет, який його надає, у дистрибуції як root, а потім підключіться знову.</target>
+      </trans-unit>
+      <trans-unit id="wslServerLibraryOutdated">
+        <source xml:lang="en">The VS Code server can't run in '{0}' because the distribution's {1} is too old ({2} not found). Update the distribution's packages, upgrading to a newer release if needed, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}', оскільки {1} дистрибуції занадто старий ({2} не знайдено). Оновіть пакети дистрибуції, оновивши до новішої версії, якщо це необхідно, а потім підключіться знову.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/wslRemoteAgentHostService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="wslCliDownloadFailed">
+        <source xml:lang="en">Failed to download the VS Code CLI on this computer from {0}: {1}</source>
+        <target>Не вдалося завантажити CLI VS Code на цьому комп'ютері з {0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="wslMissingLibraries">
+        <source xml:lang="en">The VS Code server can't run in '{0}' without {1}. Install the libstdc++ and libgcc packages in the distribution as root, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}' без {1}. Встановіть пакети libstdc++ та libgcc у дистрибуції як root, а потім підключіться знову.</target>
+      </trans-unit>
+      <trans-unit id="wslMissingLibrariesApk">
+        <source xml:lang="en">The VS Code server can't run in '{0}' without {1}. Install the libstdc++ package in the distribution as root with '{2}', then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}' без {1}. Встановіть пакет libstdc++ у дистрибуцію як root за допомогою '{2}', а потім підключіться знову.</target>
+      </trans-unit>
       <trans-unit id="wslProgressConnecting">
         <source xml:lang="en">Connecting to agent host in {0}...</source>
         <target>Підключення до хоста агента в {0}...</target>
@@ -11168,9 +12158,17 @@ stderr: {2}</target>
         <source xml:lang="en">Detecting platform in {0}...</source>
         <target>Виявлення платформи в {0}...</target>
       </trans-unit>
+      <trans-unit id="wslProgressDownloadingCLI">
+        <source xml:lang="en">Downloading CLI for {0}...</source>
+        <target>Завантаження CLI для {0}...</target>
+      </trans-unit>
       <trans-unit id="wslProgressDownloadingServer">
         <source xml:lang="en">Downloading server ({0}%)</source>
         <target>Завантаження сервера ({0}%)</target>
+      </trans-unit>
+      <trans-unit id="wslProgressInstallingCLI">
+        <source xml:lang="en">Installing CLI in {0}...</source>
+        <target>Встановлення CLI в {0}...</target>
       </trans-unit>
       <trans-unit id="wslProgressPreparingCLI">
         <source xml:lang="en">Preparing CLI in {0}...</source>
@@ -12559,6 +13557,10 @@ V8: {7}
         <source xml:lang="en">Specify a list of extensions that are allowed to use. This helps maintain a secure and consistent development environment by restricting the use of unauthorized extensions. More information: https://aka.ms/vscode/enterprise/extensions/allowed</source>
         <target>Вкажіть список розширень, які дозволено використовувати. Це допомагає підтримувати безпечне та послідовне середовище розробки, обмежуючи використання несанкціонованих розширень. Більше інформації: https://aka.ms/vscode/enterprise/extensions/allowed</target>
       </trans-unit>
+      <trans-unit id="extensions.marketplaceDeprecation">
+        <source xml:lang="en">Use deprecation details from the extension Marketplace, with existing deprecation details as a fallback.</source>
+        <target>Використовуйте деталі застарілості з розширення Marketplace, з наявними деталями застарілості як резервним варіантом.</target>
+      </trans-unit>
       <trans-unit id="extensions.publisher.allowed.disable.desc">
         <source xml:lang="en">All extensions from the publisher are not allowed.</source>
         <target>Усі розширення від видавця не дозволені.</target>
@@ -13173,8 +14175,8 @@ V8: {7}
         <target>Аутентифікація GitHub у VS Code вимагає Git 2.31 або новішої версії. Оновіть Git і спробуйте ще раз.</target>
       </trans-unit>
       <trans-unit id="pluginsInvalidPinnedCommit">
-        <source xml:lang="en">Pinned plugin commit '{0}' is not a full SHA-1 hash.</source>
-        <target>Закріплений коміт плагіна '{0}' не є повним SHA-1 хешем.</target>
+        <source xml:lang="en">Pinned plugin commit '{0}' is not a full commit hash.</source>
+        <target>Закріплений коміт плагіна '{0}' не є повним хешем коміту.</target>
       </trans-unit>
       <trans-unit id="pluginsPinnedCloneCleanupFailed">
         <source xml:lang="en">Failed to prepare and clean up the plugin repository at '{0}'.</source>
@@ -13249,6 +14251,10 @@ A keybinding label</note>
       <trans-unit id="mapAltGrToCtrlAlt">
         <source xml:lang="en">Controls if the AltGraph+ modifier should be treated as Ctrl+Alt+.</source>
         <target>Контролює, чи модифікатор AltGraph+ слід розглядати як Ctrl+Alt+.</target>
+      </trans-unit>
+      <trans-unit id="waylandKeymap">
+        <source xml:lang="en">Controls whether the keyboard layout is read from the Wayland compositor, when one is available, instead of from the X server. When the keymap has several layouts, the active one is told from the keys you press. Changes take effect after a restart.</source>
+        <target>Контролює, чи розкладка клавіатури зчитується з композиторa Wayland, коли він доступний, замість з X-сервера. Коли ключова карта має кілька розкладок, активна визначається за клавішами, які ви натискаєте. Зміни набирають чинності після перезавантаження.</target>
       </trans-unit>
     </body>
   </file>
@@ -14973,6 +15979,10 @@ To override an existing profile use its profile name as the key, for example:
       <trans-unit id="hoverHighlight">
         <source xml:lang="en">Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations.</source>
         <target>Виділіть нижче слово, для якого показується підказка. Колір не повинен бути непрозорим, щоб не приховувати підлеглі декорації.</target>
+      </trans-unit>
+      <trans-unit id="hoverLinkForeground">
+        <source xml:lang="en">Foreground color of links in hovers. When not set, the text link colors are used.</source>
+        <target>Колір переднього плану посилань при наведенні. Якщо не встановлено, використовуються кольори текстових посилань.</target>
       </trans-unit>
       <trans-unit id="infoBorder">
         <source xml:lang="en">If set, color of double underlines for infos in the editor.</source>

@@ -23,6 +23,14 @@
         <source xml:lang="en">Controls whether clicking a file in the Changes view opens a single file diff editor instead of the multi file diff editor.</source>
         <target>Контролює, чи відкриває клік на файл у вигляді змін редактор різниці для одного файлу замість редактора різниці для кількох файлів.</target>
       </trans-unit>
+      <trans-unit id="sessions.changes.testFilePatterns">
+        <source xml:lang="en">Configure [glob patterns](https://aka.ms/vscode-glob-patterns) that identify test files for Separate Test Files in the Agents window Changes view. Patterns are matched against the path of each changed file relative to its session folder. Set a pattern to `false` to disable it, including a default pattern.</source>
+        <target>Налаштуйте [глобальні шаблони](https://aka.ms/vscode-glob-patterns), які ідентифікують файли тестів для окремих тестових файлів у вікні змін агента. Шаблони порівнюються з шляхом кожного зміненого файлу відносно його папки сесії. Встановіть шаблон на `false`, щоб вимкнути його, включаючи шаблон за замовчуванням.</target>
+      </trans-unit>
+      <trans-unit id="sessions.changes.testFilePatterns.boolean">
+        <source xml:lang="en">The glob pattern to match test files against. Set to true or false to enable or disable the pattern.</source>
+        <target>Глобальний шаблон для порівняння з тестовими файлами. Встановіть true або false, щоб увімкнути або вимкнути шаблон.</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/sessions/contrib/changes/browser/changesActions" source-language="en" datatype="plaintext" target-language="uk">
@@ -30,26 +38,6 @@
       <trans-unit id="agentSessions.changes">
         <source xml:lang="en">Changes</source>
         <target>Зміни</target>
-      </trans-unit>
-      <trans-unit id="agentSessions.changes.collapseUnchangedRegions">
-        <source xml:lang="en">Collapse Unchanged Regions</source>
-        <target>Згорнути незмінені регіони</target>
-      </trans-unit>
-      <trans-unit id="agentSessions.changes.expandFullFile">
-        <source xml:lang="en">Expand Full File</source>
-        <target>Розгорнути повний файл</target>
-      </trans-unit>
-      <trans-unit id="agentSessions.changes.openFile">
-        <source xml:lang="en">Open File</source>
-        <target>Відкрити файл</target>
-      </trans-unit>
-      <trans-unit id="sessionChangesetOperations">
-        <source xml:lang="en">The changeset operations that the changes of the session show.</source>
-        <target>Операції набору змін, які показують зміни сесії.</target>
-      </trans-unit>
-      <trans-unit id="sessionEnabledChangesetOperations">
-        <source xml:lang="en">The changeset operations that the changes of the session show and that are enabled.</source>
-        <target>Операції набору змін, які показують зміни сесії та які активовані.</target>
       </trans-unit>
     </body>
   </file>
@@ -81,21 +69,13 @@
   </file>
   <file original="src/vs/sessions/contrib/changes/browser/changesViewActions" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="agentSessions.collapseAllDiffs">
-        <source xml:lang="en">Collapse All Diffs</source>
-        <target>Сховати всі відмінності</target>
-      </trans-unit>
-      <trans-unit id="agentSessions.diffEditorWordWrap">
-        <source xml:lang="en">Word Wrap</source>
-        <target>Перенос слів</target>
-      </trans-unit>
       <trans-unit id="agentSessions.editorWordWrap">
         <source xml:lang="en">Word Wrap</source>
         <target>Перенос слів</target>
       </trans-unit>
-      <trans-unit id="agentSessions.expandAllDiffs">
-        <source xml:lang="en">Expand All Diffs</source>
-        <target>Розгорнути всі відмінності</target>
+      <trans-unit id="agentSessions.separateTestFiles">
+        <source xml:lang="en">Separate Test Files</source>
+        <target>Окремі файли тестів</target>
       </trans-unit>
       <trans-unit id="agentSessions.setChangesListViewMode">
         <source xml:lang="en">View as List</source>
@@ -105,37 +85,9 @@
         <source xml:lang="en">View as Tree</source>
         <target>Переглянути як Дерево</target>
       </trans-unit>
-      <trans-unit id="changes">
-        <source xml:lang="en">Changes</source>
-        <target>Зміни</target>
-      </trans-unit>
       <trans-unit id="changesView.headerActions">
         <source xml:lang="en">Changes Actions</source>
         <target>Зміни Дії</target>
-      </trans-unit>
-      <trans-unit id="diffView">
-        <source xml:lang="en">Diff View</source>
-        <target>Перегляд відмінностей</target>
-      </trans-unit>
-      <trans-unit id="diffView.automaticInline">
-        <source xml:lang="en">Automatic (Currently Inline)</source>
-        <target>Автоматичний (В даний час вбудований)</target>
-      </trans-unit>
-      <trans-unit id="diffView.automaticSideBySide">
-        <source xml:lang="en">Automatic (Currently Side by Side)</source>
-        <target>Автоматичний (В даний час поряд)</target>
-      </trans-unit>
-      <trans-unit id="diffView.inline">
-        <source xml:lang="en">Inline</source>
-        <target>Вбудований</target>
-      </trans-unit>
-      <trans-unit id="diffView.inlineTemporary">
-        <source xml:lang="en">Inline (Temporary)</source>
-        <target>Вбудований (тимчасовий)</target>
-      </trans-unit>
-      <trans-unit id="diffView.sideBySide">
-        <source xml:lang="en">Side by Side</source>
-        <target>Поряд один з одним</target>
       </trans-unit>
       <trans-unit id="filesView">
         <source xml:lang="en">Files View</source>
@@ -160,18 +112,6 @@
       <trans-unit id="openPullRequest">
         <source xml:lang="en">Open Pull Request</source>
         <target>Відкрити Pull Request</target>
-      </trans-unit>
-      <trans-unit id="togglePreferredDiffView">
-        <source xml:lang="en">Toggle Preferred Diff View</source>
-        <target>Перемкнути переважний вигляд відмінностей</target>
-      </trans-unit>
-    </body>
-  </file>
-  <file original="src/vs/sessions/contrib/changes/browser/changesetReviewActions" source-language="en" datatype="plaintext" target-language="uk">
-    <body>
-      <trans-unit id="changeset.viewed">
-        <source xml:lang="en">Viewed</source>
-        <target>Переглянуто</target>
       </trans-unit>
     </body>
   </file>

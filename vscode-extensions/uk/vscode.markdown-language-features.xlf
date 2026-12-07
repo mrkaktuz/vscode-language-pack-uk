@@ -42,6 +42,10 @@
         <source xml:lang="en">Cancel</source>
         <target>Скасувати</target>
       </trans-unit>
+      <trans-unit id="++CODE++9676c892279175ea994b8b91e068b5c625999cc28ffbe38a8cc6a7793fbf5fef">
+        <source xml:lang="en">Cannot edit in read-only editor</source>
+        <target>Не можна редагувати в редакторі тільки для читання.</target>
+      </trans-unit>
       <trans-unit id="++CODE++d5c09f3941913ac7db1bf869cd19a50a227d5926189a9e91d9e9a67ed36f19d2">
         <source xml:lang="en">Checking for Markdown links to update</source>
         <target>Перевірка наявності посилань Markdown для оновлення</target>
@@ -246,9 +250,9 @@
         <source xml:lang="en">Markdown link validation enabled</source>
         <target>Перевірка посилань Markdown увімкнена</target>
       </trans-unit>
-      <trans-unit id="++CODE++5f82c8c7a19135d237dba7465883f95b897d7ea6b12f932e66068aa1fa0db496">
-        <source xml:lang="en">Markdown media paste is disabled by markdown.editor.paste.enabled.</source>
-        <target>Вставка медіа в Markdown вимкнена через markdown.editor.paste.enabled.</target>
+      <trans-unit id="++CODE++7ee27249d95012919e6f5ee8a692211ed1fad92e8740b7e7e9f8563b716fb208">
+        <source xml:lang="en">Markdown media paste is disabled by markdown.editor.filePaste.enabled.</source>
+        <target>Вставка медіа в Markdown вимкнена через markdown.editor.filePaste.enabled.</target>
       </trans-unit>
       <trans-unit id="++CODE++d357175cfe8978d39b0f86552dcd9404973493e2816101d9ff6c05ee248ef6bd">
         <source xml:lang="en">Media</source>
@@ -258,9 +262,9 @@
         <source xml:lang="en">Media paste is disabled by editor.pasteAs.enabled.</source>
         <target>Вставка медіа вимкнена через editor.pasteAs.enabled.</target>
       </trans-unit>
-      <trans-unit id="++CODE++6cb4be9bdbf2135de0ce850739f2b7eee97626ca1760b02667aa662e917cb4c6">
-        <source xml:lang="en">Media paste requires markdown.editor.paste.copyIntoWorkspace to be mediaFiles.</source>
-        <target>Медіа-вставка вимагає, щоб markdown.editor.paste.copyIntoWorkspace був mediaFiles.</target>
+      <trans-unit id="++CODE++7cbf73c8c294d707c137462f6f9a89c3f75f75505d249e17ff4ac49896be482a">
+        <source xml:lang="en">Media paste requires markdown.editor.filePaste.copyIntoWorkspace to be mediaFiles.</source>
+        <target>Медіа-вставка вимагає, щоб markdown.editor.filePaste.copyIntoWorkspace був mediaFiles.</target>
       </trans-unit>
       <trans-unit id="++CODE++db544175508b84f83a649639af65ff9746d5de83269f817ebb589ebcc147f0ba">
         <source xml:lang="en">More Information</source>
@@ -587,17 +591,21 @@ Use `#markdown.copyFiles.destination#` to configure where copied files should be
 
 Використовуйте `#markdown.copyFiles.destination#`, щоб налаштувати, де повинні бути створені скопійовані файли.</target>
       </trans-unit>
+      <trans-unit id="configuration.markdown.editor.zoom">
+        <source xml:lang="en">Controls the default zoom percentage (25–400) for the rich Markdown editor.</source>
+        <target>Контролює відсоток масштабування за замовчуванням (25–400) для розширеного редактора Markdown.</target>
+      </trans-unit>
       <trans-unit id="markdown.preview.fontFamily.desc">
-        <source xml:lang="en">Controls the font family used in the Markdown preview.</source>
-        <target>Керує сім'єю шрифтів, що використовується в попередньому перегляді Markdown.</target>
+        <source xml:lang="en">Controls the font family used in the Markdown preview and Markdown editor.</source>
+        <target>Контролює сімейство шрифтів, що використовується в попередньому перегляді Markdown та редакторі Markdown.</target>
       </trans-unit>
       <trans-unit id="markdown.preview.fontSize.desc">
-        <source xml:lang="en">Controls the font size in pixels used in the Markdown preview.</source>
-        <target>Контролює розмір шрифту в пікселях, що використовується в попередньому перегляді Markdown.</target>
+        <source xml:lang="en">Controls the font size in pixels used in the Markdown preview and Markdown editor.</source>
+        <target>Контролює розмір шрифту в пікселях, що використовується в попередньому перегляді Markdown та редакторі Markdown.</target>
       </trans-unit>
       <trans-unit id="markdown.preview.lineHeight.desc">
-        <source xml:lang="en">Controls the line height used in the Markdown preview. This number is relative to the font size.</source>
-        <target>Контролює висоту рядка, що використовується в попередньому перегляді Markdown. Це число є відносним до розміру шрифту.</target>
+        <source xml:lang="en">Controls the line height used in the Markdown preview and Markdown editor. This number is relative to the font size.</source>
+        <target>Контролює висоту рядка, що використовується в попередньому перегляді Markdown та редакторі Markdown. Це число є відносним до розміру шрифту.</target>
       </trans-unit>
       <trans-unit id="markdown.server.log.desc">
         <source xml:lang="en">Controls the logging level of the Markdown language server.</source>
@@ -1010,6 +1018,10 @@ To use this feature, after pasting text that contains updatable links, just clic
         <source xml:lang="en">Required for loading styles configured in the workspace.</source>
         <target>Необхідно для завантаження стилів, налаштованих у робочому просторі.</target>
       </trans-unit>
+      <trans-unit id="markdown.editor.resetZoom">
+        <source xml:lang="en">Reset Zoom</source>
+        <target>Скинути масштаб</target>
+      </trans-unit>
       <trans-unit id="markdown.editor.selectAll.title">
         <source xml:lang="en">Select All</source>
         <note>Generated from @vscode/markdown-editor/commands. Do not edit manually.</note>
@@ -1235,6 +1247,14 @@ To use this feature, after pasting text that contains updatable links, just clic
       <trans-unit id="markdown.preview.scrollEditorWithPreview.desc">
         <source xml:lang="en">When a Markdown preview is scrolled, update the view of the editor.</source>
         <target>Коли попередній перегляд Markdown прокручується, оновіть вигляд редактора.</target>
+      </trans-unit>
+      <trans-unit id="markdown.editor.zoomIn">
+        <source xml:lang="en">Zoom In</source>
+        <target>Приблизити</target>
+      </trans-unit>
+      <trans-unit id="markdown.editor.zoomOut">
+        <source xml:lang="en">Zoom Out</source>
+        <target>Зменшити масштаб</target>
       </trans-unit>
     </body>
   </file>

@@ -18,6 +18,10 @@
         <source xml:lang="en">You can add up to {0} canvases to the sidebar. Remove one from the sidebar to add another.</source>
         <target>Ви можете додати до {0} полотен у бічну панель. Видаліть одне з бічної панелі, щоб додати інше.</target>
       </trans-unit>
+      <trans-unit id="pinnedCanvas.markChatDoneFailed">
+        <source xml:lang="en">Closed the canvas, but could not mark chat {0} as done: {1}</source>
+        <target>Закрив полотно, але не вдалося позначити чат {0} як завершений: {1}</target>
+      </trans-unit>
       <trans-unit id="pinnedCanvas.notReady">
         <source xml:lang="en">This canvas can be added to the sidebar once it has finished opening.</source>
         <target>Цей канвас можна додати до бокової панелі, як тільки він завершить відкриття.</target>
@@ -63,8 +67,8 @@
   <file original="src/vs/sessions/contrib/canvases/electron-browser/newCanvasSessionAction" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="newCanvasSession">
-        <source xml:lang="en">New Canvas...</source>
-        <target>Новий полотно...</target>
+        <source xml:lang="en">Open Canvas</source>
+        <target>Відкрити полотно</target>
       </trans-unit>
       <trans-unit id="newCanvasSession.discoverMore">
         <source xml:lang="en">Discover More</source>
@@ -98,6 +102,10 @@
         <source xml:lang="en">Go to Chat</source>
         <target>Перейти до чату</target>
       </trans-unit>
+      <trans-unit id="hidePinnedCanvasSessionFromList">
+        <source xml:lang="en">Hide from Sessions List</source>
+        <target>Сховати з списку сесій</target>
+      </trans-unit>
       <trans-unit id="pickCanvasToAddToSidebar">
         <source xml:lang="en">Add Canvas to Sidebar...</source>
         <target>Додати Canvas до бічної панелі...</target>
@@ -114,9 +122,17 @@
         <source xml:lang="en">Select a canvas of this chat to add to the sidebar</source>
         <target>Виберіть полотно цього чату, щоб додати до бокової панелі.</target>
       </trans-unit>
+      <trans-unit id="pinnedCanvasSessionShownInList">
+        <source xml:lang="en">{0} is now shown in the Sessions list.</source>
+        <target>{0} тепер відображається у списку Сесій.</target>
+      </trans-unit>
       <trans-unit id="removeCanvasFromSidebar">
         <source xml:lang="en">Remove from Sidebar</source>
         <target>Видалити з бокової панелі</target>
+      </trans-unit>
+      <trans-unit id="showPinnedCanvasSessionInList">
+        <source xml:lang="en">Show in Sessions List</source>
+        <target>Показати в списку сесій</target>
       </trans-unit>
     </body>
   </file>
@@ -127,8 +143,8 @@
         <target>З {0}</target>
       </trans-unit>
       <trans-unit id="pinnedCanvasPage.help.actions">
-        <source xml:lang="en">The page header offers Go to Chat to show the chat that owns this canvas, Remove from Sidebar to unpin it, and Close Canvas to close the canvas itself, which also notifies the canvas extension that provides it.</source>
-        <target>Заголовок сторінки пропонує Перейти до чату, щоб показати чат, який належить цьому полотну, Видалити з бокової панелі, щоб закріпити його, та Закрити полотно, щоб закрити саме полотно, що також сповіщає розширення полотна, яке його надає.</target>
+        <source xml:lang="en">The page header offers Go to Chat to show the chat that owns this canvas, Remove from Sidebar to unpin it, Show in Sessions List or Hide from Sessions List for the session of that chat, and Close Canvas to close the canvas itself, which also notifies the canvas extension that provides it.</source>
+        <target>Заголовок сторінки пропонує Перейти до Чату, щоб показати чат, який володіє цим полотном, Видалити з Бокової панелі, щоб відкріпити його, Показати у Списку сесій або Сховати зі Списку сесій для сесії цього чату, а також Закрити Полотно, щоб закрити саме полотно, що також сповіщає розширення полотна, яке його надає.</target>
       </trans-unit>
       <trans-unit id="pinnedCanvasPage.help.externalLinks">
         <source xml:lang="en">User-initiated HTTP and HTTPS links that request a new tab or window open outside the canvas.</source>
@@ -141,6 +157,10 @@
       <trans-unit id="pinnedCanvasPage.help.overview">
         <source xml:lang="en">This canvas is pinned to the sidebar. It belongs to its chat, whose agent can keep updating it, and it stays live while you work in other chats.</source>
         <target>Ця панель закріплена в бічній панелі. Вона належить до її чату, агент якого може постійно оновлювати її, і вона залишається активною, поки ви працюєте в інших чатах.</target>
+      </trans-unit>
+      <trans-unit id="pinnedCanvasPage.help.panel">
+        <source xml:lang="en">Use {0} to open or close the Terminal below the canvas. Use {1} to open or close Output. New local terminals start in your user profile because this page has no active session workspace.</source>
+        <target>Використовуйте {0}, щоб відкрити або закрити Терминал під полотном. Використовуйте {1}, щоб відкрити або закрити Вихід. Нові локальні термінали запускаються у вашому профілі користувача, оскільки ця сторінка не має активного робочого простору сесії.</target>
       </trans-unit>
       <trans-unit id="pinnedCanvasPage.help.sidebar">
         <source xml:lang="en">Pinned canvases are listed in the sidebar after Automations. Their context menu offers the same actions.</source>
