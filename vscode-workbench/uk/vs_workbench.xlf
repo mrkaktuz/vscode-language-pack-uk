@@ -552,6 +552,14 @@ To complete authentication, navigate to {1} and enter the code above.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/api/browser/mainThreadWebviewPanels" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="webviewPanel.extensionUnavailable">
+        <source xml:lang="en">This view can't be restored because the extension that created it ('{0}') is not installed or enabled.</source>
+        <target>Цей вигляд не може бути відновлений, оскільки розширення, яке його створило ('{0}'), не встановлено або не активовано.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/api/browser/mainThreadWebviews" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="errorMessage">
@@ -870,6 +878,10 @@ To complete authentication, navigate to {1} and enter the code above.</source>
       <trans-unit id="config.property.duplicate">
         <source xml:lang="en">Cannot register '{0}'. This property is already registered.</source>
         <target>Не вдається зареєструвати '{0}'. Ця властивість вже зареєстрована.</target>
+      </trans-unit>
+      <trans-unit id="config.property.layoutOverridable.unsupported">
+        <source xml:lang="en">Extension '{0}' CANNOT use the 'layoutOverridable' property on configuration '{1}'.</source>
+        <target>Розширення '{0}' НЕ МОЖЕ використовувати властивість 'layoutOverridable' у конфігурації '{1}'.</target>
       </trans-unit>
       <trans-unit id="config.property.preventDefaultConfiguration.warning">
         <source xml:lang="en">Cannot register configuration defaults for '{0}'. This setting does not allow contributing configuration defaults.</source>
@@ -2679,22 +2691,6 @@ This action is irreversible and may result in data loss!</source>
         <source xml:lang="en">Appearance...</source>
         <target>Зовнішній вигляд...</target>
       </trans-unit>
-      <trans-unit id="changeColor">
-        <source xml:lang="en">Change Color</source>
-        <target>Змінити колір</target>
-      </trans-unit>
-      <trans-unit id="changeColorEllipsis">
-        <source xml:lang="en">Change Color...</source>
-        <target>Змінити колір...</target>
-      </trans-unit>
-      <trans-unit id="changeIcon">
-        <source xml:lang="en">Change Icon</source>
-        <target>Змінити іконку</target>
-      </trans-unit>
-      <trans-unit id="changeIconEllipsis">
-        <source xml:lang="en">Change Icon...</source>
-        <target>Змінити значок...</target>
-      </trans-unit>
     </body>
   </file>
   <file original="src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget" source-language="en" datatype="plaintext" target-language="uk">
@@ -2727,33 +2723,21 @@ This action is irreversible and may result in data loss!</source>
         <source xml:lang="en">The first row offers preset colors and the second preset icons. Use the Left and Right arrow keys to move within a row and the Up and Down arrow keys to move between rows. Choices apply immediately and stay open. Each row ends with Reset to Default, which clears only that property, and More where there are more choices.</source>
         <target>Перший рядок пропонує попередньо встановлені кольори, а другий - попередньо встановлені іконки. Використовуйте клавіші стрілок вліво та вправо, щоб переміщатися в межах рядка, а клавіші стрілок вгору та вниз, щоб переміщатися між рядками. Вибори застосовуються негайно і залишаються відкритими. Кожен рядок закінчується кнопкою "Скинути до стандартних", яка очищає лише цю властивість, та "Більше", де є більше варіантів.</target>
       </trans-unit>
+      <trans-unit id="appearanceFormColorHelp">
+        <source xml:lang="en">More Colors expands the color picker. Press Enter or F2 on the hex color to edit it, then Enter to apply or Escape to cancel. Tab reaches the color field: Left and Right change saturation, Up and Down change brightness. The next Tab stop adjusts hue with the arrow keys.</source>
+        <target>More Colors розширює вибір кольорів. Натисніть Enter або F2 на шістнадцятковому кольорі, щоб редагувати його, потім Enter, щоб застосувати, або Escape, щоб скасувати. Tab переходить до поля кольору: Ліворуч і Праворуч змінюють насиченість, Вгору і Вниз змінюють яскравість. Наступна зупинка Tab регулює відтінок за допомогою стрілок.</target>
+      </trans-unit>
+      <trans-unit id="appearanceFormHelp">
+        <source xml:lang="en">Use Tab to move through the form, and the arrow keys within a preset row or icon grid. Moving focus selects a choice in the draft; Save or Create applies it. More Icons expands the icon search. Reset to Default clears both color and icon.</source>
+        <target>Використовуйте Tab, щоб переміщатися по формі, а стрілки - в межах попередньо заданого рядка або сітки значків. Переміщення фокусу вибирає варіант у чернетці; Зберегти або Створити застосовує його. Більше значків розширює пошук значків. Скинути до стандартних налаштувань очищає як колір, так і значок.</target>
+      </trans-unit>
+      <trans-unit id="appearanceFormIconHelp">
+        <source xml:lang="en">Enter one emoji in the icon search to use it immediately. With an emoji, the color applies to the label.</source>
+        <target>Введіть один емодзі у пошуку іконок, щоб використовувати його негайно. З емодзі колір застосовується до етикетки.</target>
+      </trans-unit>
       <trans-unit id="appearanceHelp">
         <source xml:lang="en">Change the color and icon of this item.</source>
         <target>Змініть колір та іконку цього елемента.</target>
-      </trans-unit>
-      <trans-unit id="appearanceHelpApply">
-        <source xml:lang="en">Choices apply immediately and stay open. In a menu, you can change the color and then the icon; Escape on the menu closes it.</source>
-        <target>Вибір застосовується негайно і залишається відкритим. У меню ви можете змінити колір, а потім і іконку; клавіша Escape у меню закриває його.</target>
-      </trans-unit>
-      <trans-unit id="appearanceHelpColor">
-        <source xml:lang="en">Change Color offers preset theme colors; use the Left and Right arrow keys to move between them. Below them, the hex color shows the current color: press Enter or F2 on it to type a hex color, then Enter to apply it or Escape to cancel. You can also pick a color in the color picker. Reset to Default clears only the color.</source>
-        <target>Change Color пропонує попередньо встановлені кольори теми; використовуйте клавіші стрілок вліво та вправо, щоб переміщатися між ними. Нижче від них, шістнадцятковий колір показує поточний колір: натисніть Enter або F2 на ньому, щоб ввести шістнадцятковий колір, потім Enter, щоб застосувати його, або Escape, щоб скасувати. Ви також можете вибрати колір у вибірнику кольорів. Reset to Default очищає лише колір.</target>
-      </trans-unit>
-      <trans-unit id="appearanceHelpColorTheme">
-        <source xml:lang="en">Change Color offers preset theme colors; use the Left and Right arrow keys to move between them. Reset to Default clears only the color.</source>
-        <target>Change Color пропонує попередньо задані кольори теми; використовуйте клавіші стрілок вліво та вправо, щоб переміщатися між ними. Reset to Default очищає лише колір.</target>
-      </trans-unit>
-      <trans-unit id="appearanceHelpIcons">
-        <source xml:lang="en">Change Icon lets you search icons and choose one from the grid. Type or paste one emoji in the search to use it right away. Reset to Default clears only the icon. With an emoji icon, the color applies to the label.</source>
-        <target>Зміна іконки дозволяє вам шукати іконки та вибирати одну з сітки. Введіть або вставте один емодзі у пошук, щоб використати його відразу. Скинути до стандартних значень очищає лише іконку. З іконкою емодзі колір застосовується до етикетки.</target>
-      </trans-unit>
-      <trans-unit id="appearanceHelpIconsOnly">
-        <source xml:lang="en">Change Icon lets you search icons and choose one from the grid. Reset to Default clears only the icon.</source>
-        <target>Зміна значка дозволяє вам шукати значки та вибрати один з сітки. Скинути до стандартних налаштувань очищає лише значок.</target>
-      </trans-unit>
-      <trans-unit id="appearanceHelpMenu">
-        <source xml:lang="en">In a menu, Change Color and Change Icon open their choices beside the menu. Press Right, Enter or Space on the item, or hover it. Escape or Left returns to the menu. Commands and native menus open the choices on their own, and Escape closes them.</source>
-        <target>У меню, Змінити колір та Змінити іконку відкривають свої варіанти поруч з меню. Натисніть Право, Enter або Пробіл на елементі, або наведіть на нього курсор. Escape або Ліво повертає до меню. Команди та рідні меню відкривають варіанти самостійно, а Escape їх закриває.</target>
       </trans-unit>
       <trans-unit id="appearanceIconValue">
         <source xml:lang="en">Icon: {0}</source>
@@ -2780,8 +2764,8 @@ This action is irreversible and may result in data loss!</source>
         <target>Emoji: {0}</target>
       </trans-unit>
       <trans-unit id="emojiPickerHint">
-        <source xml:lang="en">Press {0} to open the emoji picker.</source>
-        <target>Натисніть {0}, щоб відкрити вибір емодзі.</target>
+        <source xml:lang="en">Emoji picker: {0}</source>
+        <target>Вибір емодзі: {0}</target>
       </trans-unit>
       <trans-unit id="hexColor">
         <source xml:lang="en">Hex color</source>
@@ -2806,6 +2790,14 @@ This action is irreversible and may result in data loss!</source>
       <trans-unit id="hexColorValue">
         <source xml:lang="en">Hex color {0}</source>
         <target>Шістнадцятковий колір {0}</target>
+      </trans-unit>
+      <trans-unit id="hue">
+        <source xml:lang="en">Hue</source>
+        <target>Відтінок</target>
+      </trans-unit>
+      <trans-unit id="hueValue">
+        <source xml:lang="en">{0} degrees</source>
+        <target>{0} градусів</target>
       </trans-unit>
       <trans-unit id="icon">
         <source xml:lang="en">Icon</source>
@@ -2851,6 +2843,18 @@ This action is irreversible and may result in data loss!</source>
         <source xml:lang="en">Reset to Default</source>
         <target>Скинути до стандартних налаштувань</target>
       </trans-unit>
+      <trans-unit id="saturationBrightness">
+        <source xml:lang="en">Saturation and brightness</source>
+        <target>Насиченість та яскравість</target>
+      </trans-unit>
+      <trans-unit id="saturationBrightnessKeys">
+        <source xml:lang="en">Left and Right change saturation; Up and Down change brightness. Hold Shift for larger steps.</source>
+        <target>Ліворуч і праворуч змінюється насиченість; вгору і вниз змінюється яскравість. Утримуйте Shift для більших кроків.</target>
+      </trans-unit>
+      <trans-unit id="saturationBrightnessValue">
+        <source xml:lang="en">{0}% saturation, {1}% brightness</source>
+        <target>{0}% насиченість, {1}% яскравість</target>
+      </trans-unit>
       <trans-unit id="searchIcons">
         <source xml:lang="en">Search icons</source>
         <target>Пошукові іконки</target>
@@ -2859,9 +2863,33 @@ This action is irreversible and may result in data loss!</source>
         <source xml:lang="en">Search icons or enter an emoji</source>
         <target>Шукайте іконки або введіть емодзі</target>
       </trans-unit>
-      <trans-unit id="themeColors">
-        <source xml:lang="en">Theme Colors</source>
-        <target>Кольори теми</target>
+    </body>
+  </file>
+  <file original="src/vs/workbench/browser/appearanceCustomization/appearanceEditor" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="appearanceEditor.nameAriaWithHelp">
+        <source xml:lang="en">{0}, use {1} for accessibility help</source>
+        <target>{0}, використовуйте {1} для допомоги з доступністю</target>
+      </trans-unit>
+      <trans-unit id="appearanceEditor.save">
+        <source xml:lang="en">Save</source>
+        <target>Зберегти</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/browser/appearanceCustomization/appearanceEditorWidget" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="cancel">
+        <source xml:lang="en">Cancel</source>
+        <target>Скасувати</target>
+      </trans-unit>
+      <trans-unit id="name">
+        <source xml:lang="en">Name</source>
+        <target>Назва запису, наприклад, 'Індикатор мови Python', 'Статус Git' тощо. Спробуйте зберегти довжину назви короткою, але достатньо описовою, щоб користувачі могли зрозуміти, про що йдеться в елементі статусного рядка.</target>
+      </trans-unit>
+      <trans-unit id="resetToDefault">
+        <source xml:lang="en">Reset to Default</source>
+        <target>Скинути до стандартних налаштувань</target>
       </trans-unit>
     </body>
   </file>
@@ -3022,6 +3050,50 @@ This action is irreversible and may result in data loss!</source>
       <trans-unit id="auxiliaryBarVisible">
         <source xml:lang="en">Secondary Side Bar shown</source>
         <target>Показано бічну панель вторинного боку</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/browser/managementModal/managementModal" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="managementModal.actionsColumn">
+        <source xml:lang="en">Actions</source>
+        <target>Дії</target>
+      </trans-unit>
+      <trans-unit id="managementModal.closeDetails">
+        <source xml:lang="en">Close Details</source>
+        <target>Закрити деталі</target>
+      </trans-unit>
+      <trans-unit id="managementModal.closePanel">
+        <source xml:lang="en">Close Details</source>
+        <target>Закрити деталі</target>
+      </trans-unit>
+      <trans-unit id="managementModal.detailsContent">
+        <source xml:lang="en">{0} content</source>
+        <target>{0} контент</target>
+      </trans-unit>
+      <trans-unit id="managementModal.facetFilter">
+        <source xml:lang="en">Filter: {0}</source>
+        <target>Фільтр: {0}</target>
+      </trans-unit>
+      <trans-unit id="managementModal.help.details">
+        <source xml:lang="en">Enter opens the focused row's details beside the table, and Shift+F10 opens its context menu, which offers the same actions as the row's buttons. {0} closes a form first, then the details, then the modal.</source>
+        <target>Enter відкриває деталі вибраного рядка поруч з таблицею, а Shift+F10 відкриває контекстне меню, яке пропонує ті ж дії, що й кнопки рядка. {0} спочатку закриває форму, потім деталі, а потім модальне вікно.</target>
+      </trans-unit>
+      <trans-unit id="managementModal.help.keyboard">
+        <source xml:lang="en">Use Tab and Shift+Tab to move between the navigation, the filters, search, the page actions, the column headers and the table. In the column headers, use Left and Right Arrow to move between columns, and Enter or Space to sort by one; choose it again to reverse the order. Use Down Arrow from search or a column header to enter the table, then Up and Down Arrow to move between rows.</source>
+        <target>Використовуйте Tab і Shift+Tab, щоб переміщатися між навігацією, фільтрами, пошуком, діями на сторінці, заголовками стовпців і таблицею. У заголовках стовпців використовуйте стрілки вліво і вправо, щоб переміщатися між стовпцями, а також Enter або Space, щоб відсортувати за одним; виберіть його знову, щоб змінити порядок. Використовуйте стрілку вниз з пошуку або заголовка стовпця, щоб увійти в таблицю, а потім стрілки вгору і вниз, щоб переміщатися між рядками.</target>
+      </trans-unit>
+      <trans-unit id="managementModal.sortBy">
+        <source xml:lang="en">Sort by {0}, {1}</source>
+        <target>Сортувати за {0}, {1}</target>
+      </trans-unit>
+      <trans-unit id="managementModal.sortChanged">
+        <source xml:lang="en">Sorted by {0}, {1}.</source>
+        <target>Сортовано за {0}, {1}.</target>
+      </trans-unit>
+      <trans-unit id="managementModal.sortedBy">
+        <source xml:lang="en">Sorted by {0}, {1}. Select to sort {2}.</source>
+        <target>Сортовано за {0}, {1}. Виберіть, щоб відсортувати {2}.</target>
       </trans-unit>
     </body>
   </file>
@@ -6710,6 +6782,14 @@ Browser: {3}</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/browser/parts/views/viewNotification" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="dismissViewNotification">
+        <source xml:lang="en">Dismiss</source>
+        <target>Відхилити</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/browser/parts/views/viewPane" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="viewAccessibilityHelp">
@@ -6944,20 +7024,8 @@ If {1} did not launch, try again below.</source>
         <target>`${appName}`: наприклад, VS Code.</target>
       </trans-unit>
       <trans-unit id="appearanceCustomization.enabled">
-        <source xml:lang="en">Controls whether context menus of session groups and terminals offer an Appearance item that changes the color and the icon together, in place of their separate color and icon pickers.</source>
-        <target>Контролює, чи контекстні меню груп сесій і терміналів пропонують пункт "Зовнішній вигляд", який змінює колір та іконку разом, замість їх окремих вибірників кольору та іконки.</target>
-      </trans-unit>
-      <trans-unit id="appearanceCustomization.layout">
-        <source xml:lang="en">Controls how context menus of session groups and terminals offer changing the color and icon.</source>
-        <target>Контролює, як контекстні меню груп сесій та терміналів пропонують змінювати колір та іконку.</target>
-      </trans-unit>
-      <trans-unit id="appearanceCustomization.layout.combined">
-        <source xml:lang="en">Context menus offer one Appearance item that changes the color and the icon.</source>
-        <target>Контекстні меню пропонують один елемент Зовнішній вигляд, який змінює колір та іконку.</target>
-      </trans-unit>
-      <trans-unit id="appearanceCustomization.layout.separate">
-        <source xml:lang="en">Context menus offer separate Change Color and Change Icon items.</source>
-        <target>Контекстні меню пропонують окремі пункти Змінити колір та Змінити іконку.</target>
+        <source xml:lang="en">Controls whether session groups and terminals use combined color and icon customization controls, in place of their separate color and icon pickers.</source>
+        <target>Контролює, чи використовують групи сесій і термінали комбіновані елементи управління налаштуванням кольору та іконок замість окремих вибірників кольору та іконок.</target>
       </trans-unit>
       <trans-unit id="askChatLocation">
         <source xml:lang="en">Controls where the command palette should ask chat questions.</source>
@@ -7249,6 +7317,10 @@ Note that there can still be cases where this setting is ignored (e.g. when usin
         <source xml:lang="en">Controls whether folders should open in a new window or replace the last active window.
 Note that there can still be cases where this setting is ignored (e.g. when using the `--new-window` or `--reuse-window` command line option).</source>
         <target>Контролює, чи повинні папки відкриватися в новому вікні або замінювати останнє активне вікно. Зверніть увагу, що можуть бути випадки, коли ця настройка ігнорується (наприклад, при використанні параметра командного рядка `--new-window` або `--reuse-window`).</target>
+      </trans-unit>
+      <trans-unit id="openLinksInModalOnMiddleClick">
+        <source xml:lang="en">Controls whether middle-clicking a link in chat or the Markdown editor opens the target in a modal editor overlay.</source>
+        <target>Контролює, чи відкриває середній клік на посиланні в чаті або редакторі Markdown ціль у модальному редакторі накладки.</target>
       </trans-unit>
       <trans-unit id="panelDefaultLocation">
         <source xml:lang="en">Controls the default location of the panel (Terminal, Debug Console, Output, Problems) in a new workspace. It can either show at the bottom, top, right, or left of the editor area.</source>
@@ -7803,8 +7875,8 @@ Note that there can still be cases where this setting is ignored (e.g. when usin
         <target>Контролює висоту вкладок редактора. Також застосовується до панелі заголовка, коли {0} не встановлено на {1}.</target>
       </trans-unit>
       <trans-unit id="workbench.editor.tabSizing.fit">
-        <source xml:lang="en">Always keep tabs large enough to show the full editor label.</source>
-        <target>Завжди тримайте вкладки достатньо великими, щоб показати повну назву редактора.</target>
+        <source xml:lang="en">Size tabs to fit their editor labels, up to a maximum width of 400 pixels.</source>
+        <target>Вирівняйте вкладки відповідно до їхніх міток редактора, з максимальною шириною до 400 пікселів.</target>
       </trans-unit>
       <trans-unit id="workbench.editor.tabSizing.fixed">
         <source xml:lang="en">Make all tabs the same size, while allowing them to get smaller when the available space is not enough to show all tabs at once.</source>
@@ -9306,6 +9378,10 @@ Note that there can still be cases where this setting is ignored (e.g. when usin
         <source xml:lang="en">Drag and drop feedback color for the panel titles. Panels are shown below the editor area and contain views like output and integrated terminal.</source>
         <target>Перетягніть і відпустіть колір зворотного зв'язку для заголовків панелей. Панелі відображаються нижче області редактора і містять перегляди, такі як вихідні дані та інтегрований термінал.</target>
       </trans-unit>
+      <trans-unit id="panelForeground">
+        <source xml:lang="en">Panel foreground color. Panels are shown below the editor area and contain views like output and integrated terminal.</source>
+        <target>Колір переднього плану панелі. Панелі відображаються нижче області редактора і містять такі елементи, як вивід і інтегрований термінал.</target>
+      </trans-unit>
       <trans-unit id="panelInactiveTitleForeground">
         <source xml:lang="en">Title color for the inactive panel. Panels are shown below the editor area and contain views like output and integrated terminal.</source>
         <target>Колір заголовка для неактивної панелі. Панелі відображаються під областю редактора і містять такі елементи, як вихідні дані та інтегрований термінал.</target>
@@ -10309,18 +10385,14 @@ This option requires restart to take effect.</source>
         <source xml:lang="en">Learn More</source>
         <target>Дізнатися більше</target>
       </trans-unit>
-      <trans-unit id="linuxarm32eolmessage">
-        <source xml:lang="en">{0} on 32-bit ARM Linux will soon stop receiving updates. Consider using a 64-bit version of {0} and a 64-bit operating system.</source>
-        <target>{0} на 32-бітному ARM Linux незабаром перестане отримувати оновлення. Розгляньте можливість використання 64-бітної версії {0} та 64-бітної операційної системи.</target>
-      </trans-unit>
       <trans-unit id="loginButton">
         <source xml:lang="en">&amp;&amp;Log In</source>
         <note>&amp;&amp; denotes a mnemonic</note>
         <target>&amp;&amp;Увійти</target>
       </trans-unit>
       <trans-unit id="macoseolmessage">
-        <source xml:lang="en">{0} on {1} will soon stop receiving updates. Consider upgrading your macOS version.</source>
-        <target>{0} на {1} незабаром перестане отримувати оновлення. Розгляньте можливість оновлення версії macOS.</target>
+        <source xml:lang="en">{0} on {1} no longer receives updates. Consider upgrading your macOS version.</source>
+        <target>{0} на {1} більше не отримує оновлень. Розгляньте можливість оновлення версії macOS.</target>
       </trans-unit>
       <trans-unit id="password">
         <source xml:lang="en">Password</source>

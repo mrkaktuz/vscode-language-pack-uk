@@ -99,8 +99,8 @@
         <target>Прикріпити</target>
       </trans-unit>
       <trans-unit id="node.launch.autoAttachChildProcesses.description">
-        <source xml:lang="en">Attach debugger to new child processes automatically.</source>
-        <target>Автоматично підключати налагоджувач до нових дочірніх процесів.</target>
+        <source xml:lang="en">Attach debugger to new child processes and worker threads automatically.</source>
+        <target>Автоматично підключати налагоджувач до нових дочірніх процесів та робочих потоків.</target>
       </trans-unit>
       <trans-unit id="attach.node.process">
         <source xml:lang="en">Attach to Node Process</source>
@@ -446,6 +446,10 @@ Can be an array of strings or a single string. When the program is launched in a
       <trans-unit id="node.launch.outputCapture.description">
         <source xml:lang="en">From where to capture output messages: the default debug API if set to `console`, or stdout/stderr streams if set to `std`.</source>
         <target>Звідки захоплювати вихідні повідомлення: за замовчуванням API налагодження, якщо встановлено `console`, або потоки stdout/stderr, якщо встановлено `std`.</target>
+      </trans-unit>
+      <trans-unit id="node.launch.autoAttachSmartPattern.description">
+        <source xml:lang="en">Glob patterns of the scripts to debug when `autoAttachChildProcesses` is on, like the `debug.javascript.autoAttachSmartPattern` setting. They are matched against the script of each Node.js process the debugger would attach to, including the launched program, so tools such as `npm` or `yarn` can be skipped. `$KNOWN_TOOLS$` is replaced with a list of names of common test and code runners. If empty, every process is debugged.</source>
+        <target>Глобальні шаблони скриптів для налагодження, коли `autoAttachChildProcesses` увімкнено, такі як налаштування `debug.javascript.autoAttachSmartPattern`. Вони порівнюються зі скриптом кожного процесу Node.js, до якого налагоджувач буде підключатися, включаючи запущену програму, тому такі інструменти, як `npm` або `yarn`, можуть бути пропущені. `$KNOWN_TOOLS$` замінюється списком назв загальних тестових і кодових запусків. Якщо список порожній, налагоджується кожен процес.</target>
       </trans-unit>
       <trans-unit id="commands.callersGoToCaller.label">
         <source xml:lang="en">Go to caller location</source>
@@ -831,6 +835,10 @@ A common case to disable certificate verification can be done by passing `{ "htt
       <trans-unit id="node.snippet.nodemon.description">
         <source xml:lang="en">Use nodemon to relaunch a debug session on source changes</source>
         <target>Використовуйте nodemon для перезапуску сеансу налагодження при змінах у вихідному коді</target>
+      </trans-unit>
+      <trans-unit id="browser.attach.userDataDir.description">
+        <source xml:lang="en">User data directory of the browser to attach to, used to connect when remote debugging was turned on via `chrome://inspect/#remote-debugging` or `edge://inspect/#remote-debugging`. Only needed when the browser uses a non-default user data directory.</source>
+        <target>Директорія даних користувача браузера, до якої потрібно підключитися, використовується для з'єднання, коли віддалене налагодження було увімкнене через `chrome://inspect/#remote-debugging` або `edge://inspect/#remote-debugging`. Потрібно лише тоді, коли браузер використовує не стандартну директорію даних користувача.</target>
       </trans-unit>
       <trans-unit id="node.launch.console.internalConsole.description">
         <source xml:lang="en">VS Code Debug Console (which doesn't support to read input from a program)</source>

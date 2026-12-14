@@ -1071,6 +1071,14 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Global Auto Approve</source>
         <target>Глобальне автоматичне схвалення</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.handoffs.description">
+        <source xml:lang="en">Whether agents can offer user-confirmed handoffs to another agent with a follow-up prompt.</source>
+        <target>Чи можуть агенти пропонувати передачу користувачем підтверджених справ іншому агенту з подальшим запитом.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.handoffs.title">
+        <source xml:lang="en">Agent Handoffs</source>
+        <target>Передача агентів</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.hooksEnabled.description">
         <source xml:lang="en">Whether VS Code's `chat.useHooks` setting allows hooks. When `false`, Copilot sessions run no repository, user, plugin or custom agent hooks. Managed policy hooks, and hooks of plugins that managed policy requires, still run.</source>
         <target>Чи дозволяє налаштування `chat.useHooks` у VS Code використовувати хуки. Коли `false`, сесії Copilot не виконують жодних хуків репозиторію, користувача, плагіна чи кастомного агента. Хуки керованої політики та хуки плагінів, які вимагає керована політика, все ще виконуються.</target>
@@ -1347,6 +1355,78 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Needs You Decisions</source>
         <target>Потребуєте Ви Рішення</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionEnabled.description">
+        <source xml:lang="en">Whether Copilot sessions request suggestions, and may share drafts and other chat sessions from opted-in clients.</source>
+        <target>Чи запитують сесії Copilot пропозиції та можуть ділитися чернетками та іншими чат-сесіями від клієнтів, які погодилися.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionEnabled.title">
+        <source xml:lang="en">Next Action Prediction</source>
+        <target>Прогнозування наступної дії</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionHarnessAnswerQuestions.description">
+        <source xml:lang="en">VS Code's `chat.nextActionPrediction.harness.answerQuestions` setting: whether, in autopilot, Next Action Prediction answers the agent's questions with the reply it predicts, instead of telling the agent the user is not available.</source>
+        <target>Налаштування VS Code `chat.nextActionPrediction.harness.answerQuestions`: чи відповідає Next Action Prediction на запитання агента передбаченою відповіддю в автопілоті, замість того щоб повідомити агента, що користувач недоступний.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionHarnessAnswerQuestions.title">
+        <source xml:lang="en">Next Action Prediction: Answer Questions in Autopilot</source>
+        <target>Наступне прогнозування дій: Відповідайте на запитання в автопілоті</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionHarnessApplySteers.description">
+        <source xml:lang="en">VS Code's `chat.nextActionPrediction.harness.applySteers` setting: whether, in autopilot, Next Action Prediction sends its steers to the running agent itself.</source>
+        <target>Налаштування `chat.nextActionPrediction.harness.applySteers` у VS Code: чи надсилає Next Action Prediction свої керування безпосередньо запущеному агенту в режимі автопілота.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionHarnessApplySteers.title">
+        <source xml:lang="en">Next Action Prediction: Apply Steers in Autopilot</source>
+        <target>Наступне передбачення дії: Застосувати керування в автопілоті</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestAnswers.description">
+        <source xml:lang="en">Whether Next Action Prediction suggests answers to the agent's questions on its own. A suggestion the user asks for is unaffected.</source>
+        <target>Чи пропонує прогноз наступних дій відповіді на запитання агента самостійно. Пропозиція, яку запитує користувач, не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestAnswers.title">
+        <source xml:lang="en">Next Action Prediction: Suggest Answers</source>
+        <target>Наступне прогнозування дій: запропонувати відповіді</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestPlanReviews.description">
+        <source xml:lang="en">Whether Next Action Prediction suggests a response to the agent's plan on its own. A suggestion the user asks for is unaffected.</source>
+        <target>Чи пропонує Прогноз Наступної Дії відповідь на план агента самостійно. Пропозиція, яку запитує користувач, не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestPlanReviews.title">
+        <source xml:lang="en">Next Action Prediction: Suggest Plan Reviews</source>
+        <target>Наступне прогнозування дій: запропонувати перегляди плану</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestRedrafts.description">
+        <source xml:lang="en">Whether Next Action Prediction suggests a redraft of the reply the user is typing on its own. A suggestion the user asks for is unaffected.</source>
+        <target>Чи пропонує Прогноз Наступних Дій переробити відповідь, яку користувач набирає самостійно. Пропозиція, про яку запитує користувач, не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestRedrafts.title">
+        <source xml:lang="en">Next Action Prediction: Suggest Redrafts</source>
+        <target>Наступне передбачення дії: запропонувати переробки</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestReplies.description">
+        <source xml:lang="en">Whether Next Action Prediction suggests a reply when the agent hands back on its own. A suggestion the user asks for is unaffected.</source>
+        <target>Чи пропонує Прогноз Наступної Дії відповідь, коли агент повертається самостійно. Пропозиція, яку запитує користувач, не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestReplies.title">
+        <source xml:lang="en">Next Action Prediction: Suggest Replies</source>
+        <target>Наступне прогнозування дій: запропонувати відповіді</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestSteers.description">
+        <source xml:lang="en">Whether Next Action Prediction suggests steers while the agent works on its own. A suggestion the user asks for is unaffected.</source>
+        <target>Чи пропозиція Прогнозування Наступних Дій вказує напрямки, поки агент працює самостійно. Пропозиція, яку запитує користувач, не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionSuggestSteers.title">
+        <source xml:lang="en">Next Action Prediction: Suggest Steers</source>
+        <target>Наступне прогнозування дій: пропозиція керувань</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionWorkIq.description">
+        <source xml:lang="en">VS Code's `chat.nextActionPrediction.workiq.enabled` setting: the `workIq` option.</source>
+        <target>Налаштування `chat.nextActionPrediction.workiq.enabled` у VS Code: опція `workIq`.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.nextActionPredictionWorkIq.title">
+        <source xml:lang="en">Next Action Prediction: Work IQ</source>
+        <target>Наступне передбачення дії: Work IQ</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.overlapProviderPreparation.description">
         <source xml:lang="en">Whether agents prepare their session for a turn while the turn-start checkpoint is captured, instead of after it.</source>
         <target>Чи агенти готують свою сесію для черги під час захоплення контрольної точки початку черги, а не після цього.</target>
@@ -1619,6 +1699,14 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Sandbox behavior for this session. Default follows the global setting.</source>
         <target>Поведінка пісочниці для цієї сесії. За замовчуванням слідує глобальному налаштуванню.</target>
       </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.sandboxSource">
+        <source xml:lang="en">Sandbox Source</source>
+        <target>Пісочниця Джерело</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.sandboxSourceDescription">
+        <source xml:lang="en">Identifies which client profile's sandbox settings apply to this chat.</source>
+        <target>Визначає, які налаштування пісочниці профілю клієнта застосовуються до цього чату.</target>
+      </trans-unit>
       <trans-unit id="agentHost.sessionConfig.sensitiveEditLocations">
         <source xml:lang="en">Sensitive Edit Locations</source>
         <target>Чутливі місця редагування</target>
@@ -1742,6 +1830,10 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="chat.agentHost.githubMcpServer.enabled">
         <source xml:lang="en">When enabled, agent-host sessions include the GitHub MCP server.</source>
         <target>Коли увімкнено, сесії агент-хоста включають сервер GitHub MCP.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.handoffs.enabled">
+        <source xml:lang="en">Controls whether agents in Agent Host chats can offer handoffs that ask you to choose another agent and a follow-up prompt.</source>
+        <target>Контролює, чи можуть агенти в чатах Agent Host пропонувати передачі, які просять вас вибрати іншого агента та наступний запит.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.mcpSkills.enabled">
         <source xml:lang="en">When enabled, Copilot agent sessions discover and use skills served by MCP servers. Changes apply to new sessions.</source>
@@ -2388,12 +2480,20 @@ Close this dialog to apply the change with your next message after the current t
         <target>Запустіть автоматизації у фоновому режимі</target>
       </trans-unit>
       <trans-unit id="agentHost.automationsRunInBackground.description">
-        <source xml:lang="en">Whether this Agent Host can restart for scheduled automations and reuse cached authentication without a connected client.</source>
-        <target>Чи може цей Агент Хост перезапуститися для запланованих автоматизацій та повторно використовувати кешовану аутентифікацію без підключеного клієнта.</target>
+        <source xml:lang="en">Whether scheduled automation work keeps this Agent Host server running without a connected client.</source>
+        <target>Чи запланована автоматизація дозволяє цьому серверу Agent Host працювати без підключеного клієнта.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.githubEnvironmentAutomationsEnabled">
+        <source xml:lang="en">GitHub Environments Automations</source>
+        <target>Автоматизації середовищ GitHub</target>
+      </trans-unit>
+      <trans-unit id="agentHost.githubEnvironmentAutomationsEnabled.description">
+        <source xml:lang="en">Whether clients connected through GitHub Environments may manage automations on this Agent Host.</source>
+        <target>Чи можуть клієнти, підключені через GitHub Environments, керувати автоматизаціями на цьому Agent Host.</target>
       </trans-unit>
       <trans-unit id="chat.automations.runInBackground">
-        <source xml:lang="en">Allows scheduled automations to run in the background on supported Agent Hosts, using cached authentication when available. Disabling does not stop connected automations or manual runs.</source>
-        <target>Дозволяє запланованим автоматизаціям працювати у фоновому режимі на підтримуваних хостах агентів, використовуючи кешовану аутентифікацію, коли це можливо. Вимкнення не зупиняє підключені автоматизації або ручні запуски.</target>
+        <source xml:lang="en">Keeps supported Agent Host servers running while scheduled automation work remains, even without a connected client. Disabling restores normal idle shutdown without stopping connected automations or manual runs.</source>
+        <target>Підтримує роботу серверів Agent Host, поки триває запланована автоматизація, навіть без підключеного клієнта. Вимкнення відновлює нормальне простоювання без зупинки підключених автоматизацій або ручних запусків.</target>
       </trans-unit>
     </body>
   </file>
@@ -2711,13 +2811,13 @@ Close this dialog to apply the change with your next message after the current t
   </file>
   <file original="src/vs/platform/agentHost/common/copilotCliConfig" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="agentHost.config.adaptivePromptCache.description">
-        <source xml:lang="en">When enabled, Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime for each request, and keep the cache warm with small background requests while the session is idle or a tool is running.</source>
-        <target>Коли увімкнено, сесії Copilot SDK, що використовують моделі Claude, вибирають тривалість кешу запитів на 5 хвилин або 1 годину для кожного запиту та підтримують кеш у теплому стані за допомогою невеликих фонових запитів, поки сесія бездіяльна або інструмент працює.</target>
+      <trans-unit id="agentHost.config.adaptivePromptCacheVariant.description">
+        <source xml:lang="en">Selects how Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime. Empty uses the runtime default.</source>
+        <target>Вибирає, як сесії Copilot SDK, що використовують моделі Claude, обирають тривалість кешу запитів на 5 хвилин або 1 годину. Пустий використовує значення за замовчуванням часу виконання.</target>
       </trans-unit>
-      <trans-unit id="agentHost.config.adaptivePromptCache.title">
-        <source xml:lang="en">Adaptive Prompt Cache</source>
-        <target>Адаптивний кеш запитів</target>
+      <trans-unit id="agentHost.config.adaptivePromptCacheVariant.title">
+        <source xml:lang="en">Adaptive Prompt Cache Variant</source>
+        <target>Адаптивний кеш запитів варіант</target>
       </trans-unit>
       <trans-unit id="agentHost.config.autoModeTierOverride.description">
         <source xml:lang="en">Overrides Auto's "Optimize for" preference. Accepts efficiency, balance, or intelligence. Applied when a session is created or resumed and when its model changes. Empty or unsupported values use the picker or service defaults.</source>
@@ -2734,6 +2834,30 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.claudeAdvisor.title">
         <source xml:lang="en">Claude Advisor Tool</source>
         <target>Claude Advisor Tool</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.codeReviewAgent.description">
+        <source xml:lang="en">When enabled, /review in Copilot SDK sessions hands off to the built-in Copilot code review agent, which reviews local changes with several independent reviewers, the way Copilot code review reviews pull requests.</source>
+        <target>Коли увімкнено, /review у сесіях Copilot SDK передає управління вбудованому агенту перевірки коду Copilot, який перевіряє локальні зміни з кількома незалежними рецензентами, так само як перевірка коду Copilot перевіряє запити на злиття.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.codeReviewAgent.title">
+        <source xml:lang="en">Copilot Code Review Agent</source>
+        <target>Агент перевірки коду Copilot</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.compactionAtRunEnd.description">
+        <source xml:lang="en">When enabled, Copilot SDK sessions start a due conversation compaction when the agent finishes its reply, while the prompt cache is still warm.</source>
+        <target>Коли увімкнено, сесії Copilot SDK починають стиснення розмови після того, як агент закінчує свою відповідь, поки кеш запитів ще теплий.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.compactionAtRunEnd.title">
+        <source xml:lang="en">Compaction at Run End</source>
+        <target>Стискання в кінці виконання</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.contextManagementVariant.description">
+        <source xml:lang="en">Selects an experimental context management variant for Copilot SDK sessions. Empty uses the runtime default.</source>
+        <target>Вибирає експериментальний варіант управління контекстом для сесій Copilot SDK. Порожній використовує значення за замовчуванням під час виконання.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.contextManagementVariant.title">
+        <source xml:lang="en">Context Management Variant</source>
+        <target>Контекстне управління Варіант</target>
       </trans-unit>
       <trans-unit id="agentHost.config.copilotPolicyHelper.args.description">
         <source xml:lang="en">Arguments passed to the policy helper executable.</source>
@@ -2759,9 +2883,25 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Path</source>
         <target>Шлях</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.copilotPolicyHelper.timeoutMs.description">
+        <source xml:lang="en">Timeout for one helper run, in whole milliseconds from 1 through 30000. If omitted, the runtime uses 5000 milliseconds.</source>
+        <target>Тайм-аут для одного запуску допоміжної програми, у цілих мілісекундах від 1 до 30000. Якщо пропущено, час виконання використовує 5000 мілісекунд.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.copilotPolicyHelper.timeoutMs.title">
+        <source xml:lang="en">Timeout</source>
+        <target>Таймаут</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.copilotPolicyHelper.title">
         <source xml:lang="en">Copilot Policy Helper</source>
         <target>Помічник політики Copilot</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.copilotPolicyHelperFailureMode.description">
+        <source xml:lang="en">Local fallback for policy helper failures. Device and server policies take precedence. Empty removes the environment override. Requires a runtime that supports COPILOT_CLI_POLICY_HELPER_FAILURE_MODE. Changes restart the runtime after active turns and subagents finish.</source>
+        <target>Локальне резервування для збоїв допоміжної програми політики. Політики пристрою та сервера мають пріоритет. Порожнє значення видаляє перевагу середовища. Потрібен виконуваний середовище, яке підтримує COPILOT_CLI_POLICY_HELPER_FAILURE_MODE. Зміни перезапускають виконуване середовище після завершення активних поворотів і підагентів.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.copilotPolicyHelperFailureMode.title">
+        <source xml:lang="en">Copilot Policy Helper Failure Mode</source>
+        <target>Режим відмови помічника політики Copilot</target>
       </trans-unit>
       <trans-unit id="agentHost.config.copilotRuntimePath.description">
         <source xml:lang="en">Absolute path to a local Copilot runtime executable. Empty uses the bundled runtime.</source>
@@ -2843,6 +2983,14 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Explore Agent</source>
         <target>Дослідити агента</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.hydraFusionHistoryScoring.description">
+        <source xml:lang="en">When enabled, Copilot SDK sessions using HydraFusion send the previous user messages with each routing request, so short follow-ups such as "go ahead" are scored in the context of the task instead of on their own.</source>
+        <target>Коли увімкнено, сесії Copilot SDK, що використовують HydraFusion, надсилають попередні повідомлення користувача з кожним запитом на маршрутизацію, тому короткі продовження, такі як "продовжуйте", оцінюються в контексті завдання, а не окремо.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.hydraFusionHistoryScoring.title">
+        <source xml:lang="en">HydraFusion History Scoring</source>
+        <target>HydraFusion Історія Оцінювання</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.imageGenerationEnabled.description">
         <source xml:lang="en">Enable image generation and editing when the runtime's image model is available to your account. Prompts and selected images are sent to that model, and its charges are in addition to the conversation model. Account access and tool permissions still apply. Disabling this setting prevents future image tool calls.</source>
         <target>Увімкніть генерацію та редагування зображень, коли модель зображень у середовищі виконання доступна для вашого облікового запису. Запити та вибрані зображення надсилаються цій моделі, а її витрати додаються до витрат на модель розмови. Доступ до облікового запису та дозволи на інструменти все ще діють. Вимкнення цього налаштування запобігає майбутнім викликам інструменту зображень.</target>
@@ -2866,6 +3014,14 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="agentHost.config.includeCoAuthoredBy.title">
         <source xml:lang="en">Include Co-authored-by Trailer</source>
         <target>Включити трейлер Co-authored-by</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.indexedSearch.description">
+        <source xml:lang="en">When enabled, Copilot SDK sessions can use the runtime's indexed search (tgrep) for code search in large local Git repositories. When disabled, searches read files directly with ripgrep. Changing this value restarts the Copilot SDK client after active turns finish.</source>
+        <target>Коли увімкнено, сесії Copilot SDK можуть використовувати індексований пошук середовища виконання (tgrep) для пошуку коду у великих локальних Git-репозиторіях. Коли вимкнено, пошуки читають файли безпосередньо за допомогою ripgrep. Зміна цього значення перезапускає клієнт Copilot SDK після завершення активних черг.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.indexedSearch.title">
+        <source xml:lang="en">Indexed Search</source>
+        <target>Індексований пошук</target>
       </trans-unit>
       <trans-unit id="agentHost.config.localIndexEnabled.description">
         <source xml:lang="en">Whether Copilot SDK sessions use the local cross-session store for Chronicle indexing and retrieval.</source>
@@ -3119,6 +3275,10 @@ Close this dialog to apply the change with your next message after the current t
         <source xml:lang="en">Session Sync Repository Exclusions</source>
         <target>Виключення репозиторію синхронізації сесій</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.sessionSyncPolicy.title">
+        <source xml:lang="en">Session Sync Policy</source>
+        <target>Політика синхронізації сесій</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.shellAuthentication.description">
         <source xml:lang="en">When enabled, Copilot SDK sessions ask in chat for the passwords, passphrases, and confirmations that `sudo -A`, `ssh`, and `git` request, and send the answer only to that program. Applied when a session starts or resumes.</source>
         <target>Коли увімкнено, сесії Copilot SDK запитують у чаті паролі, фрази для доступу та підтвердження, які вимагають `sudo -A`, `ssh` та `git`, і надсилають відповідь лише цій програмі. Застосовується, коли сесія починається або відновлюється.</target>
@@ -3250,14 +3410,14 @@ Close this dialog to apply the change with your next message after the current t
       <trans-unit id="chat.copilot.imageGeneration.model.gptImage25Flare">
         <source xml:lang="en">Generate and edit images with **GPT Image 2.5 Flare** when it is available to your account. Prompts and selected images are sent to Flare.
 
-**Preview rates (AI credits per 1 million tokens):**
+**Rates (AI credits per 1 million tokens):**
 - **Text tokens:** 500 input / 0 output
 - **Image tokens:** 800 input / 3,000 output
 
 These charges are in addition to the conversation model. Rates may change; these are token rates, not per-image prices.</source>
-        <target>Генеруйте та редагуйте зображення за допомогою **GPT Image 2.5 Flare**, коли він буде доступний для вашого облікового запису. Запити та вибрані зображення надсилаються до Flare.
+        <target>Генеруйте та редагуйте зображення за допомогою **GPT Image 2.5 Flare**, коли він стане доступним для вашого облікового запису. Запити та вибрані зображення надсилаються до Flare.
 
-**Тарифи попереднього перегляду (AI кредити за 1 мільйон токенів):**
+**Тарифи (AI кредити за 1 мільйон токенів):**
 - **Текстові токени:** 500 вхідних / 0 вихідних
 - **Зображення токени:** 800 вхідних / 3,000 вихідних
 
@@ -4611,6 +4771,10 @@ Computer Use lets Copilot see and control apps on the machine running the agent 
         <source xml:lang="en">Windows Sandbox Filesystem</source>
         <target>Файлова система Windows Sandbox</target>
       </trans-unit>
+      <trans-unit id="agentHost.config.sandboxBySource.title">
+        <source xml:lang="en">Agent Sandbox by Profile</source>
+        <target>Агентський пісочниця за профілем</target>
+      </trans-unit>
       <trans-unit id="agentHost.config.sandboxProfile.id.title">
         <source xml:lang="en">ID</source>
         <target>ID</target>
@@ -4624,6 +4788,14 @@ Computer Use lets Copilot see and control apps on the machine running the agent 
         <target>Профіль пісочниці</target>
       </trans-unit>
       <trans-unit id="agentHost.config.sandboxProfile.updatedAt.title">
+        <source xml:lang="en">Updated At</source>
+        <target>Оновлено о</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.sandboxSourceEntry.title">
+        <source xml:lang="en">Profile Sandbox Settings</source>
+        <target>Налаштування пісочниці профілю</target>
+      </trans-unit>
+      <trans-unit id="agentHost.config.sandboxSourceEntry.updatedAt.title">
         <source xml:lang="en">Updated At</source>
         <target>Оновлено о</target>
       </trans-unit>
@@ -4915,6 +5087,22 @@ Computer Use lets Copilot see and control apps on the machine running the agent 
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/common/wslRemoteAgentHost" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="wslServerLibrariesOutdated">
+        <source xml:lang="en">The VS Code server can't run in '{0}' because the distribution's system libraries are too old ({1} not found). Update the distribution's packages, upgrading to a newer release if needed, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}', оскільки системні бібліотеки дистрибутива занадто старі ({1} не знайдено). Оновіть пакунки дистрибутива, при необхідності оновившись до новішої версії, а потім підключіться знову.</target>
+      </trans-unit>
+      <trans-unit id="wslServerLibraryMissing">
+        <source xml:lang="en">The VS Code server can't run in '{0}' because {1} is missing. Install the package that provides it in the distribution as root, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}', оскільки {1} відсутній. Встановіть пакет, який його надає, у дистрибуції як root, а потім підключіться знову.</target>
+      </trans-unit>
+      <trans-unit id="wslServerLibraryOutdated">
+        <source xml:lang="en">The VS Code server can't run in '{0}' because the distribution's {1} is too old ({2} not found). Update the distribution's packages, upgrading to a newer release if needed, then connect again.</source>
+        <target>Сервер VS Code не може працювати в '{0}', оскільки {1} дистрибуції занадто старий ({2} не знайдено). Оновіть пакунки дистрибуції, оновивши до новішої версії, якщо це необхідно, а потім підключіться знову.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/electron-browser/localAgentHostService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.startFailed">
@@ -5176,6 +5364,22 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="agentHost.changeset.checkout.preActionFailed">
         <source xml:lang="en">Failed to {0} changes before checking out '{1}': {2}</source>
         <target>Не вдалося {0} зміни перед переходом на '{1}': {2}</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.checkout.pullRequestBranchConflict">
+        <source xml:lang="en">The local branch '{0}' differs from the branch of pull request #{1}.</source>
+        <target>Локальна гілка '{0}' відрізняється від гілки запиту на злиття #{1}.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.checkout.pullRequestFetchFailed">
+        <source xml:lang="en">Couldn't fetch branch '{0}' of pull request #{1} from remote '{2}': {3}</source>
+        <target>Не вдалося отримати гілку '{0}' запиту на злиття #{1} з віддаленого '{2}': {3}</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.checkout.pullRequestInvalid">
+        <source xml:lang="en">'{0}' is not a valid pull request URL.</source>
+        <target>'{0}' не є дійсним URL-адресою запиту на злиття.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.changeset.checkout.pullRequestNoRemote">
+        <source xml:lang="en">Pull request #{0} belongs to {1}/{2}, but the repository has no remote for it.</source>
+        <target>Запит на злиття #{0} належить {1}/{2}, але репозиторій не має віддаленого для нього.</target>
       </trans-unit>
       <trans-unit id="agentHost.changeset.checkout.stashAction">
         <source xml:lang="en">stash</source>
@@ -5873,6 +6077,14 @@ Verify this fingerprint matches the host before continuing.</source>
         <source xml:lang="en">Forked: </source>
         <target>Розгалужено:</target>
       </trans-unit>
+      <trans-unit id="agentHost.harnessPolicy.denied">
+        <source xml:lang="en">Your organization's managed settings do not allow new chats with '{0}'.</source>
+        <target>Налаштування вашої організації не дозволяють нові чати з '{0}'.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.harnessPolicy.unavailable">
+        <source xml:lang="en">Unable to verify your organization's managed settings for '{0}'. Please try again.</source>
+        <target>Не вдається перевірити керовані налаштування вашої організації для '{0}'. Будь ласка, спробуйте ще раз.</target>
+      </trans-unit>
       <trans-unit id="agentHost.importedSessionFallback">
         <source xml:lang="en">New Session</source>
         <target>Нова сесія</target>
@@ -5925,6 +6137,10 @@ Verify this fingerprint matches the host before continuing.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/agentSideEffects" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="agentHost.mcpServerNoLongerAvailable">
+        <source xml:lang="en">This MCP server is no longer available in the session.</source>
+        <target>Цей сервер MCP більше недоступний у сесії.</target>
+      </trans-unit>
       <trans-unit id="agentHost.subagentUnavailable">
         <source xml:lang="en">A subagent could not be started or resumed. Its pending approval requests were cancelled. Start a new subagent to continue.</source>
         <target>Не вдалося запустити або відновити субагента. Його очікуючі запити на схвалення були скасовані. Запустіть нового субагента, щоб продовжити.</target>
@@ -5936,6 +6152,58 @@ Verify this fingerprint matches the host before continuing.</source>
       <trans-unit id="agentHost.toolResultDeniedMessage">
         <source xml:lang="en">The user denied the tool result.</source>
         <target>Користувач відхилив результат інструменту.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/appleContainerInstaller" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="appleContainerInstaller.assessment">
+        <source xml:lang="en">macOS did not accept the downloaded installer package of Apple container as notarized software. It was not installed.</source>
+        <target>macOS не прийняв завантажений пакет установника контейнера Apple як нотаріальне програмне забезпечення. Він не був встановлений.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.busy">
+        <source xml:lang="en">Apple container is already being installed.</source>
+        <target>Контейнер Apple вже встановлюється.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.checksumMismatch">
+        <source xml:lang="en">The downloaded installer package of Apple container does not match the release on GitHub.</source>
+        <target>Завантажений пакет установника контейнера Apple не відповідає версії на GitHub.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.downloadFailed">
+        <source xml:lang="en">Could not download the installer package of Apple container (HTTP {0}).</source>
+        <target>Не вдалося завантажити пакет установника контейнера Apple (HTTP {0}).</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.installerFailed">
+        <source xml:lang="en">Could not open macOS Installer (exit {0}): {1}</source>
+        <target>Не вдалося відкрити установник macOS (вихід {0}): {1}</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.noPackage">
+        <source xml:lang="en">The release of Apple container on GitHub has no signed installer package.</source>
+        <target>Випуск контейнера Apple на GitHub не має підписаного інсталяційного пакету.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.otherExecutable">
+        <source xml:lang="en">Dev Containers use Apple container at {0}, which its installer package doesn't update.</source>
+        <target>Dev Containers використовують контейнер Apple на {0}, який його інсталяційний пакет не оновлює.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.releaseFailed">
+        <source xml:lang="en">Could not look up the release of Apple container on GitHub (HTTP {0}).</source>
+        <target>Не вдалося знайти реліз контейнера Apple на GitHub (HTTP {0}).</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.signature">
+        <source xml:lang="en">The downloaded installer package of Apple container is not signed by Apple's Developer ID or not notarized. It was not installed.</source>
+        <target>Завантажений пакет установника контейнера Apple не підписаний ідентифікатором розробника Apple або не пройшов нотаризацію. Він не був встановлений.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.stopFailed">
+        <source xml:lang="en">Could not stop Apple container's services (exit {0}): {1}</source>
+        <target>Не вдалося зупинити служби контейнера Apple (вихід {0}): {1}</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.unsupported">
+        <source xml:lang="en">Apple container needs macOS 26 or later on a Mac with Apple silicon.</source>
+        <target>Контейнер Apple потребує macOS 26 або новішої версії на Mac з Apple silicon.</target>
+      </trans-unit>
+      <trans-unit id="appleContainerInstaller.versionUnknown">
+        <source xml:lang="en">Could not read the version of Apple container at {0}. Check that `{0} --version` works, or uninstall it with uninstall-container.sh, then try again.</source>
+        <target>Не вдалося прочитати версію контейнера Apple за адресою {0}. Перевірте, чи працює `{0} --version`, або видаліть його за допомогою uninstall-container.sh, а потім спробуйте ще раз.</target>
       </trans-unit>
     </body>
   </file>
@@ -7035,6 +7303,38 @@ Showing {1}-{2} of {3}.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/codex/codexAgent" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="codex.approval.fileChange.message">
+        <source xml:lang="en">Codex wants to apply file changes.</source>
+        <target>Codex хоче застосувати зміни файлів.</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.fileChange.title">
+        <source xml:lang="en">Apply file changes?</source>
+        <target>Застосувати зміни файлу?</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.mcp.message">
+        <source xml:lang="en">Codex wants to call an MCP tool.</source>
+        <target>Codex хоче викликати інструмент MCP.</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.mcp.title">
+        <source xml:lang="en">Allow MCP tool {0}?</source>
+        <target>Дозволити інструмент MCP {0}?</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.permissions.message">
+        <source xml:lang="en">Codex is requesting elevated permissions.</source>
+        <target>Codex запитує підвищені дозволи.</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.permissions.title">
+        <source xml:lang="en">Grant elevated permissions?</source>
+        <target>Надати підвищені права доступу?</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.reason">
+        <source xml:lang="en">Reason: {0}</source>
+        <target>Причина: {0}</target>
+      </trans-unit>
+      <trans-unit id="codex.approval.shell.title">
+        <source xml:lang="en">Run in terminal?</source>
+        <target>Запустити в терміналі?</target>
+      </trans-unit>
       <trans-unit id="codex.legacyThreadTruncation">
         <source xml:lang="en">This version of Codex cannot remove messages from legacy chats.</source>
         <target>Ця версія Codex не може видаляти повідомлення з застарілих чатів.</target>
@@ -7471,17 +7771,9 @@ Showing {1}-{2} of {3}.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/copilot/copilotAccountService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="copilot.conversationLoginFailed">
-        <source xml:lang="en">The runtime did not authenticate this conversation with the selected Copilot service.</source>
-        <target>Час виконання не автентифікував цю розмову з обраною службою Copilot.</target>
-      </trans-unit>
-      <trans-unit id="copilot.conversationLoginMismatch">
-        <source xml:lang="en">The runtime did not confirm this conversation's completed Copilot login.</source>
-        <target>Час виконання не підтвердив завершений вхід у Copilot для цієї розмови.</target>
-      </trans-unit>
-      <trans-unit id="copilot.conversationServiceUnavailable">
-        <source xml:lang="en">The selected Copilot service is unavailable for this conversation.</source>
-        <target>Вибраний сервіс Copilot недоступний для цієї розмови.</target>
+      <trans-unit id="copilot.conversationAccountMismatch">
+        <source xml:lang="en">The runtime did not select the chosen Copilot account for this conversation.</source>
+        <target>Час виконання не вибрав обліковий запис Copilot, обраний для цієї розмови.</target>
       </trans-unit>
       <trans-unit id="copilot.githubResource">
         <source xml:lang="en">GitHub Copilot</source>
@@ -7495,6 +7787,18 @@ Showing {1}-{2} of {3}.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/copilot/copilotAgent" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="copilot.addPluginMarketplace.singleSignOnRequired">
+        <source xml:lang="en">GitHub refused access because your GitHub sign-in isn't authorized for the organization's single sign-on.</source>
+        <target>GitHub відмовив у доступі, оскільки ваш вхід до GitHub не авторизований для єдиного входу організації.</target>
+      </trans-unit>
+      <trans-unit id="copilot.checkPluginUpdates.noActiveChat">
+        <source xml:lang="en">Checking for plugin updates requires an active Copilot chat. Send a message in a chat, then try again.</source>
+        <target>Перевірка оновлень плагінів вимагає активного чату Copilot. Надішліть повідомлення в чат, а потім спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="copilot.checkPluginUpdates.notFetched">
+        <source xml:lang="en">The marketplace catalog has not been fetched yet.</source>
+        <target>Каталог ринку ще не був завантажений.</target>
+      </trans-unit>
       <trans-unit id="copilot.draftCanvasesUnavailable">
         <source xml:lang="en">The canvases could not be listed because the chat did not start.</source>
         <target>Полотна не вдалося перерахувати, оскільки чат не розпочався.</target>
@@ -7571,6 +7875,22 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Thinks before it answers</source>
         <target>Думає, перш ніж відповісти</target>
       </trans-unit>
+      <trans-unit id="copilot.marketplaceAutoUpdate.globallyOff">
+        <source xml:lang="en">Auto-update is turned off in your Copilot settings.</source>
+        <target>Автооновлення вимкнено у ваших налаштуваннях Copilot.</target>
+      </trans-unit>
+      <trans-unit id="copilot.marketplaceAutoUpdate.managed">
+        <source xml:lang="en">Auto-update for this marketplace is managed by your admin.</source>
+        <target>Автоматичне оновлення для цього ринку керується вашим адміністратором.</target>
+      </trans-unit>
+      <trans-unit id="copilot.marketplaceAutoUpdate.notUserMarketplace">
+        <source xml:lang="en">Auto-update can only be changed for marketplaces you added.</source>
+        <target>Автооновлення можна змінити лише для маркетплейсів, які ви додали.</target>
+      </trans-unit>
+      <trans-unit id="copilot.marketplaceAutoUpdate.policyUnresolved">
+        <source xml:lang="en">Could not determine whether your admin manages auto-update. Try again later.</source>
+        <target>Не вдалося визначити, чи ваш адміністратор керує автоматичним оновленням. Спробуйте ще раз пізніше.</target>
+      </trans-unit>
       <trans-unit id="copilot.modelAutoTier.description">
         <source xml:lang="en">Biases which models Auto routes this session to.</source>
         <target>Упередження, які моделі автоматично маршрутизують цю сесію.</target>
@@ -7623,9 +7943,29 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Global plugin enablement must be enabled or disabled.</source>
         <target>Глобальне увімкнення плагіна має бути увімкнене або вимкнене.</target>
       </trans-unit>
+      <trans-unit id="copilot.pluginReloadFailed">
+        <source xml:lang="en">Could not reload plugins in all active chats: {0}</source>
+        <target>Не вдалося перезавантажити плагіни у всіх активних чатах: {0}</target>
+      </trans-unit>
       <trans-unit id="copilot.pluginRepositoryEnablementNotApplied">
         <source xml:lang="en">The repository setting for plugin '{0}' was saved, but the runtime did not apply it to this chat.</source>
         <target>Налаштування репозиторію для плагіна '{0}' було збережено, але середовище виконання не застосувало його до цього чату.</target>
+      </trans-unit>
+      <trans-unit id="copilot.pluginUpdate.chatNotActive">
+        <source xml:lang="en">The selected Copilot chat is no longer active. Check for plugin updates again.</source>
+        <target>Вибраний чат Copilot більше не активний. Перевірте оновлення плагінів ще раз.</target>
+      </trans-unit>
+      <trans-unit id="copilot.pluginUpdate.inventoryUnavailable">
+        <source xml:lang="en">The selected Copilot chat's plugin inventory is unavailable. Send a message in it, then try again.</source>
+        <target>Вибраний інвентар плагінів чату Copilot недоступний. Надішліть повідомлення в ньому, а потім спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="copilot.pluginUpdate.notInstalledLocally">
+        <source xml:lang="en">Plugin '{0}' is not an updatable local installation.</source>
+        <target>Плагін '{0}' не є оновлювальною локальною установкою.</target>
+      </trans-unit>
+      <trans-unit id="copilot.pluginUpdate.organizationOwned">
+        <source xml:lang="en">Plugin '{0}' is updated by your organization, not on this machine.</source>
+        <target>Плагін '{0}' оновлений вашою організацією, а не на цьому комп'ютері.</target>
       </trans-unit>
       <trans-unit id="copilot.retryManagedPlugins.chatNotActive">
         <source xml:lang="en">This chat is not active. Send a message in it, then try again.</source>
@@ -7798,7 +8138,7 @@ Showing {1}-{2} of {3}.</source>
       </trans-unit>
       <trans-unit id="copilot.pluginReloadFailed">
         <source xml:lang="en">Plugin reload failed: {0}</source>
-        <target>Перезавантаження плагіна не вдалося: {0}</target>
+        <target>Не вдалося перезавантажити плагіни у всіх активних чатах: {0}</target>
       </trans-unit>
       <trans-unit id="copilot.pluginReloadInvalid">
         <source xml:lang="en">The runtime returned an invalid plugin reload result.</source>
@@ -8709,41 +9049,85 @@ Showing {1}-{2} of {3}.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/copilot/copilotModelRouterDecision" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="modelRouterDecision.answeredIn">
-        <source xml:lang="en">{0} answered in {1}.</source>
-        <target>{0} відповів у {1}.</target>
+      <trans-unit id="modelRouterDecision.decidedIn">
+        <source xml:lang="en">Asked {0}, which answered in {1}.</source>
+        <target>Запитано {0}, що відповіло в {1}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.carriesOn">
-        <source xml:lang="en">Carries on with earlier work on {0}: {1}</source>
-        <target>Продовжує попередню роботу над {0}: {1}</target>
+      <trans-unit id="modelRouterDecision.detailsTitle">
+        <source xml:lang="en">Request to the decision model</source>
+        <target>Запит до моделі прийняття рішень</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.details">
-        <source xml:lang="en">Decision details</source>
-        <target>Деталі рішення</target>
+      <trans-unit id="modelRouterDecision.guidance">
+        <source xml:lang="en">Your guidance</source>
+        <target>Ваше керівництво</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.effort">
-        <source xml:lang="en">Effort: {0} on a scale from 0 (low) to 4 (max).</source>
-        <target>Зусилля: {0} за шкалою від 0 (низький) до 4 (максимум).</target>
+      <trans-unit id="modelRouterDecision.guidanceBelow">
+        <source xml:lang="en">(Your guidance, below.)</source>
+        <target>(Ваші вказівки, нижче.)</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.effort.fixed">
-        <source xml:lang="en">Not used: the {0} route sets {1}.</source>
-        <target>Не використовується: маршрут {0} встановлює {1}.</target>
+      <trans-unit id="modelRouterDecision.heading.moved">
+        <source xml:lang="en">Switched to {0}</source>
+        <target>Переключено на {0}</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.effort.used">
-        <source xml:lang="en">The turn runs on {0} effort.</source>
-        <target>Поворот виконується з {0} зусиллям.</target>
+      <trans-unit id="modelRouterDecision.heading.movedRoute">
+        <source xml:lang="en">Moved to the {0} route, still on {1}</source>
+        <target>Переміщено на маршрут {0}, все ще на {1}</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.instructions">
-        <source xml:lang="en">Instructions: {0}</source>
-        <target>Інструкції: {0}</target>
+      <trans-unit id="modelRouterDecision.heading.picked">
+        <source xml:lang="en">Sent to {0}</source>
+        <target>Відправлено до {0}</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.newWork">
-        <source xml:lang="en">New work, not carrying on with an earlier turn: {0}</source>
-        <target>Нова робота, не продовжуючи попередній хід: {0}</target>
+      <trans-unit id="modelRouterDecision.heading.stayed">
+        <source xml:lang="en">Stayed on {0}</source>
+        <target>Залишився на {0}</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.noAnswer">
-        <source xml:lang="en">{0} gave no answer after {1}.</source>
-        <target>{0} не дав відповіді після {1}.</target>
+      <trans-unit id="modelRouterDecision.heading.stayedRoute">
+        <source xml:lang="en">Stayed on the {0} route, now on {1}</source>
+        <target>Залишився на маршруті {0}, зараз на {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.heading.usedFirst">
+        <source xml:lang="en">Sent to {0}, your first route</source>
+        <target>Відправлено до {0}, ваш перший маршрут</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.heading.withEffort">
+        <source xml:lang="en">{0} · {1} effort</source>
+        <target>{0} · {1} зусиль</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.input">
+        <source xml:lang="en">Input</source>
+        <target>Введення</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.match">
+        <source xml:lang="en">Match</source>
+        <target>Матч</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.matchNotUsed">
+        <source xml:lang="en">How well each route matched the message on its own, which was not used</source>
+        <target>Наскільки добре кожен маршрут відповідав повідомленню сам по собі, яке не використовувалося.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.model">
+        <source xml:lang="en">Model</source>
+        <target>Модель</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.noAnswer.first">
+        <source xml:lang="en">The router got no answer from {0} after {1}, so it used the first route in your list, {2}.</source>
+        <target>Маршрутизатор не отримав відповіді від {0} після {1}, тому він використав перший маршрут у вашому списку, {2}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.noAnswer.stayed">
+        <source xml:lang="en">The router got no answer from {0} after {1}, so the chat stayed on {2}.</source>
+        <target>Маршрутизатор не отримав відповіді від {0} після {1}, тому чат залишився на {2}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.options.routes">
+        <source xml:lang="en">Options: your routes, below.</source>
+        <target>Опції: ваші маршрути, нижче.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.others">
+        <source xml:lang="en">{0} other routes didn't match</source>
+        <target>{0} інші маршрути не співпали</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.others.one">
+        <source xml:lang="en">1 other route didn't match</source>
+        <target>1 інший маршрут не відповідає</target>
       </trans-unit>
       <trans-unit id="modelRouterDecision.outcome.defaulted">
         <source xml:lang="en">Used {0}, the first route</source>
@@ -8761,97 +9145,137 @@ Showing {1}-{2} of {3}.</source>
         <source xml:lang="en">Picked {0}</source>
         <target>Вибрано {0}</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.ran">
-        <source xml:lang="en">This turn</source>
-        <target>Цей поворот</target>
+      <trans-unit id="modelRouterDecision.question">
+        <source xml:lang="en">Question {0}: {1}</source>
+        <target>Запитання {0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.question.carriesOn">
+        <source xml:lang="en">Which earlier turn the message carries on with</source>
+        <target>Яке попереднє звернення несе повідомлення далі</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.question.effort">
+        <source xml:lang="en">How much effort the work needs</source>
+        <target>Скільки зусиль потрібно для роботи</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.question.model">
+        <source xml:lang="en">Which route the message fits</source>
+        <target>Який маршрут підходить для повідомлення</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.question.titled">
+        <source xml:lang="en">{0}. {1}</source>
+        <target>{0}. {1}</target>
       </trans-unit>
       <trans-unit id="modelRouterDecision.route">
         <source xml:lang="en">Route</source>
         <target>Маршрут</target>
       </trans-unit>
       <trans-unit id="modelRouterDecision.routes">
-        <source xml:lang="en">Routes offered ({0})</source>
-        <target>Маршрути, що пропонуються ({0})</target>
+        <source xml:lang="en">Your routes ({0})</source>
+        <target>Ваші маршрути ({0})</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.score">
-        <source xml:lang="en">Score</source>
-        <target>Рахунок</target>
+      <trans-unit id="modelRouterDecision.routesBelow">
+        <source xml:lang="en">(Your routes as instructions, below.)</source>
+        <target>(Ваші маршрути як інструкції, нижче.)</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.scoresNotUsed">
-        <source xml:lang="en">The routes' scores, which were not used:</source>
-        <target>Оцінки маршрутів, які не були використані:</target>
+      <trans-unit id="modelRouterDecision.routesText">
+        <source xml:lang="en">Your routes, as instructions</source>
+        <target>Ваші маршрути, як інструкції</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.sent">
-        <source xml:lang="en">Sent with the message</source>
-        <target>Надіслано з повідомленням</target>
+      <trans-unit id="modelRouterDecision.scores">
+        <source xml:lang="en">How well each route matched:</source>
+        <target>Наскільки добре кожен маршрут відповідав:</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.sent.effort">
-        <source xml:lang="en">Current effort</source>
-        <target>Поточні зусилля</target>
+      <trans-unit id="modelRouterDecision.used">
+        <source xml:lang="en">Used</source>
+        <target>Використано</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.sent.facts">
-        <source xml:lang="en">Facts</source>
-        <target>Факти</target>
+      <trans-unit id="modelRouterDecision.whereChatWas">
+        <source xml:lang="en">Where the chat was</source>
+        <target>Де був чат</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.sent.soFar">
-        <source xml:lang="en">So far</source>
-        <target>На даний момент</target>
+      <trans-unit id="modelRouterDecision.why.cannotUse">
+        <source xml:lang="en">The route this message matched can't be used, so the chat stayed on {0}.</source>
+        <target>Маршрут, з яким це повідомлення збіглося, не може бути використаний, тому чат залишився на {0}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.sent.soFarValue">
-        <source xml:lang="en">Turns: {0} · Last turn: {1} · Tool calls: {2}, failed: {3}</source>
-        <target>Повороти: {0} · Останній поворот: {1} · Виклики інструментів: {2}, не вдалося: {3}</target>
+      <trans-unit id="modelRouterDecision.why.continues">
+        <source xml:lang="en">This message continues the {0} work, so the chat stayed on that route.</source>
+        <target>Це повідомлення продовжує {0} роботу, тому чат залишився на цьому маршруті.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.turn.agent">
-        <source xml:lang="en">Agent:</source>
-        <target>Агент:</target>
+      <trans-unit id="modelRouterDecision.why.continues.other">
+        <source xml:lang="en">This message continues the {0} work, so the chat stayed on that route. On its own it fits {1} best, but a message that continues earlier work doesn't move.</source>
+        <target>Це повідомлення продовжує {0} роботу, тому чат залишився на цьому маршруті. Самостійно воно підходить {1} найкраще, але повідомлення, яке продовжує попередню роботу, не рухається.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.turn.route">
-        <source xml:lang="en">Route:</source>
-        <target>Маршрут:</target>
+      <trans-unit id="modelRouterDecision.why.matched">
+        <source xml:lang="en">Your message matched the {0} route.</source>
+        <target>Ваше повідомлення відповідає маршруту {0}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.turn.user">
-        <source xml:lang="en">User:</source>
-        <target>Користувач:</target>
+      <trans-unit id="modelRouterDecision.why.matched.quoted">
+        <source xml:lang="en">Your message matched the {0} route: "{1}"</source>
+        <target>Ваше повідомлення відповідало маршруту {0}: "{1}"</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.turns">
-        <source xml:lang="en">Earlier turns ({0})</source>
-        <target>Раніше ходи ({0})</target>
+      <trans-unit id="modelRouterDecision.why.movedUp">
+        <source xml:lang="en">This message continues the {0} work, but it clearly matches the {1} route, which runs on a costlier model, so the chat moved up to it.</source>
+        <target>Це повідомлення продовжує роботу {0}, але воно чітко відповідає маршруту {1}, який працює на дорожчій моделі, тому чат перейшов до нього.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.was">
-        <source xml:lang="en">The chat was here</source>
-        <target>Чат був тут</target>
+      <trans-unit id="modelRouterDecision.why.movedUp.unnamed">
+        <source xml:lang="en">This message clearly matches the {0} route, which runs on a costlier model than the chat was on, so the chat moved up to it.</source>
+        <target>Це повідомлення чітко відповідає маршруту {0}, який працює на дорожчій моделі, ніж та, на якій був чат, тому чат перейшов на нього.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.carriedOn">
-        <source xml:lang="en">Carries on with the {0} work.</source>
-        <target>Продовжує виконувати {0} роботу.</target>
+      <trans-unit id="modelRouterDecision.why.nearlyContinued">
+        <source xml:lang="en">{0} It may continue the {1} work, but the router was not sure enough of that ({2}) to go by it.</source>
+        <target>{0} Це може продовжити {1} роботу, але маршрутизатор не був достатньо впевнений у цьому ({2}), щоб слідувати за ним.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.fits">
-        <source xml:lang="en">New work that fits {0}.</source>
-        <target>Нова робота, яка підходить {0}.</target>
+      <trans-unit id="modelRouterDecision.why.newWork">
+        <source xml:lang="en">This message starts new work, and it matches the {0} route.</source>
+        <target>Це повідомлення починає нову роботу, і воно відповідає маршруту {0}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.freshPick">
-        <source xml:lang="en">{0} fit best.</source>
-        <target>{0} найкраще підходить.</target>
+      <trans-unit id="modelRouterDecision.why.newWork.quoted">
+        <source xml:lang="en">This message starts new work, and it matches the {0} route: "{1}"</source>
+        <target>Це повідомлення починає нову роботу, і воно відповідає маршруту {0}: "{1}"</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.noClearFit">
-        <source xml:lang="en">No route was a clear fit.</source>
-        <target>Жоден маршрут не підходив чітко.</target>
+      <trans-unit id="modelRouterDecision.why.noWinner.first">
+        <source xml:lang="en">No single route stood out for this message, so the router used the first route in your list, {0}.</source>
+        <target>Жоден з маршрутів не виділявся для цього повідомлення, тому маршрутизатор використав перший маршрут у вашому списку, {0}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.noClearFitClosest">
-        <source xml:lang="en">No route was a clear fit. {0} came closest.</source>
-        <target>Жоден маршрут не підходив чітко. {0} підійшов найближче.</target>
+      <trans-unit id="modelRouterDecision.why.noWinner.stayed">
+        <source xml:lang="en">No single route stood out for this message, so the chat stayed on {0}.</source>
+        <target>Жоден маршрут не виділявся для цього повідомлення, тому чат залишився на {0}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.noRouteWon">
-        <source xml:lang="en">No route stood out.</source>
-        <target>Жоден маршрут не виділявся.</target>
+      <trans-unit id="modelRouterDecision.why.returned">
+        <source xml:lang="en">This message continues earlier {0} work, so the chat went back to it.</source>
+        <target>Це повідомлення продовжує раніше {0} роботу, тому чат повернувся до неї.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.routeUnavailable">
-        <source xml:lang="en">The route it fit can't be used.</source>
-        <target>Маршрут, який підходить, не може бути використаний.</target>
+      <trans-unit id="modelRouterDecision.why.sameRoute">
+        <source xml:lang="en">This message starts new work, and it matches the route the chat is already on, {0}.</source>
+        <target>Це повідомлення починає нову роботу, і воно відповідає маршруту, на якому вже перебуває чат, {0}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.why.wentBack">
-        <source xml:lang="en">Carries on with earlier {0} work.</source>
-        <target>Продовжує раніше виконану {0} роботу.</target>
+      <trans-unit id="modelRouterDecision.why.tooLong">
+        <source xml:lang="en">This message fits the {0} route, but this chat is too long for {1}, so it stayed on {2} rather than compact the conversation.</source>
+        <target>Це повідомлення підходить для маршруту {0}, але цей чат занадто довгий для {1}, тому він залишився на {2}, а не стиснув розмову.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.tooLong.continues">
+        <source xml:lang="en">This message continues the {0} work, but this chat is too long for {1}, so it stayed on {2} rather than compact the conversation.</source>
+        <target>Це повідомлення продовжує {0} роботу, але цей чат занадто довгий для {1}, тому він залишився на {2}, а не стиснув розмову.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.tooLong.unnamed">
+        <source xml:lang="en">This chat is too long for the model of the route this message fits, so it stayed on {0} rather than compact the conversation.</source>
+        <target>Цей чат занадто довгий для моделі маршруту, до якого підходить це повідомлення, тому він залишився на {0}, а не стиснув розмову.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.unclear.first">
+        <source xml:lang="en">No route clearly matched this message, so the router used the first route in your list, {0}.</source>
+        <target>Жоден маршрут чітко не відповідав цьому повідомленню, тому маршрутизатор використав перший маршрут у вашому списку, {0}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.unclear.first.closest">
+        <source xml:lang="en">No route clearly matched this message, so the router used the first route in your list, {0}. {1} came closest.</source>
+        <target>Жоден маршрут чітко не відповідав цьому повідомленню, тому маршрутизатор використав перший маршрут у вашому списку, {0}. {1} підійшов найближче.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.unclear.stayed">
+        <source xml:lang="en">No route clearly matched this message, so the chat stayed on {0}.</source>
+        <target>Жоден маршрут чітко не відповідав цьому повідомленню, тому чат залишився на {0}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.why.unclear.stayed.closest">
+        <source xml:lang="en">No route clearly matched this message, so the chat stayed on {0}. {1} came closest.</source>
+        <target>Жоден маршрут чітко не відповідав цьому повідомленню, тому чат залишився на {0}. {1} підійшов найближче.</target>
       </trans-unit>
     </body>
   </file>
@@ -8860,6 +9284,14 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="copilotModelSource.unsupportedFormat">
         <source xml:lang="en">Copilot can't read model sources in the format {0}.</source>
         <target>Copilot не може читати джерела моделей у форматі {0}.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/copilot/copilotNextActionPrediction" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilot.answeredByAssistant">
+        <source xml:lang="en">Answered by your assistant: {0}</source>
+        <target>Відповів ваш асистент: {0}</target>
       </trans-unit>
     </body>
   </file>
@@ -8992,6 +9424,14 @@ Showing {1}-{2} of {3}.</source>
       <trans-unit id="copilotSlashCommand.sandboxPolicyUnavailable">
         <source xml:lang="en">The SDK did not return a sandbox policy.</source>
         <target>SDK не повернув політику пісочниці.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/platform/agentHost/node/copilot/copilotSdkChatError" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotStaticContextBlocked">
+        <source xml:lang="en">No response was returned because this model's context window cannot fit the system prompt and tool definitions. Turn off some MCP servers or tools, or choose a model with a larger context window.</source>
+        <target>Не було повернено жодної відповіді, оскільки контекстне вікно цієї моделі не може вмістити системний запит і визначення інструментів. Вимкніть деякі сервери або інструменти MCP, або виберіть модель з більшим контекстним вікном.</target>
       </trans-unit>
     </body>
   </file>
@@ -10459,6 +10899,24 @@ Showing {1}-{2} of {3}.</source>
   </file>
   <file original="src/vs/platform/agentHost/node/devContainerAgentHostService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="devContainerAgentHost.appleContainerSandboxUnsupported">
+        <source xml:lang="en">Sandboxing is not supported in Apple containers.
+</source>
+        <target>Пісочниця не підтримується в контейнерах Apple.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.appleContainerStartFailed">
+        <source xml:lang="en">Could not start Apple container's services (exit {0}): {1}</source>
+        <target>Не вдалося запустити служби контейнера Apple (вихід {0}): {1}</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.appleContainerStarting">
+        <source xml:lang="en">Starting Apple container's services...
+</source>
+        <target>Запуск служб контейнера Apple...</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.appleContainerUnavailable">
+        <source xml:lang="en">Apple container is not available.</source>
+        <target>Контейнер Apple недоступний.</target>
+      </trans-unit>
       <trans-unit id="devContainerAgentHost.commandFailed">
         <source xml:lang="en">Dev Container command failed (exit {0}): {1}
 stderr: {2}</source>
@@ -10484,6 +10942,23 @@ stderr: {2}</target>
       <trans-unit id="devContainerAgentHost.dockerInspectFailed">
         <source xml:lang="en">Docker inspect failed (exit {0}): {1}</source>
         <target>Docker inspect не вдався (вихід {0}): {1}</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.dockerNotRunning">
+        <source xml:lang="en">Docker returned an error. Make sure the Docker daemon is running.</source>
+        <target>Docker повернув помилку. Переконайтеся, що демон Docker працює.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.dockerPermissionDenied">
+        <source xml:lang="en">Current user does not have permission to run 'docker'. Try adding the user to the 'docker' group.</source>
+        <target>Поточний користувач не має дозволу на виконання 'docker'. Спробуйте додати користувача до групи 'docker'.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.dockerSshPermissionDenied">
+        <source xml:lang="en">Cannot connect to Docker daemon using 'ssh'. Make sure public/private keys are set up for connecting without keyboard interaction.</source>
+        <target>Не вдається підключитися до Docker daemon за допомогою 'ssh'. Переконайтеся, що публічні/приватні ключі налаштовані для підключення без взаємодії з клавіатурою.</target>
+      </trans-unit>
+      <trans-unit id="devContainerAgentHost.dockerStarting">
+        <source xml:lang="en">Starting Docker...
+</source>
+        <target>Запуск Docker...</target>
       </trans-unit>
       <trans-unit id="devContainerAgentHost.dockerUnavailable">
         <source xml:lang="en">Docker is not available.</source>
@@ -11156,6 +11631,62 @@ stderr: {2}</target>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/platform/agentHost/node/shared/handoffServerTools" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="handoff.activeTurnRequired">
+        <source xml:lang="en">Handing off with this tool requires an active turn.</source>
+        <target>Передача з цим інструментом вимагає активного повороту.</target>
+      </trans-unit>
+      <trans-unit id="handoff.chosen">
+        <source xml:lang="en">Handoff chosen</source>
+        <target>Передача обрана</target>
+      </trans-unit>
+      <trans-unit id="handoff.complete">
+        <source xml:lang="en">Offered handoffs</source>
+        <target>Пропоновані передачі</target>
+      </trans-unit>
+      <trans-unit id="handoff.declined">
+        <source xml:lang="en">No handoff chosen</source>
+        <target>Не вибрано передачу</target>
+      </trans-unit>
+      <trans-unit id="handoff.defaultAgent">
+        <source xml:lang="en">Agent</source>
+        <target>Агент</target>
+      </trans-unit>
+      <trans-unit id="handoff.invocation">
+        <source xml:lang="en">Offering handoffs</source>
+        <target>Пропонування передачі справ</target>
+      </trans-unit>
+      <trans-unit id="handoff.invocationOne">
+        <source xml:lang="en">Offering a handoff</source>
+        <target>Пропонуючи передачу справи</target>
+      </trans-unit>
+      <trans-unit id="handoff.message">
+        <source xml:lang="en">How do you want to continue?</source>
+        <target>Як ви хочете продовжити?</target>
+      </trans-unit>
+      <trans-unit id="handoff.name">
+        <source xml:lang="en">Hand Off</source>
+        <target>Передача</target>
+      </trans-unit>
+      <trans-unit id="handoff.notOffered">
+        <source xml:lang="en">Handoff not offered</source>
+        <target>Передача не запропонована</target>
+      </trans-unit>
+      <trans-unit id="handoff.optionLabelWithModel">
+        <source xml:lang="en">{0} (model: {1})</source>
+        <target>{0} (модель: {1})</target>
+      </trans-unit>
+      <trans-unit id="handoff.optionPrompt">
+        <source xml:lang="en">{0} ({1})</source>
+        <target>{0} ({1})</target>
+      </trans-unit>
+      <trans-unit id="handoff.title">
+        <source xml:lang="en">Hand Off</source>
+        <target>Передача</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/platform/agentHost/node/shared/orchestrationLimitGate" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="orchestrationLimit.allowMore">
@@ -11798,6 +12329,18 @@ To turn off agent orchestration limits for every session, set `{2}` to `off`.</s
         <source xml:lang="en">Prefix applied to the branch created for an isolated worktree.</source>
         <target>Префікс, застосований до гілки, створеної для ізольованого робочого дерева.</target>
       </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolderBranches">
+        <source xml:lang="en">Worktree Folder Branches</source>
+        <target>Тека робочого дерева Гілки</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolderBranchesDescription">
+        <source xml:lang="en">The branch the worktree of each other folder starts from, by folder; a folder not listed starts from its repository's default branch</source>
+        <target>Гілка, з якої починається worktree кожної іншої папки, за папкою; папка, що не зазначена, починається з гілки за замовчуванням її репозиторію.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sessionConfig.worktreeFolderBranchesItem">
+        <source xml:lang="en">Branch</source>
+        <target>Гілка</target>
+      </trans-unit>
       <trans-unit id="agentHost.sessionConfig.worktreeFolders">
         <source xml:lang="en">Worktree Folders</source>
         <target>Папки робочого дерева</target>
@@ -12121,18 +12664,6 @@ To turn off agent orchestration limits for every session, set `{2}` to `off`.</s
       <trans-unit id="wslAgentHostResponse">
         <source xml:lang="en">The agent host in '{0}' responded with HTTP {1}: {2}</source>
         <target>Агент-хост у '{0}' відповів з HTTP {1}: {2}</target>
-      </trans-unit>
-      <trans-unit id="wslServerLibrariesOutdated">
-        <source xml:lang="en">The VS Code server can't run in '{0}' because the distribution's system libraries are too old ({1} not found). Update the distribution's packages, upgrading to a newer release if needed, then connect again.</source>
-        <target>Сервер VS Code не може працювати в '{0}', оскільки системні бібліотеки дистрибутива занадто старі ({1} не знайдено). Оновіть пакети дистрибутива, оновивши до новішої версії, якщо це необхідно, а потім підключіться знову.</target>
-      </trans-unit>
-      <trans-unit id="wslServerLibraryMissing">
-        <source xml:lang="en">The VS Code server can't run in '{0}' because {1} is missing. Install the package that provides it in the distribution as root, then connect again.</source>
-        <target>Сервер VS Code не може працювати в '{0}', оскільки {1} відсутній. Встановіть пакет, який його надає, у дистрибуції як root, а потім підключіться знову.</target>
-      </trans-unit>
-      <trans-unit id="wslServerLibraryOutdated">
-        <source xml:lang="en">The VS Code server can't run in '{0}' because the distribution's {1} is too old ({2} not found). Update the distribution's packages, upgrading to a newer release if needed, then connect again.</source>
-        <target>Сервер VS Code не може працювати в '{0}', оскільки {1} дистрибуції занадто старий ({2} не знайдено). Оновіть пакети дистрибуції, оновивши до новішої версії, якщо це необхідно, а потім підключіться знову.</target>
       </trans-unit>
     </body>
   </file>
@@ -13526,8 +14057,8 @@ V8: {7}
         <target>Дозволити або заборонити розширення.</target>
       </trans-unit>
       <trans-unit id="extensions.allow.version.description">
-        <source xml:lang="en">Allow or disallow specific versions of the extension. To specifcy a platform specific version, use the format `platform@1.2.3`, e.g. `win32-x64@1.2.3`. Supported platforms are `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `linux-armhf`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64`</source>
-        <target>Дозволити або заборонити конкретні версії розширення. Щоб вказати платформо-специфічну версію, використовуйте формат `platform@1.2.3`, наприклад, `win32-x64@1.2.3`. Підтримувані платформи: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `linux-armhf`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64`.</target>
+        <source xml:lang="en">Allow or disallow specific versions of the extension. To specifcy a platform specific version, use the format `platform@1.2.3`, e.g. `win32-x64@1.2.3`. Supported platforms are `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64`</source>
+        <target>Дозволити або заборонити конкретні версії розширення. Щоб вказати версію, специфічну для платформи, використовуйте формат `platform@1.2.3`, наприклад, `win32-x64@1.2.3`. Підтримувані платформи: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64`.</target>
       </trans-unit>
       <trans-unit id="extensions.allowed">
         <source xml:lang="en">Specify a list of extensions that are allowed to use. This helps maintain a secure and consistent development environment by restricting the use of unauthorized extensions. For more information on how to configure this setting, please visit the [Configure Allowed Extensions](https://aka.ms/vscode/enterprise/extensions/allowed) section.</source>
@@ -14174,6 +14705,10 @@ V8: {7}
         <source xml:lang="en">VS Code GitHub authentication requires Git 2.31 or later. Update Git and retry.</source>
         <target>Аутентифікація GitHub у VS Code вимагає Git 2.31 або новішої версії. Оновіть Git і спробуйте ще раз.</target>
       </trans-unit>
+      <trans-unit id="gitNotFound">
+        <source xml:lang="en">Git not found. Install it or configure it using the 'git.path' setting.</source>
+        <target>Git не знайдено. Встановіть його або налаштуйте за допомогою параметра 'git.path'.</target>
+      </trans-unit>
       <trans-unit id="pluginsInvalidPinnedCommit">
         <source xml:lang="en">Pinned plugin commit '{0}' is not a full commit hash.</source>
         <target>Закріплений коміт плагіна '{0}' не є повним хешем коміту.</target>
@@ -14291,6 +14826,10 @@ A keybinding label</note>
       <trans-unit id="Mouse Wheel Scroll Sensitivity">
         <source xml:lang="en">A multiplier to be used on the `deltaX` and `deltaY` of mouse wheel scroll events.</source>
         <target>Множник, який буде використовуватися для `deltaX` та `deltaY` подій прокрутки колеса миші.</target>
+      </trans-unit>
+      <trans-unit id="auto collapse checked folders">
+        <source xml:lang="en">Controls whether folders in trees are automatically collapsed when all their sub-items have been checked. This setting applies to tree views that support checkboxes.</source>
+        <target>Контролює, чи папки в деревах автоматично згортатимуться, коли всі їх підпункти будуть відмічені. Цей параметр застосовується до деревоподібних представлень, які підтримують прапорці.</target>
       </trans-unit>
       <trans-unit id="defaultFindMatchTypeSettingKey">
         <source xml:lang="en">Controls the type of matching used when searching lists and trees in the workbench.</source>

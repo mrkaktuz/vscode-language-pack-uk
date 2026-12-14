@@ -2,6 +2,10 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file original="src/vs/workbench/contrib/chat/browser/accessibility/chatAccessibilityProvider" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="assistantSteerRequestAria">
+        <source xml:lang="en">Steered by your assistant: {0}</source>
+        <target>Керовано вашим асистентом: {0}</target>
+      </trans-unit>
       <trans-unit id="chat">
         <source xml:lang="en">Chat</source>
         <target>Чат</target>
@@ -53,6 +57,10 @@
       <trans-unit id="singleTableHint">
         <source xml:lang="en">1 table </source>
         <target>1 таблиця</target>
+      </trans-unit>
+      <trans-unit id="suggestedRequestAria">
+        <source xml:lang="en">Suggested draft, not sent: {0}</source>
+        <target>Запропонований проект, не надіслано: {0}</target>
       </trans-unit>
       <trans-unit id="terminalInputWithExecutionTarget">
         <source xml:lang="en">{0} ({1})</source>
@@ -659,8 +667,8 @@
         <target>Використовуйте Tab, щоб дістатися до Дізнатися більше або Встановити в повідомленні сертифіката, і Enter або Space, щоб активувати його. Для віддаленого хоста без Встановити запустіть Sandbox: Керувати довіреними CA у вікні локального робочого столу на цьому комп'ютері.</target>
       </trans-unit>
       <trans-unit id="chat.sandboxCertificateMissing">
-        <source xml:lang="en">If the agent host reports a missing sandbox certificate that it can install, an informational notice appears above the focused chat input. Installation is optional and chatting is not blocked. Dependency warnings take priority over this notice. Use Tab to reach Dismiss notification and Enter or Space to hide certificate notices for that host runtime in this window.</source>
-        <target>Якщо хост агента повідомляє про відсутній сертифікат пісочниці, який він може встановити, над полем введення чату з'являється інформаційне повідомлення. Встановлення є необов'язковим, і чат не заблоковано. Попередження про залежності мають пріоритет над цим повідомленням. Використовуйте Tab, щоб дістатися до "Приховати сповіщення", і Enter або Space, щоб приховати повідомлення про сертифікати для цього хосту під час виконання в цьому вікні.</target>
+        <source xml:lang="en">The optional sandbox certificate notice appears in the first eligible chat transcript for each host in this window. Use Tab to reach Dismiss notification to hide it temporarily or Don't Show Again to hide it for this host in your profile. Press Enter or Space to activate the button.</source>
+        <target>Повідомлення про необов'язковий сертифікат пісочниці з'являється в першому допустимому чаті для кожного хоста в цьому вікні. Використовуйте Tab, щоб дістатися до "Приховати сповіщення" для тимчасового приховування або "Не показувати знову", щоб приховати його для цього хоста у вашому профілі. Натисніть Enter або Space, щоб активувати кнопку.</target>
       </trans-unit>
       <trans-unit id="chat.sandboxCertificateRefresh">
         <source xml:lang="en">In a remote certificate notice, use Tab to reach Refresh and Enter or Space to check the certificate again.</source>
@@ -723,8 +731,8 @@
         <target>Коли пігулки статусу сесії показують лише іконки, їх доступні назви все ще ідентифікують їх. Використовуйте клавіші зі стрілками, щоб дістатися до кожної пігулки, включаючи ті, що прокручені з поля зору.</target>
       </trans-unit>
       <trans-unit id="chat.sessionWorkingSet">
-        <source xml:lang="en">The working set above the input lists changes across the whole session instead of showing a Changes pill. Use Tab or Shift+Tab to reach its heading and press Enter or Space to expand or collapse it. {0} Use Tab to reach the file list, Up and Down Arrow to choose a file, and Enter to open it in a regular editor at its first edit. Each file announces its path and added and removed line counts.</source>
-        <target>Робочий набір над списками введення змінюється протягом усієї сесії, замість того щоб показувати пігулку Змін. Використовуйте Tab або Shift+Tab, щоб дістатися до його заголовка, і натисніть Enter або Space, щоб розгорнути або згорнути його. {0} Використовуйте Tab, щоб дістатися до списку файлів, стрілки Вгору та Вниз, щоб вибрати файл, і Enter, щоб відкрити його в звичайному редакторі на першому редагуванні. Кожен файл оголошує свій шлях та кількість доданих і видалених рядків.</target>
+        <source xml:lang="en">The working set above the input lists changes across the whole session instead of showing a Changes pill. Use Tab or Shift+Tab to reach its heading and press Enter or Space to expand or collapse it. {0} Use Tab to reach the file list, Up and Down Arrow to choose a file, and Enter to open it in a regular editor at its first edit, or in a diff editor when the {1} setting is enabled. Each file announces its path and added and removed line counts.</source>
+        <target>Робочий набір над списками введення змінюється протягом усієї сесії, замість того щоб показувати пігулку Змін. Використовуйте Tab або Shift+Tab, щоб дістатися до його заголовка, і натисніть Enter або Space, щоб розгорнути або згорнути його. {0} Використовуйте Tab, щоб дістатися до списку файлів, стрілки вгору та вниз, щоб вибрати файл, і Enter, щоб відкрити його в звичайному редакторі на першому редагуванні або в редакторі порівняння, коли увімкнено налаштування {1}. Кожен файл оголошує свій шлях і кількість доданих та видалених рядків.</target>
       </trans-unit>
       <trans-unit id="chat.sessionWorkingSet.contextMenu">
         <source xml:lang="en">Open the working set heading's or a file's context menu with Shift+F10 or the Context Menu key. Keep and Undo toggles review controls; Show Pill replaces the working set with the Changes pill. Use Show Working Set in that pill's context menu to restore the file list.</source>
@@ -777,6 +785,14 @@
       <trans-unit id="chat.subagentPills">
         <source xml:lang="en">Subagents appear as pills in the response, completion notifications, and read-agent and write-to-agent messages. Use Tab to focus a subagent pill, then Enter or Space to open its chat to the side. If the subagent has no separate chat, Enter or Space expands or collapses its inline details instead. The pill announces its running state, model settings, and any pending confirmations. File and markdown links in its activity row can be focused with Tab and opened independently with Enter.</source>
         <target>Субагенти з'являються у вигляді пігулок у відповіді, сповіщеннях про завершення, а також у повідомленнях для читача та запису до агента. Використовуйте Tab, щоб сфокусуватися на пігулці субагента, а потім Enter або Space, щоб відкрити його чат збоку. Якщо у субагента немає окремого чату, Enter або Space розгортає або згортатиме його деталі в рядку. Пігулка оголошує свій стан роботи, налаштування моделі та будь-які очікуючі підтвердження. Файлові та markdown посилання в його рядку активності можна сфокусувати за допомогою Tab і відкрити незалежно за допомогою Enter.</target>
+      </trans-unit>
+      <trans-unit id="chat.suggestNextMessageHelp">
+        <source xml:lang="en">In a Copilot chat with {0} enabled, Suggest Next Message{1} asks for a suggestion: a reply when the chat is idle, a steer while it runs, or a redraft of what you typed. It also works in a question's answer box and in a plan review's feedback box. When there is nothing to suggest, you hear No suggestion right now.</source>
+        <target>У чаті Copilot з {0} увімкненим, Suggest Next Message{1} запитує про пропозицію: відповідь, коли чат неактивний, підказку під час його роботи або переробку того, що ви ввели. Це також працює в полі відповіді на запитання та в полі зворотного зв'язку під час перегляду плану. Коли немає нічого для пропозиції, ви чуєте "Зараз немає пропозицій".</target>
+      </trans-unit>
+      <trans-unit id="chat.suggestedRequestHelp">
+        <source xml:lang="en">When a suggested draft is available and the input is empty, Edit Suggested Draft{0} moves it into the input, and Discard Suggested Draft{1} dismisses it. A draft is not sent until you send it.</source>
+        <target>Коли запропонований чернетка доступна, а поле вводу порожнє, Edit Suggested Draft{0} переміщує її в поле вводу, а Discard Suggested Draft{1} відхиляє її. Чернетка не надсилається, поки ви її не надішлете.</target>
       </trans-unit>
       <trans-unit id="chat.systemNotificationDisclosure">
         <source xml:lang="en">Some session status messages have additional details. Use Tab to focus the status message and press Enter or Space to show or hide its details.</source>
@@ -1633,6 +1649,10 @@ User: {2}</source>
         <source xml:lang="en">Copy</source>
         <target>Копіювати</target>
       </trans-unit>
+      <trans-unit id="interactive.share.label">
+        <source xml:lang="en">Share</source>
+        <target>Поділитися</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/workbench/contrib/chat/browser/actions/chatDeveloperActions" source-language="en" datatype="plaintext" target-language="uk">
@@ -2273,6 +2293,10 @@ User: {2}</source>
         <source xml:lang="en">owner/repo, Git URL, or local repository URI</source>
         <target>власник/репозиторій, Git URL або URI локального репозиторію</target>
       </trans-unit>
+      <trans-unit id="pluginMarketplacesUnavailable">
+        <source xml:lang="en">Plugin marketplaces aren't available for this session's agent.</source>
+        <target>Маркетплейси плагінів недоступні для агента цієї сесії.</target>
+      </trans-unit>
       <trans-unit id="pluginSourcePlaceholder">
         <source xml:lang="en">owner/repo, git URL, or local folder path</source>
         <target>owner/repo, git URL або шлях до локальної папки</target>
@@ -2321,7 +2345,23 @@ User: {2}</source>
         <source xml:lang="en">This conversation does not support side chats.</source>
         <target>Ця розмова не підтримує бічні чати.</target>
       </trans-unit>
+      <trans-unit id="chat.discardSuggestedRequest">
+        <source xml:lang="en">Discard</source>
+        <target>Видалити</target>
+      </trans-unit>
+      <trans-unit id="chat.discardSuggestedRequestWithReason">
+        <source xml:lang="en">Discard With Reason...</source>
+        <target>Видалити з причини...</target>
+      </trans-unit>
+      <trans-unit id="chat.dismissSuggestedRequest">
+        <source xml:lang="en">Discard Suggested Draft</source>
+        <target>Видалити запропонований чернетку</target>
+      </trans-unit>
       <trans-unit id="chat.editPendingRequest">
+        <source xml:lang="en">Edit</source>
+        <target>Редагувати</target>
+      </trans-unit>
+      <trans-unit id="chat.editSuggestedRequest">
         <source xml:lang="en">Edit</source>
         <target>Редагувати</target>
       </trans-unit>
@@ -2334,6 +2374,10 @@ User: {2}</source>
         <target>Ставте це повідомлення в чергу для відправки після завершення поточного запиту.</target>
       </trans-unit>
       <trans-unit id="chat.queueSubmenu">
+        <source xml:lang="en">Queue</source>
+        <target>Черга</target>
+      </trans-unit>
+      <trans-unit id="chat.queueSuggestedRequest">
         <source xml:lang="en">Queue</source>
         <target>Черга</target>
       </trans-unit>
@@ -2356,6 +2400,34 @@ User: {2}</source>
       <trans-unit id="chat.steerWithMessage.tooltip">
         <source xml:lang="en">Send this message at the next opportunity, signaling the current request to yield</source>
         <target>Надішліть це повідомлення при наступній можливості, сигналізуючи про поточний запит на виконання.</target>
+      </trans-unit>
+      <trans-unit id="chat.steerWithSuggestedRequest">
+        <source xml:lang="en">Steer Now</source>
+        <target>Керуй зараз</target>
+      </trans-unit>
+      <trans-unit id="chat.takeSuggestedRequestIntoInput">
+        <source xml:lang="en">Edit Suggested Draft</source>
+        <target>Редагувати запропонований проект</target>
+      </trans-unit>
+      <trans-unit id="draftHandled">
+        <source xml:lang="en">Already handled</source>
+        <target>Вже оброблено</target>
+      </trans-unit>
+      <trans-unit id="draftNotNow">
+        <source xml:lang="en">Not now</source>
+        <target>Не зараз</target>
+      </trans-unit>
+      <trans-unit id="draftPushy">
+        <source xml:lang="en">Too pushy</source>
+        <target>Занадто наполегливий</target>
+      </trans-unit>
+      <trans-unit id="draftWrong">
+        <source xml:lang="en">Wrong</source>
+        <target>Неправильно</target>
+      </trans-unit>
+      <trans-unit id="suggestedRequestDiscardReason">
+        <source xml:lang="en">Why discard this suggestion?</source>
+        <target>Чому відкидати цю пропозицію?</target>
       </trans-unit>
     </body>
   </file>
@@ -3033,6 +3105,10 @@ User: {2}</source>
         <source xml:lang="en">Open README</source>
         <target>Відкрити README</target>
       </trans-unit>
+      <trans-unit id="pluginInstallFailed">
+        <source xml:lang="en">Unable to install plugin: {0}</source>
+        <target>Неможливо встановити плагін: {0}</target>
+      </trans-unit>
       <trans-unit id="pluginManagedByOrganizationMessage">
         <source xml:lang="en">This plugin is managed by your organization.</source>
         <target>Цей плагін керується вашою організацією.</target>
@@ -3121,6 +3197,42 @@ User: {2}</source>
         <source xml:lang="en">Update Plugins</source>
         <target>Оновити плагіни</target>
       </trans-unit>
+      <trans-unit id="agentPlugins.copilotChatRequired">
+        <source xml:lang="en">Select a Copilot CLI chat to check for Copilot plugin updates.</source>
+        <target>Виберіть чат Copilot CLI, щоб перевірити оновлення плагіна Copilot.</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotPluginError">
+        <source xml:lang="en">{0}: {1}</source>
+        <target>{0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotPluginWarning">
+        <source xml:lang="en">{0}: {1}</source>
+        <target>{0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotPluginsUpToDate">
+        <source xml:lang="en">Copilot plugins are up to date.</source>
+        <target>Плагіни Copilot оновлені.</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotPluginsUpdated">
+        <source xml:lang="en">Updated Copilot plugins: {0}</source>
+        <target>Оновлені плагіни Copilot: {0}</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotUpdateComplete">
+        <source xml:lang="en">Copilot plugin update complete.</source>
+        <target>Оновлення плагіна Copilot завершено.</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotUpdateInBackground">
+        <source xml:lang="en">Copilot is still updating plugins in the background. VS Code will report the result when it finishes.</source>
+        <target>Copilot все ще оновлює плагіни у фоновому режимі. VS Code повідомить про результат, коли завершить.</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotUpdateWarnings">
+        <source xml:lang="en">Copilot plugin update warnings: {0}</source>
+        <target>Попередження про оновлення плагіна Copilot: {0}</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.copilotUpdatesFailed">
+        <source xml:lang="en">Failed to update Copilot plugins: {0}</source>
+        <target>Не вдалося оновити плагіни Copilot: {0}</target>
+      </trans-unit>
       <trans-unit id="agentPlugins.forceUpdate">
         <source xml:lang="en">Update Plugins (Force)</source>
         <target>Оновити плагіни (примусово)</target>
@@ -3132,6 +3244,10 @@ User: {2}</source>
       <trans-unit id="agentPlugins.updateFailed">
         <source xml:lang="en">Failed to update plugins: {0}</source>
         <target>Не вдалося оновити плагіни: {0}</target>
+      </trans-unit>
+      <trans-unit id="agentPlugins.updatingCopilotPlugins">
+        <source xml:lang="en">Updating Copilot plugins...</source>
+        <target>Оновлення плагінів Copilot...</target>
       </trans-unit>
       <trans-unit id="chat.category">
         <source xml:lang="en">Chat</source>
@@ -3609,6 +3725,10 @@ User: {2}</source>
   </file>
   <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostClientCustomizationsService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="agentHostClientMcpServer.unavailable">
+        <source xml:lang="en">The MCP server '{0}' is no longer configured.</source>
+        <target>Сервер MCP '{0}' більше не налаштований.</target>
+      </trans-unit>
       <trans-unit id="agentHostClientPlugin.unavailable">
         <source xml:lang="en">The plugin is no longer installed.</source>
         <target>Плагін більше не встановлений.</target>
@@ -3633,6 +3753,10 @@ User: {2}</source>
         <source xml:lang="en">The selected agent can't remove this installation.</source>
         <target>Вибраний агент не може видалити цю установку.</target>
       </trans-unit>
+      <trans-unit id="agentHost.marketplaceAutoUpdate.unsupported">
+        <source xml:lang="en">The selected agent does not support marketplace auto-update.</source>
+        <target>Вибраний агент не підтримує автоматичне оновлення на ринку.</target>
+      </trans-unit>
       <trans-unit id="agentHost.marketplaceQuery.unknown">
         <source xml:lang="en">The marketplace '{0}' is not configured.</source>
         <target>Ринок '{0}' не налаштовано.</target>
@@ -3644,6 +3768,14 @@ User: {2}</source>
       <trans-unit id="agentHost.mcpInstall.unknownTarget">
         <source xml:lang="en">The selected agent cannot add MCP servers to this destination.</source>
         <target>Вибраний агент не може додати сервери MCP до цього призначення.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.mcpServer.clientUnavailable">
+        <source xml:lang="en">The MCP server '{0}' isn't available in this window, which decides whether it is enabled globally.</source>
+        <target>Сервер MCP '{0}' недоступний у цьому вікні, яке визначає, чи він увімкнений глобально.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.mcpServer.globalInheritance">
+        <source xml:lang="en">Global enablement must be enabled or disabled.</source>
+        <target>Глобальне надання можливостей має бути увімкнене або вимкнене.</target>
       </trans-unit>
       <trans-unit id="agentHost.mcpServer.noWorkspace">
         <source xml:lang="en">This session has no workspace folder to enable or disable the MCP server for.</source>
@@ -3904,6 +4036,10 @@ Size: {3} bytes</source>
         <source xml:lang="en">The selected agent does not support adding marketplaces.</source>
         <target>Вибраний агент не підтримує додавання ринків.</target>
       </trans-unit>
+      <trans-unit id="agentHost.marketplaceManagement.autoUpdateUnavailable">
+        <source xml:lang="en">The selected agent does not support marketplace auto-update.</source>
+        <target>Вибраний агент не підтримує автоматичне оновлення ринку.</target>
+      </trans-unit>
       <trans-unit id="agentHost.marketplaceManagement.browseUnavailable">
         <source xml:lang="en">The selected agent does not support browsing marketplaces.</source>
         <target>Вибраний агент не підтримує перегляд ринків.</target>
@@ -3919,6 +4055,15 @@ Size: {3} bytes</source>
       <trans-unit id="agentHost.marketplaceManagement.removeUnavailable">
         <source xml:lang="en">The selected agent does not support removing marketplaces.</source>
         <target>Вибраний агент не підтримує видалення ринків.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.marketplaceManagement.signIn">
+        <source xml:lang="en">&amp;&amp;Sign In</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Увійти</target>
+      </trans-unit>
+      <trans-unit id="agentHost.marketplaceManagement.signInRequired">
+        <source xml:lang="en">Sign in again to add the marketplace '{0}'?</source>
+        <target>Увійдіть знову, щоб додати маркетплейс '{0}'?</target>
       </trans-unit>
       <trans-unit id="agentHost.mcpConfiguration.addUnavailable">
         <source xml:lang="en">The selected agent does not support global MCP configuration.</source>
@@ -3939,6 +4084,22 @@ Size: {3} bytes</source>
       <trans-unit id="agentHost.pluginUninstall.unavailable">
         <source xml:lang="en">The selected agent does not support uninstalling plugins.</source>
         <target>Вибраний агент не підтримує видалення плагінів.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pluginUpdates.checkUnavailable">
+        <source xml:lang="en">The selected agent does not support checking for plugin updates.</source>
+        <target>Вибраний агент не підтримує перевірку оновлень плагінів.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pluginUpdates.refreshFailed">
+        <source xml:lang="en">The marketplace could not be refreshed.</source>
+        <target>Ринок не вдалося оновити.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pluginUpdates.refreshMissing">
+        <source xml:lang="en">The marketplace refresh result is unavailable.</source>
+        <target>Результат оновлення ринку недоступний.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.pluginUpdates.updateUnavailable">
+        <source xml:lang="en">The selected agent does not support updating plugins.</source>
+        <target>Вибраний агент не підтримує оновлення плагінів.</target>
       </trans-unit>
     </body>
   </file>
@@ -4474,6 +4635,10 @@ Size: {3} bytes</source>
   </file>
   <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpServerSupportScope" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="mcpCompatibilityBlockedByPolicy">
+        <source xml:lang="en">This server is blocked by your organization's MCP server policy.</source>
+        <target>Цей сервер заблоковано політикою MCP сервера вашої організації.</target>
+      </trans-unit>
       <trans-unit id="mcpCompatibilityCopilotHomeNotForwarded">
         <source xml:lang="en">Servers from the GitHub Copilot CLI configuration are only used by Copilot CLI sessions on the machine that owns the configuration, so their settings and credentials are not shared with other agents or remote hosts.
 To use this server in this session, add it to an MCP configuration for this agent or host.</source>
@@ -4683,6 +4848,42 @@ To migrate this server, remove the cwd property.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPrediction" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="nap.draft.external">
+        <source xml:lang="en">Relays someone else's instruction: check it before sending</source>
+        <target>Передає інструкцію когось іншого: перевірте її перед відправкою.</target>
+      </trans-unit>
+      <trans-unit id="nap.draft.label">
+        <source xml:lang="en">Suggested</source>
+        <target>Запропоновано</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPredictionActions" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="nextActionPrediction.category">
+        <source xml:lang="en">Next Action Prediction</source>
+        <target>Наступне передбачення дії</target>
+      </trans-unit>
+      <trans-unit id="nextActionPrediction.noSuggestion">
+        <source xml:lang="en">No suggestion right now</source>
+        <target>Немає пропозицій наразі</target>
+      </trans-unit>
+      <trans-unit id="nextActionPrediction.openSettings">
+        <source xml:lang="en">Open Settings</source>
+        <target>Відкрити Налаштування</target>
+      </trans-unit>
+      <trans-unit id="nextActionPrediction.suggest">
+        <source xml:lang="en">Suggest Next Message</source>
+        <target>Пропозиція наступного повідомлення</target>
+      </trans-unit>
+      <trans-unit id="nextActionPrediction.suggesting">
+        <source xml:lang="en">Asking for a suggestion...</source>
+        <target>Запитуючи про пропозицію...</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPermissionUiContribution" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentHost.permission.allow">
@@ -4838,8 +5039,8 @@ To migrate this server, remove the cwd property.</source>
         <target>Ваші моделі "принеси свій власний ключ" (BYOK) недоступні в цій віддаленій сесії Copilot.</target>
       </trans-unit>
       <trans-unit id="agentHost.remoteByok.unreachableDescription">
-        <source xml:lang="en">This agent host only uses models it can call directly, such as models with public HTTPS endpoints. Use a GitHub Copilot model for this session, or switch to the local agent harness to use your own models.</source>
-        <target>Цей агент-хост використовує лише моделі, які може викликати безпосередньо, такі як моделі з публічними HTTPS-інтерфейсами. Використовуйте модель GitHub Copilot для цієї сесії або переключіться на локальний агентський каркас, щоб використовувати свої власні моделі.</target>
+        <source xml:lang="en">This agent host only uses models it can call directly, not models with settings it can't apply, such as model options or request headers that may carry credentials. Use a GitHub Copilot model for this session, or switch to the local agent harness to use your own models.</source>
+        <target>Цей агент-хост використовує лише моделі, які може викликати безпосередньо, а не моделі з налаштуваннями, які не може застосувати, такі як параметри моделі або заголовки запитів, які можуть містити облікові дані. Використовуйте модель GitHub Copilot для цієї сесії або переключіться на локальний агентський каркас, щоб використовувати свої власні моделі.</target>
       </trans-unit>
     </body>
   </file>
@@ -5166,6 +5367,10 @@ To migrate this server, remove the cwd property.</source>
         <source xml:lang="en">Install the sandbox certificate authority (CA) on the remote agent host so developer tools can connect securely through a proxy that adds credentials to outgoing requests without exposing them to agent tools. On the host, run `{0}`, then `{1}`. {2}.</source>
         <note>{0} and {1} are CLI commands. {2} is a Markdown link labeled "Learn more".</note>
         <target>Встановіть сертифікат авторитету (CA) пісочниці на віддаленому хості агента, щоб інструменти розробника могли підключатися безпечно через проксі, який додає облікові дані до вихідних запитів, не розкриваючи їх інструментам агента. На хості виконайте `{0}`, потім `{1}`. {2}.</target>
+      </trans-unit>
+      <trans-unit id="agentHost.sandboxCertificateMute">
+        <source xml:lang="en">Don't Show Again</source>
+        <target>Не показувати знову</target>
       </trans-unit>
       <trans-unit id="agentHost.sandboxCertificateRefreshErrorDetail">
         <source xml:lang="en">The remote agent host could not check certificate status. Select Refresh to try again.</source>
@@ -7077,6 +7282,18 @@ To migrate this server, remove the cwd property.</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/sandboxDesktopPill" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="sandboxDesktopPill.label">
+        <source xml:lang="en">Desktop</source>
+        <target>Стіл</target>
+      </trans-unit>
+      <trans-unit id="sandboxDesktopPill.open">
+        <source xml:lang="en">Open Sandbox Desktop</source>
+        <target>Відкрити Sandbox Desktop</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentFeedback.many">
@@ -7179,17 +7396,21 @@ To migrate this server, remove the cwd property.</source>
         <source xml:lang="en">Started model comparison.</source>
         <target>Розпочато порівняння моделей.</target>
       </trans-unit>
-      <trans-unit id="agentHost.modelRouterDecision.add">
-        <source xml:lang="en">Add as Example...</source>
-        <target>Додати як приклад...</target>
-      </trans-unit>
-      <trans-unit id="agentHost.modelRouterDecision.add.tooltip">
-        <source xml:lang="en">Add this message to the wording of a route you pick, as an example of what belongs there. The router opens for you to change and save it.</source>
-        <target>Додайте це повідомлення до формулювання маршруту, який ви обираєте, як приклад того, що там має бути. Маршрутизатор відкривається, щоб ви могли змінити його та зберегти.</target>
-      </trans-unit>
       <trans-unit id="agentHost.modelRouterDecision.edit">
-        <source xml:lang="en">Edit Router</source>
-        <target>Редагувати маршрутизатор</target>
+        <source xml:lang="en">Edit Manually</source>
+        <target>Редагувати вручну</target>
+      </trans-unit>
+      <trans-unit id="agentHost.modelRouterDecision.edit.tooltip">
+        <source xml:lang="en">Edit Manually: open this router to change it yourself</source>
+        <target>Редагувати вручну: відкрийте цей маршрутизатор, щоб змінити його самостійно</target>
+      </trans-unit>
+      <trans-unit id="agentHost.modelRouterDecision.tune">
+        <source xml:lang="en">Tune with AI</source>
+        <target>Налаштувати з AI</target>
+      </trans-unit>
+      <trans-unit id="agentHost.modelRouterDecision.tune.tooltip">
+        <source xml:lang="en">Tune with AI: open a new chat with the model router skill about this decision. Nothing is sent until you send it.</source>
+        <target>Налаштуйте з AI: відкрийте новий чат зі скілом маршрутизатора моделі щодо цього рішення. Нічого не надсилається, поки ви це не надішлете.</target>
       </trans-unit>
       <trans-unit id="agentHost.otherClientTool.running">
         <source xml:lang="en">Running {0} on another client...</source>
@@ -7332,8 +7553,8 @@ To migrate this server, remove the cwd property.</source>
         <target>В процесі</target>
       </trans-unit>
       <trans-unit id="agentSessionNeedsInput">
-        <source xml:lang="en">Needs Attention</source>
-        <target>Потребує уваги</target>
+        <source xml:lang="en">Needs input</source>
+        <target>Потрібен вхід</target>
       </trans-unit>
       <trans-unit id="tooltip.archived">
         <source xml:lang="en">Archived</source>
@@ -7688,8 +7909,8 @@ To migrate this server, remove the cwd property.</source>
         <target>В процесі</target>
       </trans-unit>
       <trans-unit id="agentSessionStatus.needsInput">
-        <source xml:lang="en">Attention Needed</source>
-        <target>Увага потрібна</target>
+        <source xml:lang="en">Needs Input</source>
+        <target>Потрібен ввід</target>
       </trans-unit>
       <trans-unit id="agentSessions.filter.allWorktrees">
         <source xml:lang="en">All Worktrees</source>
@@ -7763,6 +7984,10 @@ To migrate this server, remove the cwd property.</source>
   </file>
   <file original="src/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="agentSessionAttentionAria">
+        <source xml:lang="en">{0}, suggested action: {1}</source>
+        <target>{0}, запропонована дія: {1}</target>
+      </trans-unit>
       <trans-unit id="agentSessionChatItemAriaLabel">
         <source xml:lang="en">{0}, chat in session {1} ({2})</source>
         <target>{0}, чат у сесії {1} ({2})</target>
@@ -7788,8 +8013,8 @@ To migrate this server, remove the cwd property.</source>
         <target>{0} сесія {1} ({2}), створена {3}</target>
       </trans-unit>
       <trans-unit id="agentSessionNeedsInput">
-        <source xml:lang="en">Needs Attention</source>
-        <target>Потребує уваги</target>
+        <source xml:lang="en">Needs input</source>
+        <target>Потрібен вхід</target>
       </trans-unit>
       <trans-unit id="agentSessionParentItemAriaLabel">
         <source xml:lang="en">{0} session {1}, {2} peer chats ({3}), created {4}</source>
@@ -7884,8 +8109,8 @@ To migrate this server, remove the cwd property.</source>
         <target>Працює...</target>
       </trans-unit>
       <trans-unit id="chat.session.status.needsInput">
-        <source xml:lang="en">Attention needed</source>
-        <target>Увага потрібна</target>
+        <source xml:lang="en">Needs input</source>
+        <target>Потрібен ввід</target>
       </trans-unit>
       <trans-unit id="date.fromNow.days.multiple">
         <source xml:lang="en">2 days</source>
@@ -8128,12 +8353,8 @@ To migrate this server, remove the cwd property.</source>
         <target>Вихід з проекції сеансу агента (Втеча)</target>
       </trans-unit>
       <trans-unit id="needsInputSessionsTooltip">
-        <source xml:lang="en">{0} sessions need attention</source>
-        <target>{0} сесій потребують уваги</target>
-      </trans-unit>
-      <trans-unit id="needsInputSessionsTooltip1">
-        <source xml:lang="en">{0} session needs attention</source>
-        <target>{0} сесія потребує уваги</target>
+        <source xml:lang="en">{0} sessions need input</source>
+        <target>{0} сесій потребують введення</target>
       </trans-unit>
       <trans-unit id="openQuickAccess">
         <source xml:lang="en">Open Quick Access</source>
@@ -8630,6 +8851,10 @@ Changing this setting requires restarting VS Code. It does not switch your activ
         <source xml:lang="en">1 alternative customization</source>
         <target>1 альтернатива налаштування</target>
       </trans-unit>
+      <trans-unit id="customizationDiscovery.alternatives">
+        <source xml:lang="en">{0} alternative customizations</source>
+        <target>{0} альтернативні налаштування</target>
+      </trans-unit>
       <trans-unit id="customizationDiscovery.available">
         <source xml:lang="en">Available</source>
         <target>Доступний</target>
@@ -8673,6 +8898,10 @@ Changing this setting requires restarting VS Code. It does not switch your activ
       <trans-unit id="customizationDiscovery.collapsedAlternativeAriaLabel">
         <source xml:lang="en">1 alternative customization, collapsed</source>
         <target>1 альтернатива налаштування, згорнуто</target>
+      </trans-unit>
+      <trans-unit id="customizationDiscovery.collapsedAlternativesAriaLabel">
+        <source xml:lang="en">{0} alternative customizations, collapsed</source>
+        <target>{0} альтернативних налаштувань, згорнуто</target>
       </trans-unit>
       <trans-unit id="customizationDiscovery.connectorCancel">
         <source xml:lang="en">Cancel</source>
@@ -8826,6 +9055,10 @@ Changing this setting requires restarting VS Code. It does not switch your activ
       <trans-unit id="customizationDiscovery.hideAlternativeAriaLabel">
         <source xml:lang="en">Hide 1 alternative customization</source>
         <target>Сховати 1 альтернативне налаштування</target>
+      </trans-unit>
+      <trans-unit id="customizationDiscovery.hideAlternativesAriaLabel">
+        <source xml:lang="en">Hide {0} alternative customizations</source>
+        <target>Сховати {0} альтернативні налаштування</target>
       </trans-unit>
       <trans-unit id="customizationDiscovery.hook">
         <source xml:lang="en">Hook</source>
@@ -9062,6 +9295,10 @@ Changing this setting requires restarting VS Code. It does not switch your activ
       <trans-unit id="customizationDiscovery.showAlternativeAriaLabel">
         <source xml:lang="en">Show 1 alternative customization</source>
         <target>Показати 1 альтернативне налаштування</target>
+      </trans-unit>
+      <trans-unit id="customizationDiscovery.showAlternativesAriaLabel">
+        <source xml:lang="en">Show {0} alternative customizations</source>
+        <target>Показати {0} альтернативних налаштувань</target>
       </trans-unit>
       <trans-unit id="customizationDiscovery.skill">
         <source xml:lang="en">Skill</source>
@@ -11885,6 +12122,26 @@ Destination files created or changed by the agent are not removed.</source>
         <source xml:lang="en">Change enablement only for this workspace. The current activation is preserved.</source>
         <target>Зміна активації лише для цього робочого простору. Поточна активація зберігається.</target>
       </trans-unit>
+      <trans-unit id="pluginInstallBlockedByOrganization">
+        <source xml:lang="en">Your organization doesn't allow installing this plugin.</source>
+        <target>Ваша організація не дозволяє встановлювати цей плагін.</target>
+      </trans-unit>
+      <trans-unit id="pluginInstallUnavailable">
+        <source xml:lang="en">Plugins can't be installed in this session.</source>
+        <target>Плагіни не можуть бути встановлені в цій сесії.</target>
+      </trans-unit>
+      <trans-unit id="pluginRecommendedByOrganization">
+        <source xml:lang="en">Recommended by your organization</source>
+        <target>Рекомендовано вашою організацією</target>
+      </trans-unit>
+      <trans-unit id="pluginRecommendedByOrganizationWithReason">
+        <source xml:lang="en">Recommended by your organization: {0}</source>
+        <target>Рекомендовано вашою організацією: {0}</target>
+      </trans-unit>
+      <trans-unit id="pluginRecommendedForWorkspace">
+        <source xml:lang="en">Recommended for this workspace</source>
+        <target>Рекомендується для цього робочого простору</target>
+      </trans-unit>
     </body>
   </file>
   <file original="src/vs/workbench/contrib/chat/browser/aiCustomization/customizationMarketplace.contribution" source-language="en" datatype="plaintext" target-language="uk">
@@ -13345,6 +13602,10 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">Install {0}</source>
         <target>Встановити {0}</target>
       </trans-unit>
+      <trans-unit id="installPluginBlockedAria">
+        <source xml:lang="en">Install {0}. {1}</source>
+        <target>Встановіть {0}. {1}</target>
+      </trans-unit>
       <trans-unit id="installed">
         <source xml:lang="en">Installed</source>
         <target>Встановлено</target>
@@ -13416,6 +13677,10 @@ Disabled servers may become enabled.</source>
       <trans-unit id="pluginDetailMcpServers">
         <source xml:lang="en">MCP Servers</source>
         <target>Сервери MCP</target>
+      </trans-unit>
+      <trans-unit id="pluginDetailRecommendedBadge">
+        <source xml:lang="en">Recommended</source>
+        <target>Рекомендовано</target>
       </trans-unit>
       <trans-unit id="pluginDetailRepository">
         <source xml:lang="en">Repository</source>
@@ -14115,6 +14380,10 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">This plugin is blocked by your organization.</source>
         <target>Цей плагін заблокований вашою організацією.</target>
       </trans-unit>
+      <trans-unit id="localHarness.plugin.installIncomplete">
+        <source xml:lang="en">The plugin could not be installed. Review the installation error and try again.</source>
+        <target>Плагін не вдалося встановити. Перегляньте помилку установки та спробуйте ще раз.</target>
+      </trans-unit>
       <trans-unit id="localHarness.plugin.managed">
         <source xml:lang="en">This plugin is managed by your organization.</source>
         <target>Цей плагін керується вашою організацією.</target>
@@ -14678,10 +14947,6 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">Plugins built into the agent.</source>
         <target>Плагіни, вбудовані в агента.</target>
       </trans-unit>
-      <trans-unit id="checkForAndApplyPluginUpdates">
-        <source xml:lang="en">Check for and Apply Updates</source>
-        <target>Перевірити наявність оновлень та застосувати їх</target>
-      </trans-unit>
       <trans-unit id="clientPluginMetadata">
         <source xml:lang="en">VS Code</source>
         <target>VS Code</target>
@@ -14838,13 +15103,53 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">{0}. {1}</source>
         <target>{0}. {1}</target>
       </trans-unit>
+      <trans-unit id="pluginList.checkAndApplyUpdates">
+        <source xml:lang="en">Check for and Apply Updates</source>
+        <target>Перевірити та застосувати оновлення</target>
+      </trans-unit>
+      <trans-unit id="pluginList.checkNoLongerAvailable">
+        <source xml:lang="en">Plugin update checking is no longer available for the selected chat.</source>
+        <target>Перевірка оновлень плагіна більше недоступна для вибраного чату.</target>
+      </trans-unit>
+      <trans-unit id="pluginList.checkingAndUpdatingPlugin">
+        <source xml:lang="en">Checking for and applying updates for {0}.</source>
+        <target>Перевірка наявності та застосування оновлень для {0}.</target>
+      </trans-unit>
+      <trans-unit id="pluginList.noUpdatesToApply">
+        <source xml:lang="en">No plugin updates to apply.</source>
+        <target>Немає оновлень плагінів для застосування.</target>
+      </trans-unit>
+      <trans-unit id="pluginList.pluginUpdateError">
+        <source xml:lang="en">{0}: {1}</source>
+        <target>{0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="pluginList.unknownUpdateError">
+        <source xml:lang="en">Unknown error</source>
+        <target>Невідома помилка</target>
+      </trans-unit>
+      <trans-unit id="pluginList.updateFailed">
+        <source xml:lang="en">Could not update plugins: {0}</source>
+        <target>Не вдалося оновити плагіни: {0}</target>
+      </trans-unit>
+      <trans-unit id="pluginList.updatedPlugins">
+        <source xml:lang="en">Updated plugins: {0}</source>
+        <target>Оновлені плагіни: {0}</target>
+      </trans-unit>
+      <trans-unit id="pluginList.updatesComplete">
+        <source xml:lang="en">Plugin update complete.</source>
+        <target>Оновлення плагіна завершено.</target>
+      </trans-unit>
+      <trans-unit id="pluginList.updatesFailed">
+        <source xml:lang="en">Could not update plugins: {0}</source>
+        <target>Не вдалося оновити плагіни: {0}</target>
+      </trans-unit>
       <trans-unit id="pluginMarketplaceItemAriaLabel">
         <source xml:lang="en">{0}. From {1}</source>
         <target>{0}. З {1}</target>
       </trans-unit>
       <trans-unit id="pluginMarketplaceItemAriaLabelRecommended">
-        <source xml:lang="en">{0}. Recommended for this workspace</source>
-        <target>{0}. Рекомендується для цього робочого простору</target>
+        <source xml:lang="en">{0}. {1}</source>
+        <target>{0}. {1}</target>
       </trans-unit>
       <trans-unit id="pluginMoreActionsAria">
         <source xml:lang="en">More actions for {0}</source>
@@ -14990,6 +15295,14 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">Try a different search term</source>
         <target>Спробуйте інший пошуковий запит</target>
       </trans-unit>
+      <trans-unit id="updatePlugins">
+        <source xml:lang="en">Update Plugins</source>
+        <target>Оновити плагіни</target>
+      </trans-unit>
+      <trans-unit id="updatePluginsFromPluginList">
+        <source xml:lang="en">Update Plugins</source>
+        <target>Оновити плагіни</target>
+      </trans-unit>
       <trans-unit id="userPluginsGroup">
         <source xml:lang="en">User</source>
         <target>Користувач</target>
@@ -15018,6 +15331,42 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">Add Marketplace</source>
         <target>Додати ринок</target>
       </trans-unit>
+      <trans-unit id="marketplaces.autoUpdate">
+        <source xml:lang="en">Auto Update</source>
+        <target>Автоматичне оновлення</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateAria">
+        <source xml:lang="en">Auto update plugins from {0}</source>
+        <target>Автоматичне оновлення плагінів з {0}</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateManagedOff">
+        <source xml:lang="en">Auto update off, managed by your admin</source>
+        <target>Автооновлення вимкнено, керується вашим адміністратором</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateManagedOn">
+        <source xml:lang="en">Auto update on, managed by your admin</source>
+        <target>Автоматичне оновлення увімкнено, керується вашим адміністратором</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateOff">
+        <source xml:lang="en">Auto update turned off for {0}.</source>
+        <target>Автоматичне оновлення вимкнено для {0}.</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateOff.label">
+        <source xml:lang="en">Auto Update Off</source>
+        <target>Автоматичне оновлення вимкнено</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateOn">
+        <source xml:lang="en">Auto update turned on for {0}.</source>
+        <target>Автоматичне оновлення увімкнено для {0}.</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateOn.label">
+        <source xml:lang="en">Auto Update On</source>
+        <target>Автоматичне оновлення увімкнено</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.autoUpdateTitle">
+        <source xml:lang="en">Update installed plugins from this marketplace when a chat session starts</source>
+        <target>Оновлюйте встановлені плагіни з цього маркетплейсу, коли починається сеанс чату.</target>
+      </trans-unit>
       <trans-unit id="marketplaces.back">
         <source xml:lang="en">Back to Plugins</source>
         <target>Назад до плагінів</target>
@@ -15045,10 +15394,6 @@ Disabled servers may become enabled.</source>
       <trans-unit id="marketplaces.description">
         <source xml:lang="en">Manage plugin marketplaces. Only add marketplaces you trust.</source>
         <target>Керуйте ринками плагінів. Додавайте лише ті ринки, яким ви довіряєте.</target>
-      </trans-unit>
-      <trans-unit id="marketplaces.disabled">
-        <source xml:lang="en">Disabled by Organization</source>
-        <target>Вимкнено організацією</target>
       </trans-unit>
       <trans-unit id="marketplaces.empty">
         <source xml:lang="en">No plugin marketplaces configured.</source>
@@ -15142,10 +15487,6 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">Unavailable</source>
         <target>Недоступно</target>
       </trans-unit>
-      <trans-unit id="marketplaces.unknownError">
-        <source xml:lang="en">Unknown error</source>
-        <target>Невідома помилка</target>
-      </trans-unit>
       <trans-unit id="marketplaces.user">
         <source xml:lang="en">User</source>
         <target>Користувач</target>
@@ -15153,6 +15494,38 @@ Disabled servers may become enabled.</source>
       <trans-unit id="marketplaces.userDescription">
         <source xml:lang="en">Plugin marketplaces available to your user.</source>
         <target>Маркетплейси плагінів, доступні для вашого користувача.</target>
+      </trans-unit>
+      <trans-unit id="marketplaces.workspace">
+        <source xml:lang="en">Workspace</source>
+        <target>Робоча область</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/aiCustomization/pluginUpdatesService" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="pluginUpdates.busy">
+        <source xml:lang="en">Plugin updates are already in progress.</source>
+        <target>Оновлення плагінів вже в процесі.</target>
+      </trans-unit>
+      <trans-unit id="pluginUpdates.marketplacesUnavailable">
+        <source xml:lang="en">Marketplace auto-update preferences are unavailable for the selected agent.</source>
+        <target>Налаштування автоматичного оновлення маркетплейсу недоступні для вибраного агента.</target>
+      </trans-unit>
+      <trans-unit id="pluginUpdates.missingStatus">
+        <source xml:lang="en">The selected agent did not report an update status for this plugin.</source>
+        <target>Вибраний агент не повідомив про оновлений статус для цього плагіна.</target>
+      </trans-unit>
+      <trans-unit id="pluginUpdates.notManual">
+        <source xml:lang="en">This plugin is updated automatically or is not managed locally.</source>
+        <target>Цей плагін оновлюється автоматично або не керується локально.</target>
+      </trans-unit>
+      <trans-unit id="pluginUpdates.sessionChanged">
+        <source xml:lang="en">The selected agent changed. Check for plugin updates again.</source>
+        <target>Вибраний агент змінився. Перевірте оновлення плагінів ще раз.</target>
+      </trans-unit>
+      <trans-unit id="pluginUpdates.unsupported">
+        <source xml:lang="en">Plugin updates aren't available for the selected agent.</source>
+        <target>Оновлення плагінів недоступні для вибраного агента.</target>
       </trans-unit>
     </body>
   </file>
@@ -15616,6 +15989,38 @@ Disabled servers may become enabled.</source>
         <source xml:lang="en">Output:</source>
         <target>Вихід:</target>
       </trans-unit>
+      <trans-unit id="chat.testResultAttachment.aria">
+        <source xml:lang="en">Attached test result snapshot, {0}</source>
+        <target>Прикріплений знімок результату тесту, {0}</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.failedCount">
+        <source xml:lang="en">{0} failed</source>
+        <target>{0} не вдалося</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.hover">
+        <source xml:lang="en">Test result snapshot: {0}</source>
+        <target>Результат тесту: {0}</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.hoverCounts">
+        <source xml:lang="en">Test result snapshot: {0} ({1})</source>
+        <target>Результат тесту: {0} ({1})</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.hoverDiff">
+        <source xml:lang="en">Expected {0}, actual {1}</source>
+        <target>Очікувалося {0}, фактичне {1}</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.hoverState">
+        <source xml:lang="en">Test result snapshot: {0} ({1})</source>
+        <target>Результат тесту: {0} ({1})</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.passedCount">
+        <source xml:lang="en">{0} passed</source>
+        <target>{0} пройшов</target>
+      </trans-unit>
+      <trans-unit id="chat.testResultAttachment.skippedCount">
+        <source xml:lang="en">{0} skipped</source>
+        <target>{0} пропущено</target>
+      </trans-unit>
       <trans-unit id="chat.unsupportedImageAttachment">
         <source xml:lang="en">Image not sent because {0} does not support images: {1}</source>
         <target>Зображення не надіслано, оскільки {0} не підтримує зображення: {1}</target>
@@ -15793,8 +16198,8 @@ Changes may not take full effect until VS Code is restarted.</source>
         <target>Максимальна кількість подій налагодження, що зберігаються в пам'яті для кожної сесії хоста агента на панелі налагодження агента. Старі події, що перевищують цей ліміт, видаляються з буфера в пам'яті, що також знижує загальні показники (наприклад, використання токенів), відображені в огляді панелі.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.byokModels.directEndpoints.enabled">
-        <source xml:lang="en">When enabled, BYOK models that the Copilot agent can call directly are registered with local and remote agent hosts, which then call their endpoints with the provider group's API key, or for an Azure provider without a key, your Microsoft account's sign-in token, instead of sending each request through VS Code. Remote agent hosts only get models whose endpoints they can reach, and relayed connections get none. Models whose settings cannot be applied this way, such as model options or request headers that may carry credentials, keep the current behavior. Requires `#{0}#`.</source>
-        <target>Коли увімкнено, моделі BYOK, які агент Copilot може викликати безпосередньо, реєструються з локальними та віддаленими хостами агентів, які потім викликають їхні кінцеві точки з API-ключем групи постачальників або, для постачальника Azure без ключа, токеном входу вашого облікового запису Microsoft, замість того, щоб надсилати кожен запит через VS Code. Віддалені хости агентів отримують лише моделі, кінцеві точки яких вони можуть досягти, а переслані з'єднання не отримують жодних. Моделі, налаштування яких не можуть бути застосовані таким чином, такі як параметри моделі або заголовки запитів, які можуть містити облікові дані, зберігають поточну поведінку. Потрібно `#{0}#`.</target>
+        <source xml:lang="en">When enabled, BYOK models that the Copilot agent can call directly are registered with local and remote agent hosts, which then call their endpoints with the provider group's API key, or for an Azure provider without a key, your Microsoft account's sign-in token, instead of sending each request through VS Code. Remote agent hosts call these endpoints from their own machine, so `localhost` and private network addresses refer to that machine and its network. Over a relayed connection, they only get the models when VS Code can encrypt the keys so that only the agent host can read them. Models whose settings cannot be applied this way, such as model options or request headers that may carry credentials, keep the current behavior. Requires `#{0}#`.</source>
+        <target>Коли увімкнено, моделі BYOK, які агент Copilot може викликати безпосередньо, реєструються з локальними та віддаленими хостами агентів, які потім викликають свої кінцеві точки з API-ключем групи постачальників або, для постачальника Azure без ключа, токеном входу вашого облікового запису Microsoft, замість того, щоб надсилати кожен запит через VS Code. Віддалені хости агентів викликають ці кінцеві точки з власної машини, тому `localhost` та адреси приватної мережі посилаються на цю машину та її мережу. Через переадресоване з'єднання вони отримують моделі лише тоді, коли VS Code може зашифрувати ключі так, щоб лише хост агента міг їх прочитати. Моделі, налаштування яких не можуть бути застосовані таким чином, такі як параметри моделі або заголовки запитів, які можуть містити облікові дані, зберігають поточну поведінку. Потрібно `#{0}#`.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.copilot.executionSubagent.enabled">
         <source xml:lang="en">When enabled, local Copilot Agent Host sessions opt into the Copilot runtime's execution subagent. The runtime's experiment assignments may override this default. When the runtime implementation is available, the extension-native execution tool is excluded from that session. This is independent of `#github.copilot.chat.executionSubagent.enabled#`, which controls the extension-native implementation. Changing this setting restarts the Copilot runtime after active turns finish.</source>
@@ -16128,9 +16533,29 @@ Locations configured here are only observed by the Local agent harness. Other ha
         <source xml:lang="en">Show the context window usage indicator in the chat input.</source>
         <target>Показати індикатор використання контекстного вікна у полі вводу чату.</target>
       </trans-unit>
-      <trans-unit id="chat.copilot.adaptivePromptCache.enabled">
-        <source xml:lang="en">When enabled, Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime for each request, and keep the cache warm with small background requests while the session is idle or a tool is running. This avoids rewriting the whole conversation into the cache after a pause, at the cost of those background requests. Applies to new and resumed sessions.</source>
-        <target>Коли увімкнено, сесії Copilot SDK, що використовують моделі Claude, обирають тривалість кешу запитів 5 хвилин або 1 годину для кожного запиту та підтримують кеш активним за допомогою невеликих фонових запитів, поки сесія неактивна або інструмент працює. Це дозволяє уникнути переписування всієї розмови в кеш після паузи, за рахунок цих фоновых запитів. Застосовується до нових і відновлених сесій.</target>
+      <trans-unit id="chat.copilot.adaptivePromptCache.variant">
+        <source xml:lang="en">Selects how Copilot SDK sessions using Claude models choose a 5-minute or 1-hour prompt cache lifetime for each request. A 1-hour lifetime avoids rewriting the whole conversation into the cache after a pause, at a higher cache write price; keeping a cache warm sends background requests while the session is idle. Applies to new and resumed sessions.</source>
+        <target>Вибирає, як сеанси Copilot SDK, що використовують моделі Claude, обирають тривалість кешу запиту на 5 хвилин або 1 годину для кожного запиту. Тривалість 1 година запобігає переписуванню всієї розмови в кеш після паузи, за вищою ціною запису в кеш; підтримка кешу в активному стані надсилає фонові запити, поки сеанс бездіяльний. Застосовується до нових і відновлених сеансів.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.adaptivePromptCache.variant.default">
+        <source xml:lang="en">Use the runtime default.</source>
+        <target>Використовуйте значення за замовчуванням під час виконання.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.adaptivePromptCache.variant.off">
+        <source xml:lang="en">Every request uses a 5-minute prompt cache lifetime.</source>
+        <target>Кожен запит використовує 5-хвилинний термін дії кешу запиту.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.adaptivePromptCache.variant.ttlSelect">
+        <source xml:lang="en">After a warm-up, a request that follows an expired cache is cached for 1 hour; other requests use 5 minutes.</source>
+        <target>Після розігріву запит, що слідує за застарілим кешем, кешується на 1 годину; інші запити використовують 5 хвилин.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.adaptivePromptCache.variant.ttlSelectRefresh">
+        <source xml:lang="en">As `ttl_select`, with a longer warm-up, and an idle 1-hour cache is refreshed before it expires, for up to four hours.</source>
+        <target>Як `ttl_select`, з довшим розігрівом, і неактивний кеш на 1 годину оновлюється перед його закінченням, до чотирьох годин.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.adaptivePromptCache.variant.ttlSelectRefreshKeepalive">
+        <source xml:lang="en">As `ttl_select_refresh`, and an idle 5-minute cache is also kept warm every 4.5 minutes, for up to 18 minutes.</source>
+        <target>Як `ttl_select_refresh`, а також неактивний кеш на 5 хвилин також підтримується в теплому стані кожні 4.5 хвилин, до 18 хвилин.</target>
       </trans-unit>
       <trans-unit id="chat.copilot.autoModeTierOverride">
         <source xml:lang="en">Override Auto's "Optimize for" preference for evals and debugging. Accepts `efficiency`, `balance`, or `intelligence` in both Copilot Chat and Copilot SDK sessions; `fast` is extension-only. Set to `null` to clear.</source>
@@ -16140,9 +16565,29 @@ Locations configured here are only observed by the Local agent harness. Other ha
         <source xml:lang="en">When enabled, Copilot Agent Host sessions using a supported Claude model can call the provider-native Advisor tool. Changing this setting restarts the Copilot SDK client after active turns finish.</source>
         <target>Коли увімкнено, сесії Copilot Agent Host, що використовують підтримувану модель Claude, можуть викликати рідний інструмент Advisor постачальника. Зміна цього налаштування перезапускає клієнт Copilot SDK після завершення активних ходів.</target>
       </trans-unit>
+      <trans-unit id="chat.copilot.codeReviewAgent.enabled">
+        <source xml:lang="en">When enabled, `/review` in Copilot SDK sessions hands off to the built-in Copilot code review agent, which reviews local changes with several independent reviewers, the way Copilot code review reviews pull requests. Requires preview features to be allowed by your organization. Applies to new and resumed sessions.</source>
+        <target>Коли увімкнено, `/review` у сесіях Copilot SDK передає управління вбудованому агенту перевірки коду Copilot, який перевіряє локальні зміни з кількома незалежними рецензентами, так само, як перевірка коду Copilot перевіряє запити на злиття. Потрібно, щоб вашій організації були дозволені функції попереднього перегляду. Застосовується до нових і відновлених сесій.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.compactionAtRunEnd.enabled">
+        <source xml:lang="en">When enabled, Copilot SDK sessions start a due conversation compaction as soon as the agent finishes its reply, while the prompt cache is still warm, instead of when the next message is sent. Applies to new and resumed sessions.</source>
+        <target>Коли увімкнено, сесії Copilot SDK починають стиснення розмови з моменту, коли агент закінчує свою відповідь, поки кеш запиту ще теплий, замість того, щоб починати його при надсиланні наступного повідомлення. Це стосується нових і відновлених сесій.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.contextManagement.variant">
+        <source xml:lang="en">Selects an experimental context management variant for Copilot SDK sessions.</source>
+        <target>Вибирає експериментальний варіант управління контекстом для сесій Copilot SDK.</target>
+      </trans-unit>
       <trans-unit id="chat.copilot.exploreAgent.enabled">
         <source xml:lang="en">When enabled, local Copilot Agent Host sessions can use the runtime's built-in Explore agent, independently of `#chat.copilot.searchSubagent.enabled#`. Applies to sessions when they launch or resume. Does not disable custom agents named Explore.</source>
         <target>Коли увімкнено, локальні сесії Copilot Agent Host можуть використовувати вбудований агент Explore середовища виконання, незалежно від `#chat.copilot.searchSubagent.enabled#`. Це стосується сесій, коли вони запускаються або відновлюються. Не вимикає користувацькі агенти з назвою Explore.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.hydraFusion.historyScoring.enabled">
+        <source xml:lang="en">When enabled, Copilot SDK sessions using HydraFusion send the previous user messages with each routing request, so short follow-ups such as "go ahead" are scored in the context of the task instead of on their own. Applies to new and resumed sessions.</source>
+        <target>Коли увімкнено, сесії Copilot SDK, що використовують HydraFusion, надсилають попередні повідомлення користувача з кожним запитом маршрутизації, тому короткі продовження, такі як "продовжуйте", оцінюються в контексті завдання, а не самостійно. Це стосується нових та відновлених сесій.</target>
+      </trans-unit>
+      <trans-unit id="chat.copilot.indexedSearch.enabled">
+        <source xml:lang="en">Controls whether local Copilot Agent Host sessions can use indexed search (tgrep) when the agent searches code in large local Git repositories. Indexed search builds an index for each repository clone, which uses disk space and runs background maintenance. When disabled, the agent's searches read files directly with ripgrep instead. Changing this setting restarts the Copilot SDK client after active turns finish.</source>
+        <target>Контролює, чи можуть локальні сесії Copilot Agent Host використовувати індексований пошук (tgrep), коли агент шукає код у великих локальних Git-репозиторіях. Індексований пошук створює індекс для кожного клонування репозиторію, що використовує дисковий простір і виконує обслуговування у фоновому режимі. Коли вимкнено, пошуки агента читають файли безпосередньо за допомогою ripgrep. Зміна цього налаштування перезапускає клієнт Copilot SDK після завершення активних черг.</target>
       </trans-unit>
       <trans-unit id="chat.copilot.localModel.enabled">
         <source xml:lang="en">When enabled, offers on-device models to download and run on this device with llama.cpp. Offered only on devices with a GPU that has about {0} GB of memory or more. Changing this setting restarts the local Copilot runtime after active turns finish. {1}</source>
@@ -16173,8 +16618,8 @@ Locations configured here are only observed by the Local agent harness. Other ha
         <target>Розмістіть отримані спогади в згенерованих повідомленнях користувача замість системного запиту.</target>
       </trans-unit>
       <trans-unit id="chat.copilot.programmaticToolCalling.enabled">
-        <source xml:lang="en">When enabled, Copilot SDK sessions offer a `run_program` tool that runs a sandboxed JavaScript program to call other tools and return a reduced result, instead of making each call separately, and the system prompt explains when to use it. Tool calls inside a program keep their normal permissions. Replaces model-hosted programmatic tool calling. Applies to new and resumed sessions.</source>
-        <target>Коли увімкнено, сесії Copilot SDK пропонують інструмент `run_program`, який виконує ізольовану JavaScript-програму для виклику інших інструментів і повернення зменшеного результату, замість того щоб виконувати кожен виклик окремо, а системний запит пояснює, коли його використовувати. Виклики інструментів всередині програми зберігають свої звичайні дозволи. Замінює програмний виклик інструментів, що хостяться моделлю. Застосовується до нових і відновлених сесій.</target>
+        <source xml:lang="en">Let Copilot write and run a short, sandboxed program to chain multiple tool calls and return only the final result, reducing round trips and context noise. Every tool call still follows your normal permissions. Applies to new and resumed sessions.</source>
+        <target>Нехай Copilot напише та виконає коротку, ізольовану програму для послідовного виклику кількох інструментів і повернення лише остаточного результату, зменшуючи кількість запитів та шум контексту. Кожен виклик інструмента все ще підпорядковується вашим звичайним дозволам. Застосовується до нових та відновлених сесій.</target>
       </trans-unit>
       <trans-unit id="chat.copilot.searchSubagent.enabled">
         <source xml:lang="en">When enabled, local Copilot Agent Host sessions are offered the Copilot runtime's search subagent tool for codebase search. Applies to sessions when they launch or resume.</source>
@@ -16277,8 +16722,8 @@ Locations configured here are only observed by the Local agent harness. Other ha
         <target>Контролює конфігурацію за замовчуванням для нових сесій агентів (таких як Copilot). Ви все ще можете змінити режим і поведінку затвердження для кожної сесії, і кожна сесія запам'ятовує, що було використано.</target>
       </trans-unit>
       <trans-unit id="chat.defaultModel.description">
-        <source xml:lang="en">The default model for new chat conversations. Use "auto" to let Copilot pick a model, a model family name (such as "opus" or "gemini") to use the latest available model in that family, or a full model id. An organization-managed default takes precedence over your saved preference. You can still switch the model within a conversation; each new conversation starts at the effective default.</source>
-        <target>Типова модель для нових чат-розмов. Використовуйте "auto", щоб дозволити Copilot вибрати модель, ім'я сім'ї моделей (таке як "opus" або "gemini"), щоб використовувати останню доступну модель у цій сім'ї, або повний ідентифікатор моделі. Залежна від організації типова модель має пріоритет над вашими збереженими налаштуваннями. Ви все ще можете змінити модель у межах розмови; кожна нова розмова починається з ефективної типового значення.</target>
+        <source xml:lang="en">The default model for new chat conversations. Use "auto" to let Copilot pick a model, a model family name (such as "opus" or "gemini") to use the latest available model in that family, or a full model id. An organization-managed default takes precedence over your saved preference, unless your organization lets your saved preference apply first. You can still switch the model within a conversation; each new conversation starts at the effective default.</source>
+        <target>Типова модель для нових чат-розмов. Використовуйте "auto", щоб дозволити Copilot вибрати модель, ім'я сім'ї моделей (таке як "opus" або "gemini"), щоб використовувати останню доступну модель у цій сім'ї, або повний ідентифікатор моделі. Значення за замовчуванням, кероване організацією, має пріоритет над вашими збереженими налаштуваннями, якщо ваша організація не дозволяє спочатку застосовувати ваші збережені налаштування. Ви все ще можете змінити модель у межах розмови; кожна нова розмова починається з ефективного значення за замовчуванням.</target>
       </trans-unit>
       <trans-unit id="chat.defaultModel.policy">
         <source xml:lang="en">Sets the default chat model for new conversations. Accepts "auto", a model family name (such as "opus" or "gemini"), or a full model id. Users can still switch the model within a conversation.</source>
@@ -16319,6 +16764,10 @@ Locations configured here are only observed by the Local agent harness. Other ha
       <trans-unit id="chat.editing.revealNextChangeOnResolve">
         <source xml:lang="en">Controls whether the editor automatically reveals the next change after keeping or undoing a chat edit.</source>
         <target>Контролює, чи редактор автоматично показує наступну зміну після збереження або скасування редагування чату.</target>
+      </trans-unit>
+      <trans-unit id="chat.editing.reviewInDiffEditor">
+        <source xml:lang="en">Controls whether files changed by chat open in a diff editor instead of a regular editor that shows the changes inline. Applies when opening a file from the working set above the chat input or when navigating between changed files. The diff editor follows `#diffEditor.renderSideBySide#`.</source>
+        <target>Контролює, чи файли, змінені чатом, відкриваються в редакторі порівняння замість звичайного редактора, який показує зміни в рядку. Застосовується при відкритті файлу з робочого набору вище вводу чату або при навігації між зміненими файлами. Редактор порівняння слідує `#diffEditor.renderSideBySide#`.</target>
       </trans-unit>
       <trans-unit id="chat.editor.codex.preferAgentHost">
         <source xml:lang="en">When enabled, Codex sessions opened from the regular workbench (sidebar chat) run inside the agent host process using the Codex App Server instead of the OpenAI extension. Only one Codex implementation surfaces per window. Requires `#chat.agentHost.codexAgent.enabled#`.</source>
@@ -19678,6 +20127,14 @@ Examples:
         <source xml:lang="en">Restore to Last Checkpoint</source>
         <target>Відновити до останньої контрольної точки</target>
       </trans-unit>
+      <trans-unit id="chat.restoreLastCheckpoint.noSession">
+        <source xml:lang="en">There is no chat session to restore.</source>
+        <target>Немає жодної чат-сесії для відновлення.</target>
+      </trans-unit>
+      <trans-unit id="chat.restoreLastCheckpoint.unavailable">
+        <source xml:lang="en">Checkpoints cannot be restored in this chat session.</source>
+        <target>Контрольні точки не можуть бути відновлені в цій чат-сесії.</target>
+      </trans-unit>
       <trans-unit id="chat.startOver.label">
         <source xml:lang="en">Start Over</source>
         <target>Почати спочатку</target>
@@ -20482,17 +20939,9 @@ Examples:
   </file>
   <file original="src/vs/workbench/contrib/chat/browser/chatManagement/modelRouterDecisionActions" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="modelRouterDecision.addFailed">
-        <source xml:lang="en">The message could not be added to {0}. {1}</source>
-        <target>Повідомлення не вдалося додати до {0}. {1}</target>
-      </trans-unit>
-      <trans-unit id="modelRouterDecision.cannotChange">
-        <source xml:lang="en">{0} can't be changed from this window. Use Edit Router to open it.</source>
-        <target>{0} не може бути змінено з цього вікна. Використайте Edit Router, щоб відкрити його.</target>
-      </trans-unit>
-      <trans-unit id="modelRouterDecision.noEditor">
-        <source xml:lang="en">Model Routers could not be opened.</source>
-        <target>Моделі маршрутизаторів не вдалося відкрити.</target>
+      <trans-unit id="modelRouterDecision.cannotTune">
+        <source xml:lang="en">{0} can't be tuned from this window. Use Edit Manually to open it.</source>
+        <target>{0} не може бути налаштований з цього вікна. Використайте Ручне редагування, щоб відкрити його.</target>
       </trans-unit>
       <trans-unit id="modelRouterDecision.noFile">
         <source xml:lang="en">{0} has no file that can be opened from this window.</source>
@@ -20502,21 +20951,53 @@ Examples:
         <source xml:lang="en">This model router is no longer available.</source>
         <target>Ця модель маршрутизатора більше недоступна.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.pickRoute">
-        <source xml:lang="en">Pick the route of {0} this message is an example of</source>
-        <target>Виберіть маршрут {0} це повідомлення є прикладом</target>
+      <trans-unit id="modelRouterDecision.tune.cannotUse">
+        <source xml:lang="en">In {0}, {1} matched a route that can't be used, so the chat stayed on the {2} route.</source>
+        <target>У {0} {1} співпав з маршрутом, який не може бути використаний, тому чат залишився на маршруті {2}.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.pickRoute.title">
-        <source xml:lang="en">Add as Example</source>
-        <target>Додати як приклад</target>
+      <trans-unit id="modelRouterDecision.tune.continues">
+        <source xml:lang="en">In {0}, {1} stayed on the {2} route because it continues earlier work, which no route's wording decides.</source>
+        <target>У {0} {1} залишився на маршруті {2}, оскільки він продовжує попередню роботу, яку не визначає формулювання жодного маршруту.</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.routePosition">
-        <source xml:lang="en">Route {0}: {1}</source>
-        <target>Маршрут {0}: {1}</target>
+      <trans-unit id="modelRouterDecision.tune.match">
+        <source xml:lang="en">{0} {1}%</source>
+        <target>{0} {1}%</target>
       </trans-unit>
-      <trans-unit id="modelRouterDecision.routeUsed">
-        <source xml:lang="en">Originally used</source>
-        <target>Спочатку використовувався</target>
+      <trans-unit id="modelRouterDecision.tune.matched">
+        <source xml:lang="en">In {0}, {1} went to the {2} route.</source>
+        <target>У {0} {1} вирушив до маршруту {2}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.movedUp">
+        <source xml:lang="en">In {0}, {1} continues earlier work on a low-cost model, and moved up to the {2} route because it clearly matched it.</source>
+        <target>У {0} {1} продовжує ранню роботу над низькобюджетною моделлю та перейшов на маршрут {2}, оскільки він чітко відповідав йому.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.noText">
+        <source xml:lang="en">a message with no text</source>
+        <target>повідомлення без тексту</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.tooLong">
+        <source xml:lang="en">In {0}, {1} matched a route whose model the chat was too long for, so the chat stayed on the {2} route, which no route's wording decides.</source>
+        <target>У {0} {1} співпав з маршрутом, для якого модель чату була занадто довгою, тому чат залишився на маршруті {2}, що не визначається формулюванням жодного маршруту.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.unclear.first">
+        <source xml:lang="en">In {0}, {1} matched no route clearly, so it ran on {2}, the first route.</source>
+        <target>У {0} {1} не відповідало жодному маршруту чітко, тому воно запустилося на {2}, першому маршруті.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.unclear.stayed">
+        <source xml:lang="en">In {0}, {1} matched no route clearly, so the chat stayed on the {2} route.</source>
+        <target>У {0} {1} не відповідало жодному маршруту чітко, тому чат залишився на маршруті {2}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.wentBack">
+        <source xml:lang="en">In {0}, {1} went back to the {2} route because it continues earlier work there, which no route's wording decides.</source>
+        <target>У {0} {1} повернувся до маршруту {2}, оскільки він продовжує ранні роботи там, які не визначає формулювання жодного маршруту.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tune.withMatches">
+        <source xml:lang="en">{0} On its own, the message matched: {1}.</source>
+        <target>{0} Самостійно повідомлення відповідало: {1}.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecision.tuneFailed">
+        <source xml:lang="en">The chat to tune {0} could not be started. {1}</source>
+        <target>Чат для налаштування {0} не вдалося запустити. {1}</target>
       </trans-unit>
     </body>
   </file>
@@ -20581,10 +21062,6 @@ Examples:
       <trans-unit id="modelRouterForm.optional">
         <source xml:lang="en">(optional)</source>
         <target>(необов'язково)</target>
-      </trans-unit>
-      <trans-unit id="modelRouterForm.route.addedHint">
-        <source xml:lang="en">This wording is shown in Model Routers and sent with each message the router decides on.</source>
-        <target>Ця формулювання відображається в Модельних маршрутизаторах і надсилається з кожним повідомленням, яке маршрутизатор вирішує.</target>
       </trans-unit>
       <trans-unit id="modelRouterForm.route.aria">
         <source xml:lang="en">Route {0}</source>
@@ -22668,8 +23145,8 @@ Changes may not take full effect until VS Code is restarted.</source>
         <target>Керувати бюджетом GitHub Copilot</target>
       </trans-unit>
       <trans-unit id="managePlan">
-        <source xml:lang="en">Upgrade to GitHub Copilot Pro</source>
-        <target>Оновити до GitHub Copilot Pro</target>
+        <source xml:lang="en">Upgrade GitHub Copilot</source>
+        <target>Оновити GitHub Copilot</target>
       </trans-unit>
       <trans-unit id="restartExtensionHost.reason.disable">
         <source xml:lang="en">Disabling AI features</source>
@@ -23237,6 +23714,10 @@ Type anything below to get started!</source>
         <source xml:lang="en">Learn More</source>
         <target>Дізнатися більше</target>
       </trans-unit>
+      <trans-unit id="levelUpEntry">
+        <source xml:lang="en">Work Like a Power User</source>
+        <target>Працюйте як просунутий користувач</target>
+      </trans-unit>
       <trans-unit id="manageBudget">
         <source xml:lang="en">Manage Budget</source>
         <target>Керувати бюджетом</target>
@@ -23785,8 +24266,28 @@ Type anything below to get started!</source>
   <file original="src/vs/workbench/contrib/chat/browser/copilotPolicyHelperConfiguration" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="chat.agentHost.copilot.policyHelper">
-        <source xml:lang="en">Policy helper executable for the local Copilot runtime, with an absolute `path` and optional `args`. Device and server policies take precedence. This advanced setting is omitted from Settings JSON suggestions. Changes restart the Copilot SDK client after active turns and subagents finish. Helper script content changes do not trigger a restart.</source>
-        <target>Виконуваний файл допомоги політики для локального середовища Copilot, з абсолютним `path` та необов'язковими `args`. Політики пристрою та сервера мають пріоритет. Ця розширена налаштування не включена в пропозиції JSON налаштувань. Зміни перезапускають клієнт SDK Copilot після завершення активних ходів та підагентів. Зміни вмісту допоміжного скрипта не викликають перезапуску.</target>
+        <source xml:lang="en">Policy helper executable for the local Copilot runtime, with an absolute `path`, optional `args`, and optional `timeoutMs`. The timeout accepts whole milliseconds from 1 through 30000. If omitted, the runtime uses 5000 milliseconds. Device and server policies take precedence. This advanced setting is omitted from Settings JSON suggestions. Changes restart the Copilot SDK client after active turns and subagents finish. Helper script content changes do not trigger a restart.</source>
+        <target>Виконуваний файл допомоги політики для локального середовища Copilot, з абсолютним `path`, необов'язковими `args` та необов'язковим `timeoutMs`. Тайм-аут приймає цілі мілісекунди від 1 до 30000. Якщо пропущено, середовище використовує 5000 мілісекунд. Політики пристрою та сервера мають пріоритет. Цей розширений параметр пропущено з пропозицій JSON налаштувань. Зміни перезапускають клієнт SDK Copilot після завершення активних ходів та підагентів. Зміни вмісту допоміжного скрипта не викликають перезапуск.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.copilot.policyHelper.timeoutMs">
+        <source xml:lang="en">Timeout for one helper run in milliseconds. If omitted, the runtime uses 5000 milliseconds.</source>
+        <target>Тайм-аут для одного запуску допоміжної програми в мілісекундах. Якщо пропущено, час виконання використовує 5000 мілісекунд.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.copilot.policyHelperFailureMode">
+        <source xml:lang="en">Fallback behavior when the local Copilot policy helper fails. Device and server policies take precedence. Null removes the local environment override. Requires a runtime that supports `COPILOT_CLI_POLICY_HELPER_FAILURE_MODE`. The bundled runtime 1.0.114 does not support this override. Changes restart the Copilot SDK client after active turns and subagents finish.</source>
+        <target>Резервне поводження, коли локальний помічник політики Copilot не вдається. Політики пристрою та сервера мають пріоритет. Null видаляє перевагу локального середовища. Потрібен середовище виконання, яке підтримує `COPILOT_CLI_POLICY_HELPER_FAILURE_MODE`. Упаковане середовище виконання 1.0.114 не підтримує цю перевагу. Зміни перезапускають клієнт SDK Copilot після завершення активних черг та підагентів.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.copilot.policyHelperFailureMode.failClosed">
+        <source xml:lang="en">Treat helper failures as undetermined policy and engage the runtime's fail-closed protection.</source>
+        <target>Розглядайте збої допоміжних засобів як невизначену політику та активуйте захист від закриття в режимі виконання.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.copilot.policyHelperFailureMode.ignore">
+        <source xml:lang="en">Report helper failures and resolve policy from the remaining sources.</source>
+        <target>Повідомте про збої допоміжних засобів і виріште політику з решти джерел.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.copilot.policyHelperFailureMode.unset">
+        <source xml:lang="en">Remove the local environment override.</source>
+        <target>Видаліть перевагу локального середовища.</target>
       </trans-unit>
     </body>
   </file>
@@ -23934,6 +24435,106 @@ Type anything below to get started!</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/browser/levelUp/levelUp.contribution" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chat.levelUp.enabled">
+        <source xml:lang="en">Controls whether Level Up with Copilot, a guide to techniques for working with agents, replaces the Copilot walkthrough on the Welcome page and shows in the Copilot status dashboard.</source>
+        <target>Контролює, чи замінює "Підвищення рівня з Copilot", посібник з технік роботи з агентами, посібник Copilot на сторінці вітання та відображається на панелі стану Copilot.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.help.overview">
+        <source xml:lang="en">You are in Level Up with Copilot, which teaches techniques for working with agents, from beginner to advanced.</source>
+        <target>Ви знаходитесь на рівні Level Up з Copilot, який навчає технік роботи з агентами, від початкового до просунутого рівня.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.help.topic">
+        <source xml:lang="en">A topic explains a technique, and some offer buttons to try it. Its animation is described for screen readers. Use the Previous and Next buttons at the end of a topic to go through the topics in order.</source>
+        <target>Тема пояснює техніку, а деякі пропонують кнопки для її спроби. Її анімація описана для програм читання з екрану. Використовуйте кнопки "Попередня" та "Наступна" в кінці теми, щоб переходити між темами в порядку.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.help.topics">
+        <source xml:lang="en">The topics are listed by level. Use Tab to reach them, the Arrow keys to move between them, and Enter or Space to open one. When the editor is narrow, only one level shows its topics: select a level to show its topics instead.</source>
+        <target>Тематики перераховані за рівнями. Використовуйте Tab, щоб досягти їх, стрілки для переміщення між ними, а Enter або Space, щоб відкрити один з них. Коли редактор вузький, тільки один рівень показує свої теми: виберіть рівень, щоб показати його теми замість цього.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.open">
+        <source xml:lang="en">Level Up with Copilot</source>
+        <target>Підвищуйте рівень з Copilot</target>
+      </trans-unit>
+      <trans-unit id="levelUp.open.description">
+        <source xml:lang="en">Opens a guide to techniques for working with agents, from beginner to advanced.</source>
+        <target>Відкриває посібник з технік роботи з агентами, від початківця до просунутого рівня.</target>
+      </trans-unit>
+      <trans-unit id="levelUpEditor">
+        <source xml:lang="en">Level Up with Copilot</source>
+        <target>Підвищте рівень з Copilot</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/levelUp/levelUpEditor" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="levelUp.animation">
+        <source xml:lang="en">Animation</source>
+        <target>Анімація</target>
+      </trans-unit>
+      <trans-unit id="levelUp.howTo">
+        <source xml:lang="en">How to use it</source>
+        <target>Як його використовувати</target>
+      </trans-unit>
+      <trans-unit id="levelUp.next">
+        <source xml:lang="en">Next: {0}</source>
+        <target>Далі: {0}</target>
+      </trans-unit>
+      <trans-unit id="levelUp.previous">
+        <source xml:lang="en">Previous: {0}</source>
+        <target>Попередній: {0}</target>
+      </trans-unit>
+      <trans-unit id="levelUp.subtitle">
+        <source xml:lang="en">Techniques for working with agents, from beginner to advanced.</source>
+        <target>Техніки роботи з агентами, від початкового до просунутого рівня.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.title">
+        <source xml:lang="en">Level Up with Copilot</source>
+        <target>Підвищуйте рівень з Copilot</target>
+      </trans-unit>
+      <trans-unit id="levelUp.topics">
+        <source xml:lang="en">Topics</source>
+        <target>Теми</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/levelUp/levelUpEditorInput" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="levelUpEditorName">
+        <source xml:lang="en">Level Up with Copilot</source>
+        <target>Підвищте рівень з Copilot</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/levelUp/levelUpIllustration" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="levelUp.illustration.pause">
+        <source xml:lang="en">Pause Animation</source>
+        <target>Призупинити анімацію</target>
+      </trans-unit>
+      <trans-unit id="levelUp.illustration.pauseText">
+        <source xml:lang="en">Pause</source>
+        <target>Пауза</target>
+      </trans-unit>
+      <trans-unit id="levelUp.illustration.play">
+        <source xml:lang="en">Play Animation</source>
+        <target>Відтворити анімацію</target>
+      </trans-unit>
+      <trans-unit id="levelUp.illustration.playText">
+        <source xml:lang="en">Play</source>
+        <target>Грати</target>
+      </trans-unit>
+      <trans-unit id="levelUp.illustration.restart">
+        <source xml:lang="en">Restart Animation</source>
+        <target>Перезапустити анімацію</target>
+      </trans-unit>
+      <trans-unit id="levelUp.illustration.restartText">
+        <source xml:lang="en">Restart</source>
+        <target>Перезапустити</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/browser/onboarding/agentPickerSpotlight" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentPickerSpotlight.description">
@@ -23947,6 +24548,22 @@ Type anything below to get started!</source>
       <trans-unit id="agentPickerSpotlight.understood">
         <source xml:lang="en">Understood</source>
         <target>Зрозуміло</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/onboarding/agentsWindowTryouts.contribution" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chat.tryout.automations.description">
+        <source xml:lang="en">Open the Agents window and see how to create an automation that starts a session on a schedule.</source>
+        <target>Відкрийте вікно Агентів і дізнайтеся, як створити автоматизацію, яка запускає сесію за розкладом.</target>
+      </trans-unit>
+      <trans-unit id="chat.tryout.automations.title">
+        <source xml:lang="en">Try Automations in the Agents Window</source>
+        <target>Спробуйте Автоматизації у вікні Агентів</target>
+      </trans-unit>
+      <trans-unit id="chat.tryout.automations.unavailable">
+        <source xml:lang="en">Automations are turned off.</source>
+        <target>Автоматизації вимкнені.</target>
       </trans-unit>
     </body>
   </file>
@@ -26163,6 +26780,54 @@ Source: {1}</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/browser/remoteAgentHost/gitHubEnvironmentDevTunnelService" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="gitHubEnvironmentDevTunnel.disconnectWithoutStopping">
+        <source xml:lang="en">&amp;&amp;Disconnect Without Stopping</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Відключити без зупинки</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.keepTunnel">
+        <source xml:lang="en">Keep sharing '{0}' through a Dev Tunnel?</source>
+        <target>Продовжувати ділитися '{0}' через Dev Tunnel?</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.keepTunnelButton">
+        <source xml:lang="en">&amp;&amp;Keep Dev Tunnel</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Зберегти тунель розробника</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.keepTunnelDetail">
+        <source xml:lang="en">'{0}' is also shared through a Dev Tunnel, so that editor windows can connect to it. If you keep the Dev Tunnel, its sessions continue through it here. If you stop it, the computer stays shared as a GitHub environment only.</source>
+        <target>'{0}' також ділиться через Dev Tunnel, щоб вікна редактора могли підключатися до нього. Якщо ви зберігаєте Dev Tunnel, його сесії продовжуються через нього тут. Якщо ви його зупините, комп'ютер залишиться спільним лише як середовище GitHub.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.retryStop">
+        <source xml:lang="en">&amp;&amp;Try Again</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Спробуйте ще раз</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.stopFailed">
+        <source xml:lang="en">Couldn't stop sharing '{0}' through a Dev Tunnel</source>
+        <target>Не міг зупинити обмін '{0}' через Dev Tunnel</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.stopNotConnected">
+        <source xml:lang="en">The GitHub environment is no longer connected.</source>
+        <target>Середовище GitHub більше не підключене.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.stopTimeout">
+        <source xml:lang="en">The shared computer didn't confirm in time that it stopped the Dev Tunnel.</source>
+        <target>Спільний комп'ютер не підтвердив вчасно, що зупинив Dev Tunnel.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.stopTunnelButton">
+        <source xml:lang="en">&amp;&amp;Stop Dev Tunnel</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Зупинити тунель розробника</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.unavailable">
+        <source xml:lang="en">This window isn't connected to the GitHub environment, or the agent host on the environment's computer doesn't support Dev Tunnels.</source>
+        <target>Це вікно не підключене до середовища GitHub, або хост агента на комп'ютері середовища не підтримує Dev Tunnels.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/browser/remoteAgentHost/missionControlEnvironmentActions" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="connectMissionControlEnvironment">
@@ -26350,8 +27015,8 @@ Source: {1}</source>
         <target>Дозвольте віддалені з'єднання через безпечний Dev Tunnel з VS Code або браузера.</target>
       </trans-unit>
       <trans-unit id="remoteConnections.githubEnvironment">
-        <source xml:lang="en">Register this machine as a GitHub environment for remote agent access (preview). Remote clients receive trusted-owner access to sessions, tools, and workspace resources. Session actions are mirrored to GitHub for catalog and history storage. Conversation content is not end-to-end encrypted.</source>
-        <target>Зареєструйте цей пристрій як середовище GitHub для доступу до віддалених агентів (попередній перегляд). Віддалені клієнти отримують доступ з правами довіреного власника до сесій, інструментів та ресурсів робочого простору. Дії сесії відображаються в GitHub для каталогізації та зберігання історії. Зміст розмови не шифрується з кінця в кінець.</target>
+        <source xml:lang="en">Register this machine as a GitHub environment for remote agent access. Remote clients receive trusted-owner access to sessions, tools, and workspace resources. Session actions are mirrored to GitHub for catalog and history storage. Conversation content is not end-to-end encrypted.</source>
+        <target>Зареєструйте цей комп'ютер як середовище GitHub для доступу віддалених агентів. Віддалені клієнти отримують доступ з правами довіреного власника до сесій, інструментів та ресурсів робочого простору. Дії сесії відображаються в GitHub для зберігання каталогу та історії. Зміст розмови не зашифрований з кінця в кінець.</target>
       </trans-unit>
     </body>
   </file>
@@ -26800,6 +27465,62 @@ Started: {1}</source>
       <trans-unit id="sessionCustomizations.skills">
         <source xml:lang="en">Skills</source>
         <target>Навички</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/sessionObserver/chatSessionAttentionService" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chatSessionAttention.open">
+        <source xml:lang="en">Open Session</source>
+        <target>Відкрити сесію</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/sessionObserver/sessionObserver.contribution" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chat.nextActionPrediction.enabled">
+        <source xml:lang="en">Suggest the next message or a correction in Copilot agent sessions. Suggestions can draw on your other chats. When enabled, also shares with the Copilot runtime the unsent drafts of participating Copilot chats and, from other agents' chats in the same agent host updated in the last 7 days, their titles, repositories and branches and their first and last three exchanges: your messages and the agent's final replies.</source>
+        <target>Пропонуйте наступне повідомлення або виправлення в сесіях агента Copilot. Пропозиції можуть базуватися на ваших інших чатах. Коли це ввімкнено, також ділиться з виконанням Copilot несентими чернетками участі в чатах Copilot та, з чатів інших агентів у тому ж хостингу агента, оновлених за останні 7 днів, їхніми заголовками, репозиторіями і гілками, а також першими і останніми трьома обмінами: вашими повідомленнями та остаточними відповідями агента.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.harness.answerQuestions">
+        <source xml:lang="en">In autopilot, let Next Action Prediction answer the agent's questions with the reply it predicts for you, instead of telling the agent you are away. Copilot sessions in the agent host only.</source>
+        <target>В автопілоті нехай Прогноз Наступної Дії відповідає на запитання агента тією відповіддю, яку він прогнозує для вас, замість того, щоб повідомляти агенту, що ви відсутні. Сесії Копілота лише в хостингу агента.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.harness.applySteers">
+        <source xml:lang="en">In autopilot, let Next Action Prediction send its suggested corrections to the running agent itself. Copilot sessions in the agent host only.</source>
+        <target>В автопілоті дозвольте Next Action Prediction надсилати свої запропоновані виправлення безпосередньо до працюючого агента. Сесії Copilot тільки в хостингу агента.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.notifications.enabled">
+        <source xml:lang="en">Call you from outside VS Code (window attention and an OS notification) when Next Action Prediction suggests a course correction while a session works. Follows `#chat.notifyWindowOnConfirmation#`.</source>
+        <target>Зателефонувати вам ззовні VS Code (увага вікна та сповіщення ОС), коли Прогноз Наступної Дії пропонує корекцію курсу під час роботи сесії. Слідує за `#chat.notifyWindowOnConfirmation#`.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.suggest.answers">
+        <source xml:lang="en">Suggest answers to the agent's questions. A suggestion you ask for is not affected.</source>
+        <target>Пропонуйте відповіді на запитання агента. Запитуване вами припущення не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.suggest.onRequest">
+        <source xml:lang="en">Suggest a message when you ask for one with Suggest Next Message. Automatic suggestions are not affected.</source>
+        <target>Запропонуйте повідомлення, коли ви запитуєте одне за допомогою Suggest Next Message. Автоматичні пропозиції не підлягають змінам.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.suggest.planReviews">
+        <source xml:lang="en">Suggest a response to the agent's plan. A suggestion you ask for is not affected.</source>
+        <target>Запропонуйте відповідь на план агента. Запропоноване вами рішення не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.suggest.redrafts">
+        <source xml:lang="en">Suggest how to continue the message you are typing. A suggestion you ask for is not affected.</source>
+        <target>Пропонуйте, як продовжити повідомлення, яке ви набираєте. Запитуване вами припущення не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.suggest.replies">
+        <source xml:lang="en">Suggest a reply when the agent hands back. A suggestion you ask for is not affected.</source>
+        <target>Запропонуйте відповідь, коли агент повертає. Запропонована вами відповідь не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.suggest.steers">
+        <source xml:lang="en">Suggest a correction while the agent works. A suggestion you ask for is not affected.</source>
+        <target>Запропонуйте виправлення, поки агент працює. Запропоноване вами не підлягає змінам.</target>
+      </trans-unit>
+      <trans-unit id="chat.nextActionPrediction.workiq.enabled">
+        <source xml:lang="en">Include your Teams chats, meetings, mail and documents through Work IQ.</source>
+        <target>Включіть свої чати Teams, зустрічі, пошту та документи через Work IQ.</target>
       </trans-unit>
     </body>
   </file>
@@ -28885,6 +29606,138 @@ Voice assistant: {1}</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatModelRouterDecisionCard" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="modelRouterDecisionCard.effort">
+        <source xml:lang="en">{0} effort</source>
+        <target>{0} зусилля</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.label">
+        <source xml:lang="en">Routing decision: {0}</source>
+        <target>Рішення маршрутизації: {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.matches">
+        <source xml:lang="en">How well each route matched</source>
+        <target>Наскільки добре кожен маршрут відповідав</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.matchesNotUsed">
+        <source xml:lang="en">How well each route matched the message on its own. Not used, because the message continues earlier work.</source>
+        <target>Наскільки добре кожен маршрут відповідав повідомленню сам по собі. Не використовується, оскільки повідомлення продовжує попередню роботу.</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.others">
+        <source xml:lang="en">{0} other routes didn't match</source>
+        <target>{0} інші маршрути не співпали</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.others.one">
+        <source xml:lang="en">1 other route didn't match</source>
+        <target>1 інший маршрут не співпав</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.percent">
+        <source xml:lang="en">{0}%</source>
+        <target>{0}%</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.previous">
+        <source xml:lang="en">Was here</source>
+        <target>Був тут</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.prompt">
+        <source xml:lang="en">Not what you wanted?</source>
+        <target>Не те, що ви хотіли?</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.request">
+        <source xml:lang="en">Request to the decision model</source>
+        <target>Запит до моделі прийняття рішень</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionCard.used">
+        <source xml:lang="en">Used</source>
+        <target>Використано</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatModelRouterDecisionRequest" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="modelRouterDecisionRequest.answered">
+        <source xml:lang="en">{0} · answered in {1}</source>
+        <target>{0} · відповів у {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.copied">
+        <source xml:lang="en">Copied the request</source>
+        <target>Скопійовано запит</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.copy">
+        <source xml:lang="en">Copy as JSON</source>
+        <target>Копіювати як JSON</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.foldLabel">
+        <source xml:lang="en">{0}: {1}</source>
+        <target>{0}: {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.fromRouter">
+        <source xml:lang="en">From your router</source>
+        <target>З вашого маршрутизатора</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.guidance">
+        <source xml:lang="en">Your guidance</source>
+        <target>Ваше керівництво</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.input">
+        <source xml:lang="en">Input</source>
+        <target>Введення</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.input.hint">
+        <source xml:lang="en">what the model read</source>
+        <target>що модель прочитала</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.instructions">
+        <source xml:lang="en">Instructions</source>
+        <target>Інструкції</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.levels">
+        <source xml:lang="en">Levels</source>
+        <target>Рівні</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.noAnswer">
+        <source xml:lang="en">{0} · no answer after {1}</source>
+        <target>{0} · немає відповіді після {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.options">
+        <source xml:lang="en">Options</source>
+        <target>Опції</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.question">
+        <source xml:lang="en">Question {0} · {1}</source>
+        <target>Запитання {0} · {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.routes">
+        <source xml:lang="en">Your routes</source>
+        <target>Ваші маршрути</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.routes.count">
+        <source xml:lang="en">{0} routes, the options of question {1}</source>
+        <target>{0} маршрути, варіанти запитання {1}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.routes.one">
+        <source xml:lang="en">1 route, the options of question {0}</source>
+        <target>1 маршрут, варіанти запитання {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.routesAreOptions">
+        <source xml:lang="en">each with its model and when to use it</source>
+        <target>кожен з яких має свою модель і коли її використовувати</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.routesText">
+        <source xml:lang="en">Your routes, as instructions</source>
+        <target>Ваші маршрути, як інструкції</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.sentWith">
+        <source xml:lang="en">sent with questions {0}</source>
+        <target>надіслано з питаннями {0}</target>
+      </trans-unit>
+      <trans-unit id="modelRouterDecisionRequest.sentWith.one">
+        <source xml:lang="en">sent with question {0}</source>
+        <target>надіслано з питанням {0}</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMultiDiffContentPart" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="chatEditingSession.fileCounts">
@@ -29070,6 +29923,22 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       <trans-unit id="chat.planReview.submitFeedbackWithCount">
         <source xml:lang="en">Submit Feedback ({0})</source>
         <target>Надіслати відгук ({0})</target>
+      </trans-unit>
+      <trans-unit id="chat.planReview.suggestedAction">
+        <source xml:lang="en">{0} (suggested)</source>
+        <target>{0} (рекомендовано)</target>
+      </trans-unit>
+      <trans-unit id="chat.planReview.suggestedAria">
+        <source xml:lang="en">{0} (suggested)</source>
+        <target>{0} (рекомендується)</target>
+      </trans-unit>
+      <trans-unit id="chat.planReview.suggestedFeedbackPlaceholder">
+        <source xml:lang="en">{0} (Tab to insert)</source>
+        <target>{0} (Tab для вставки)</target>
+      </trans-unit>
+      <trans-unit id="chat.planReview.suggestedFeedbackTooltip">
+        <source xml:lang="en">{0}. Suggested feedback: {1}</source>
+        <target>{0}. Запропоновані відгуки: {1}</target>
       </trans-unit>
     </body>
   </file>
@@ -29306,6 +30175,14 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       <trans-unit id="chat.questionCarousel.stepIndicator">
         <source xml:lang="en">{0}/{1}</source>
         <target>{0}/{1}</target>
+      </trans-unit>
+      <trans-unit id="chat.questionCarousel.suggested">
+        <source xml:lang="en">Suggested</source>
+        <target>Пропоновано</target>
+      </trans-unit>
+      <trans-unit id="chat.questionCarousel.suggestedAria">
+        <source xml:lang="en">{0} (suggested)</source>
+        <target>{0} (рекомендовано)</target>
       </trans-unit>
       <trans-unit id="chat.questionCarousel.summaryAnswer">
         <source xml:lang="en">A: {0}</source>
@@ -29721,7 +30598,7 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       </trans-unit>
     </body>
   </file>
-  <file original="src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSystemNotificationContentPart" source-language="en" datatype="plaintext" target-language="uk">
+  <file original="src/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSystemNotificationDisclosure" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="chat.systemNotification.hideDetails">
         <source xml:lang="en">Hide details for {0}</source>
@@ -31814,6 +32691,10 @@ You can stop the agent at any time by clicking the stop button. This applies to 
         <source xml:lang="en">Chat needs your input (1 question).</source>
         <target>Чат потребує вашого внеску (1 питання).</target>
       </trans-unit>
+      <trans-unit id="chat.request.steeredByAssistant">
+        <source xml:lang="en">Steered by your assistant</source>
+        <target>Керований вашим асистентом</target>
+      </trans-unit>
       <trans-unit id="chat.responseCompletedOneStep">
         <source xml:lang="en">Completed 1 step</source>
         <target>Завершено 1 крок</target>
@@ -32033,6 +32914,10 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       <trans-unit id="steeringDividerTooltip">
         <source xml:lang="en">Steering message will be sent after the next tool call happens</source>
         <target>Повідомлення керування буде надіслано після того, як відбудеться наступний виклик інструмента.</target>
+      </trans-unit>
+      <trans-unit id="suggestedRequestDividerTooltip">
+        <source xml:lang="en">A suggested message: edit it, steer with it or queue it. It is never sent on its own.</source>
+        <target>Пропоноване повідомлення: відредагуйте його, керуйте ним або додайте в чергу. Воно ніколи не надсилається самостійно.</target>
       </trans-unit>
       <trans-unit id="systemNotificationDivider">
         <source xml:lang="en">System notification</source>
@@ -32300,8 +33185,8 @@ You can stop the agent at any time by clicking the stop button. This applies to 
         <target>Рости</target>
       </trans-unit>
       <trans-unit id="chatPet.hide.action">
-        <source xml:lang="en">Hide Pet</source>
-        <target>Сховати домашнього улюбленця</target>
+        <source xml:lang="en">Hide Blobby</source>
+        <target>Сховати Блобі</target>
       </trans-unit>
       <trans-unit id="chatPet.interact">
         <source xml:lang="en">Interact with the VS Code pet. Drag it around the chat, or flick it toward either side to throw it. While it is falling, catch it with the pointer to bounce it; while it is airborne, press Enter or Space to bounce it. Use the left and right arrow keys to make it hop, or hold Shift to throw it toward a wall. Use the context menu to open achievements, change its size, or change its color.</source>
@@ -32531,6 +33416,10 @@ You can stop the agent at any time by clicking the stop button. This applies to 
         <source xml:lang="en">Chat with {0}</source>
         <target>Чат з {0}</target>
       </trans-unit>
+      <trans-unit id="chat.input.placeholder.suggestHint">
+        <source xml:lang="en">{0} ({1} to suggest)</source>
+        <target>{0} ({1} для пропозиції)</target>
+      </trans-unit>
       <trans-unit id="chat.participant.localSession">
         <source xml:lang="en">Started a Local chat for @{0}.</source>
         <target>Розпочато локальний чат для @{0}.</target>
@@ -32558,6 +33447,10 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       <trans-unit id="chat.pendingRequests.steeringQueued">
         <source xml:lang="en">Steering</source>
         <target>Керування</target>
+      </trans-unit>
+      <trans-unit id="chat.suggestedRequestAvailable">
+        <source xml:lang="en">Suggested draft available: {0}</source>
+        <target>Пропонований проект доступний: {0}</target>
       </trans-unit>
       <trans-unit id="chatDescription">
         <source xml:lang="en">Ask about your code</source>
@@ -33340,6 +34233,14 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       <trans-unit id="chat.modelPicker.organizationDefaultDescription">
         <source xml:lang="en">Your organization sets {0} as the default for new chats. You can choose another model for this chat.</source>
         <target>Ваша організація встановлює {0} як значення за замовчуванням для нових чатів. Ви можете вибрати іншу модель для цього чату.</target>
+      </trans-unit>
+      <trans-unit id="chat.modelPicker.organizationDefaultLastUsedDescription">
+        <source xml:lang="en">Your organization sets {0} as the default for new chats. New chats start on your own default model or the model you last chose, if you have one.</source>
+        <target>Ваша організація встановлює {0} як значення за замовчуванням для нових чатів. Нові чати починаються на вашій власній моделі за замовчуванням або на моделі, яку ви вибрали останньою, якщо така є.</target>
+      </trans-unit>
+      <trans-unit id="chat.modelPicker.organizationDefaultSoftDescription">
+        <source xml:lang="en">Your organization sets {0} as the default for new chats. If you set your own default model, new chats start on it instead.</source>
+        <target>Ваша організація встановлює {0} як значення за замовчуванням для нових чатів. Якщо ви встановите свою власну модель за замовчуванням, нові чати почнуться з неї замість цього.</target>
       </trans-unit>
     </body>
   </file>
@@ -35173,6 +36074,10 @@ You can stop the agent at any time by clicking the stop button. This applies to 
         <source xml:lang="en">True when the chat is in a contributed chat session that has available 'models' to display.</source>
         <target>Правда, коли чат знаходиться в сесії спільного чату, яка має доступні 'моделі' для відображення.</target>
       </trans-unit>
+      <trans-unit id="chatSessionHasSuggestedRequest">
+        <source xml:lang="en">True when the chat widget's session has a suggested draft in its pending list.</source>
+        <target>Істинно, коли сесія віджета чату має запропонований чернетку у своєму списку очікування.</target>
+      </trans-unit>
       <trans-unit id="chatSessionHasTargetedModels">
         <source xml:lang="en">True when the chat session has language models that target it via targetChatSessionType.</source>
         <target>Істинно, коли чат-сесія має мовні моделі, які націлені на неї через targetChatSessionType.</target>
@@ -35384,10 +36289,6 @@ You can stop the agent at any time by clicking the stop button. This applies to 
       <trans-unit id="chat.defaultConfiguration.policy.manual">
         <source xml:lang="en">Manual permissions</source>
         <target>Ручні дозволи</target>
-      </trans-unit>
-      <trans-unit id="chat.defaultConfiguration.policy.overrideDescription">
-        <source xml:lang="en">Your organization sets {0} as the default for new agent sessions. Your saved preference {1} is preserved but does not apply while this policy is in effect. You can choose other permissions for each session.</source>
-        <target>Ваша організація встановлює {0} як значення за замовчуванням для нових сесій агентів. Ваше збережене налаштування {1} зберігається, але не застосовується, поки ця політика діє. Ви можете вибрати інші дозволи для кожної сесії.</target>
       </trans-unit>
     </body>
   </file>
@@ -36570,6 +37471,734 @@ To make this the starting permission level for new sessions, change the [{0}](co
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/agentsWindow" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.agentsWindow.allow">
+        <source xml:lang="en">Allow</source>
+        <target>Дозволити</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.agentsWindow.skip">
+        <source xml:lang="en">Skip</source>
+        <target>Пропустити</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.agentsWindowTitle">
+        <source xml:lang="en">Agents</source>
+        <target>Агенти</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/automations" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.agentsWindowTitle">
+        <source xml:lang="en">Agents</source>
+        <target>Агенти</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.automations.create">
+        <source xml:lang="en">Create</source>
+        <target>Створити</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.automations.entry">
+        <source xml:lang="en">Automations</source>
+        <target>Автоматизації</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.automations.name">
+        <source xml:lang="en">Summarize yesterday's emails</source>
+        <target>Підсумуйте вчорашні електронні листи</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.automations.prompt">
+        <source xml:lang="en">Summarize the emails I got yesterday. Start with the ones that need an answer from me, and list the rest in one line each.</source>
+        <target>Підсумуйте електронні листи, які я отримав вчора. Почніть з тих, що потребують відповіді від мене, а решту перерахуйте в одному рядку кожен.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.automations.schedule">
+        <source xml:lang="en">Every day at 9:00</source>
+        <target>Щодня о 9:00</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/browser" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.browser.element">
+        <source xml:lang="en">Submit button</source>
+        <target>Кнопка відправлення</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.browser.elementPrompt">
+        <source xml:lang="en">Make this button bigger and green</source>
+        <target>Зробіть цю кнопку більшою і зеленою</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.browser.request">
+        <source xml:lang="en">Build a signup form, and test every change in the browser</source>
+        <target>Створіть форму реєстрації та протестуйте кожну зміну в браузері.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.browser.share">
+        <source xml:lang="en">Share with Agent</source>
+        <target>Поділитися з агентом</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.browser.tested">
+        <source xml:lang="en">Tested in the browser</source>
+        <target>Перевірено в браузері</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/chatEditors" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.chatEditors.firstPrompt">
+        <source xml:lang="en">Fix the failing login test</source>
+        <target>Виправте тест входу, що не проходить.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.chatEditors.moveToEditor">
+        <source xml:lang="en">Move Chat into Editor Area</source>
+        <target>Перемістіть чат у область редактора</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.chatEditors.moveToWindow">
+        <source xml:lang="en">Move Chat into New Window</source>
+        <target>Перемістити чат у нове вікно</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.chatEditors.secondPrompt">
+        <source xml:lang="en">Add tests for sign out</source>
+        <target>Додати тести для виходу з системи</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/checkpoints" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.checkpoints.restore">
+        <source xml:lang="en">Restore Checkpoint</source>
+        <target>Відновити контрольну точку</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.checkpoints.restored">
+        <source xml:lang="en">Checkpoint Restored</source>
+        <target>Контрольна точка відновлена</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/connectors" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.connectors.connectButton">
+        <source xml:lang="en">Connect</source>
+        <target>Підключити</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.connectors.connected">
+        <source xml:lang="en">Connected</source>
+        <target>Підключено</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.connectors.designPrompt">
+        <source xml:lang="en">Build the new checkout page from the Figma design</source>
+        <target>Створіть нову сторінку оформлення замовлення за дизайном з Figma.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.connectors.meetingPrompt">
+        <source xml:lang="en">What did we decide about the checkout page in yesterday's meeting?</source>
+        <target>Що ми вирішили щодо сторінки оформлення замовлення на вчорашній зустрічі?</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.connectors.posted">
+        <source xml:lang="en">Posted in #checkout</source>
+        <target>Опубліковано в #checkout</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.connectors.tab">
+        <source xml:lang="en">Connectors</source>
+        <target>З'єднувачі</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.connectors.teamPrompt">
+        <source xml:lang="en">Tell the team in #checkout that it's ready for review</source>
+        <target>Скажіть команді в #checkout, що це готово до перегляду.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/illustrationKit" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.newSession">
+        <source xml:lang="en">New Session</source>
+        <target>Нова сесія</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/instructions" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.instructions.firstPrompt">
+        <source xml:lang="en">How does the login flow work?</source>
+        <target>Як працює процес входу?</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.instructions.heading">
+        <source xml:lang="en"># How I like to work</source>
+        <target># Як я люблю працювати</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.instructions.rule">
+        <source xml:lang="en">- Keep responses short and simple</source>
+        <target>- Тримайте відповіді короткими та простими</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.instructions.secondPrompt">
+        <source xml:lang="en">And how does sign out work?</source>
+        <target>А як працює вихід?</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/queueAndSteer" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.queue.addToQueue">
+        <source xml:lang="en">Add to Queue</source>
+        <target>Додати до черги</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.queue.queued">
+        <source xml:lang="en">Queued</source>
+        <target>У черзі</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.queue.steerWithMessage">
+        <source xml:lang="en">Steer with Message</source>
+        <target>Керувати з Повідомленням</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.queue.steering">
+        <source xml:lang="en">Steering</source>
+        <target>Керування</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/skills" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.skills.description">
+        <source xml:lang="en">description: Write the release notes</source>
+        <target>опис: Напишіть примітки до випуску</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.skills.longPrompt">
+        <source xml:lang="en">Write the release notes: list the pull requests merged since the last release, group them by feature, and link each one to its issue.</source>
+        <target>Напишіть примітки до випуску: перераховуйте запити на злиття, які були об'єднані з моменту останнього випуску, групуйте їх за функцією та посилайтеся на кожен з них у його питанні.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.skills.prompt">
+        <source xml:lang="en">Write the release notes</source>
+        <target>Напишіть примітки до випуску</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.skills.step1">
+        <source xml:lang="en">1. List the pull requests merged since the last release</source>
+        <target>1. Перерахуйте запити на злиття, які були злиті з моменту останнього релізу</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.skills.step2">
+        <source xml:lang="en">2. Group them by feature</source>
+        <target>2. Групуйте їх за ознакою</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.skills.step3">
+        <source xml:lang="en">3. Link each one to its issue</source>
+        <target>3. Зв'яжіть кожен з них з його проблемою</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.skills.step4">
+        <source xml:lang="en">4. Keep every entry to one line</source>
+        <target>4. Тримайте кожен запис в один рядок</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/illustrations/worktrees" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="copilotPowerUser.agentsWindowTitle">
+        <source xml:lang="en">Agents</source>
+        <target>Агенти</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.branch">
+        <source xml:lang="en">Branch</source>
+        <target>Гілка</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.followUp">
+        <source xml:lang="en">Use the ISO date format instead</source>
+        <target>Використовуйте замість цього формат дати ISO.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.merge">
+        <source xml:lang="en">Merge</source>
+        <target>Злиття</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.merged">
+        <source xml:lang="en">Merged</source>
+        <target>Об'єднано</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.newWorktree">
+        <source xml:lang="en">New Worktree</source>
+        <target>Новий робочий каталог</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.task1">
+        <source xml:lang="en">Fix the date format on invoices</source>
+        <target>Виправте формат дати на рахунках.</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.task2">
+        <source xml:lang="en">Add dark mode to the settings page</source>
+        <target>Додати темний режим на сторінку налаштувань</target>
+      </trans-unit>
+      <trans-unit id="copilotPowerUser.worktrees.task3">
+        <source xml:lang="en">Update the README for the new API</source>
+        <target>Оновіть README для нового API</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/levelUpTopics" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="levelUp.advanced">
+        <source xml:lang="en">Advanced</source>
+        <target>Розширений</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.illustration">
+        <source xml:lang="en">Three sessions in three projects work at the same time in the Agents window. One asks for approval, gets it, and all three finish.</source>
+        <target>Три сесії в трьох проектах працюють одночасно у вікні Агентів. Один запитує затвердження, отримує його, і всі три завершуються.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.keyword">
+        <source xml:lang="en">Agents Window</source>
+        <target>Вікно агентів</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.open">
+        <source xml:lang="en">Open Agents Window</source>
+        <target>Відкрити вікно агентів</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.step1">
+        <source xml:lang="en">Start a session for each task, in any of your projects.</source>
+        <target>Почніть сесію для кожного завдання в будь-якому з ваших проектів.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.step2">
+        <source xml:lang="en">The sessions list shows which ones are working, done, or waiting for your answer.</source>
+        <target>Список сесій показує, які з них працюють, завершені або чекають на вашу відповідь.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.step3">
+        <source xml:lang="en">Review the changes of a session when it's done, and keep the ones you like.</source>
+        <target>Перегляньте зміни сесії, коли вона завершена, та збережіть ті, які вам подобаються.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.summary">
+        <source xml:lang="en">The Agents window is made for working with many agents at once, across all your projects. Instead of waiting for the agent to finish a task, start the next one right away. Every task gets its own session that keeps running in the background, and you step in only when one needs you.</source>
+        <target>Вікно Агентів створене для роботи з багатьма агентами одночасно, у всіх ваших проектах. Замість того, щоб чекати, поки агент завершить завдання, почніть наступне одразу. Кожне завдання отримує власну сесію, яка продовжує працювати у фоновому режимі, і ви втручаєтеся лише тоді, коли це потрібно.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.agentsWindow.title">
+        <source xml:lang="en">Run several agents at once</source>
+        <target>Запустіть кілька агентів одночасно</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.create">
+        <source xml:lang="en">Create an Automation</source>
+        <target>Створити автоматизацію</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.illustration">
+        <source xml:lang="en">The user creates an automation that summarizes yesterday's emails every morning at 9:00. Each morning, a new session starts and does the work on its own.</source>
+        <target>Користувач створює автоматизацію, яка підсумовує вчорашні електронні листи щоранку о 9:00. Щоранку починається нова сесія, яка виконує роботу самостійно.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.keyword">
+        <source xml:lang="en">Automations</source>
+        <target>Автоматизації</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.step1">
+        <source xml:lang="en">Describe the task, such as "Summarize the emails I got yesterday", and choose when it should run, such as every morning at 9:00.</source>
+        <target>Опишіть завдання, наприклад, "Підсумуйте електронні листи, які я отримав учора", і виберіть, коли воно має виконуватись, наприклад, щоранку о 9:00.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.step2">
+        <source xml:lang="en">Every run is a new session that you can review, continue, or archive.</source>
+        <target>Кожен запуск - це нова сесія, яку ви можете переглянути, продовжити або архівувати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.summary">
+        <source xml:lang="en">Automations start a session on a schedule, with a prompt you write once. Use them for the work that comes back every day or week, such as a summary of what you did this week to share with your team, and find the results waiting for you.</source>
+        <target>Автоматизації запускають сесію за розкладом, з підказкою, яку ви пишете один раз. Використовуйте їх для роботи, яка повторюється щодня або щотижня, наприклад, для підсумку того, що ви зробили цього тижня, щоб поділитися з вашою командою, і знаходьте результати, які чекають на вас.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.tip">
+        <source xml:lang="en">Automations get more useful with connectors: with Work IQ, an automation can read your emails and meetings, and with Slack, it can post a summary for your team.</source>
+        <target>Автоматизації стають більш корисними з конекторами: з Work IQ автоматизація може читати ваші електронні листи та зустрічі, а з Slack вона може публікувати підсумок для вашої команди.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.automations.title">
+        <source xml:lang="en">Put recurring work on autopilot</source>
+        <target>Помістіть повторювану роботу на автопілот.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.beginner">
+        <source xml:lang="en">Beginner</source>
+        <target>Початківець</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.ask">
+        <source xml:lang="en">Ask for it:</source>
+        <target>Запитайте про це:</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.askText">
+        <source xml:lang="en">"Build a signup page, and test every change in the browser." Add it to your instructions, and you never have to ask again.</source>
+        <target>"Створіть сторінку реєстрації та протестуйте кожну зміну в браузері." Додайте це до своїх інструкцій, і вам більше ніколи не доведеться запитувати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.illustration">
+        <source xml:lang="en">The agent opens its form in the integrated browser, finds a bug, fixes it, and confirms that the form works. Then the user selects the form's button in the browser and asks to make it bigger and green, and the agent changes it.</source>
+        <target>Агент відкриває свою форму в інтегрованому браузері, знаходить помилку, виправляє її і підтверджує, що форма працює. Потім користувач вибирає кнопку форми в браузері і просить зробити її більшою та зеленою, і агент змінює її.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.keyword">
+        <source xml:lang="en">Browser</source>
+        <target>Браузер</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.open">
+        <source xml:lang="en">Open Browser</source>
+        <target>Відкрити браузер</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.point">
+        <source xml:lang="en">Point at things:</source>
+        <target>Вказуйте на речі:</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.pointText">
+        <source xml:lang="en">select Add Element to Chat in the browser, then click the part of the page you mean.</source>
+        <target>виберіть Додати елемент до чату в браузері, потім клацніть на частину сторінки, яку ви маєте на увазі.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.share">
+        <source xml:lang="en">Share the browser:</source>
+        <target>Поділіться браузером:</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.shareText">
+        <source xml:lang="en">you both see the pages the agent opens. To share a page you opened yourself, select Share with Agent.</source>
+        <target>ви обидва бачите сторінки, які відкриває агент. Щоб поділитися сторінкою, яку ви відкрили самостійно, виберіть Поділитися з агентом.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.summary">
+        <source xml:lang="en">You don't have to test everything the agent builds. When it works on something for the web, such as a website, have it check every change in the integrated browser. It opens the page, clicks through it, finds what's broken, and fixes it before it hands the result back to you.</source>
+        <target>Вам не потрібно тестувати все, що створює агент. Коли він працює над чимось для вебу, наприклад, над веб-сайтом, нехай перевіряє кожну зміну в інтегрованому браузері. Він відкриває сторінку, переходить по ній, знаходить, що зламалося, і виправляє це, перш ніж повернути результат вам.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.browser.title">
+        <source xml:lang="en">Let the agent test its own work</source>
+        <target>Нехай агент перевірить свою власну роботу</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.illustration">
+        <source xml:lang="en">A chat moves from the Chat view into the editor area. The user starts a second chat in the Chat view, and both chats work side by side.</source>
+        <target>Чат переміщується з вигляду Чату в область редактора. Користувач починає другий чат у вигляді Чату, і обидва чати працюють поряд.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.keyword">
+        <source xml:lang="en">Chat Editors</source>
+        <target>Редактори чату</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.open">
+        <source xml:lang="en">New Chat Editor</source>
+        <target>Новий редактор чату</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.step1">
+        <source xml:lang="en">In the Chat view, open More Actions (...) and select Move Chat into Editor Area.</source>
+        <target>У вигляді чату відкрийте Додаткові дії (...) і виберіть Перемістити чат в область редактора.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.step2">
+        <source xml:lang="en">The Chat view is free again: start the next chat there, or open another one with New Chat Editor.</source>
+        <target>Перегляд чату знову безкоштовний: розпочніть наступний чат там або відкрийте інший за допомогою Нового редактора чату.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.step3">
+        <source xml:lang="en">Drag the tabs to arrange chats side by side, like files.</source>
+        <target>Перетягніть вкладки, щоб розташувати чати поруч, як файли.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.summary">
+        <source xml:lang="en">A chat doesn't have to stay in the side bar. Move it into the editor area, and it becomes a tab like any file. Start another chat next to it, and follow both while they work, side by side.</source>
+        <target>Чат не обов'язково має залишатися в боковій панелі. Перемістіть його в область редактора, і він стане вкладкою, як будь-який файл. Розпочніть ще один чат поруч з ним і стежте за обома, поки вони працюють, пліч-о-пліч.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.tip">
+        <source xml:lang="en">Give each chat one topic. Short, focused chats get better answers than one long chat about everything.</source>
+        <target>Дайте кожному чату одну тему. Короткі, зосереджені чати отримують кращі відповіді, ніж один довгий чат про все.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.chatEditors.title">
+        <source xml:lang="en">Follow several chats side by side</source>
+        <target>Слідкуйте за кількома чатами поряд.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.illustration">
+        <source xml:lang="en">An agent edits a file twice. Restoring the checkpoint before the second request undoes its edits and removes it from the chat. A new prompt is sent instead, and the new request makes different edits.</source>
+        <target>Агент редагує файл двічі. Відновлення контрольної точки перед другим запитом скасовує його редагування та видаляє його з чату. Натомість надсилається новий запит, і новий запит вносить інші редагування.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.keyword">
+        <source xml:lang="en">Checkpoints</source>
+        <target>Контрольні пункти</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.step1">
+        <source xml:lang="en">Hover over a request in the chat and select Restore Checkpoint.</source>
+        <target>Наведіть курсор на запит у чаті та виберіть Відновити контрольну точку.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.step2">
+        <source xml:lang="en">The edits of that request and the ones after it are undone.</source>
+        <target>Редагування цього запиту та наступних скасовано.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.step3">
+        <source xml:lang="en">Send a new request to continue from the checkpoint.</source>
+        <target>Надішліть новий запит, щоб продовжити з контрольної точки.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.summary">
+        <source xml:lang="en">Every request you send saves a checkpoint: a snapshot of your files right before the agent starts working. If a change goes the wrong way, you don't have to undo it by hand. Restore the checkpoint, and your files go back to how they were.</source>
+        <target>Кожен запит, який ви надсилаєте, зберігає контрольну точку: знімок ваших файлів безпосередньо перед тим, як агент починає працювати. Якщо зміна йде не так, вам не потрібно скасовувати її вручну. Відновіть контрольну точку, і ваші файли повернуться до попереднього стану.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.tip">
+        <source xml:lang="en">Checkpoints make it safe to experiment. Try the bold idea first; you can always go back.</source>
+        <target>Контрольні точки роблять експерименти безпечними. Спробуйте спочатку сміливу ідею; ви завжди можете повернутися назад.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.checkpoints.title">
+        <source xml:lang="en">Undo agent changes with checkpoints</source>
+        <target>Скасувати зміни агента з контрольними точками</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.atlassian">
+        <source xml:lang="en">"Which Jira bugs are still open for the checkout page?"</source>
+        <target>"Які баги Jira ще відкриті для сторінки оформлення замовлення?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.browse">
+        <source xml:lang="en">Browse all connectors</source>
+        <target>Переглянути всі конектори</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.connect">
+        <source xml:lang="en">Connect {0}</source>
+        <target>Підключити {0}</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.figma">
+        <source xml:lang="en">"Build the new checkout page from the Figma design."</source>
+        <target>"Створіть нову сторінку оформлення замовлення за дизайном з Figma."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.illustration">
+        <source xml:lang="en">After connecting Work IQ, Figma, and Slack, the agent finds what a meeting decided about the checkout page, builds the page from its Figma design, and tells the team on Slack that it's ready.</source>
+        <target>Після підключення Work IQ, Figma та Slack, агент знаходить, що було вирішено на зустрічі щодо сторінки оформлення замовлення, створює сторінку за її дизайном у Figma та повідомляє команді в Slack, що вона готова.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.keyword">
+        <source xml:lang="en">Connectors</source>
+        <target>З'єднувачі</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.linear">
+        <source xml:lang="en">"Create Linear issues for the follow-ups from this change."</source>
+        <target>"Створіть лінійні проблеми для подальших дій з цього зміни."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.notion">
+        <source xml:lang="en">"Add the new checkout page to the release notes in Notion."</source>
+        <target>"Додайте нову сторінку оформлення замовлення до нотаток про реліз у Notion."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.slack">
+        <source xml:lang="en">"Tell the team in #checkout that it's ready for review."</source>
+        <target>"Скажіть команді в #checkout, що це готово до перегляду."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.stepsTitle">
+        <source xml:lang="en">Then just ask</source>
+        <target>Тоді просто запитайте</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.summary">
+        <source xml:lang="en">Connectors bring what lives in your other tools into chat. Connect a tool once, and the agent can look up your meetings and emails, read designs, and talk to your team for you, instead of you copying things over.</source>
+        <target>Конектори приносять те, що є у ваших інших інструментах, у чат. Підключіть інструмент один раз, і агент зможе переглядати ваші зустрічі та електронні листи, читати дизайни та спілкуватися з вашою командою за вас, замість того щоб вам копіювати інформацію.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.title">
+        <source xml:lang="en">Connect the tools you use every day</source>
+        <target>Підключіть інструменти, які ви використовуєте щодня.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.workIq">
+        <source xml:lang="en">"What did we decide about the checkout page in yesterday's meeting?"</source>
+        <target>"Що ми вирішили щодо сторінки оформлення замовлення на вчорашній зустрічі?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.workspaceFile">
+        <source xml:lang="en">Your workspace has {0}, so {1} is a good connector to start with.</source>
+        <target>Ваше робоче середовище має {0}, тому {1} є хорошим з'єднувачем, з якого можна почати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.workspacePackage">
+        <source xml:lang="en">Your workspace uses {0}, so {1} is a good connector to start with.</source>
+        <target>Ваш робочий простір використовує {0}, тому {1} є хорошим з'єднувачем, з якого можна почати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.create">
+        <source xml:lang="en">Create Instructions</source>
+        <target>Створити інструкції</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.illustration">
+        <source xml:lang="en">The agent answers a question with a very long explanation. The user adds the instruction "Keep responses short and simple". The agent uses the instruction for the next question, and answers in two lines.</source>
+        <target>Агент відповідає на запитання дуже довгим поясненням. Користувач додає інструкцію "Зберігайте відповіді короткими та простими". Агент використовує цю інструкцію для наступного запитання і відповідає у двох рядках.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.keyword">
+        <source xml:lang="en">Instructions</source>
+        <target>Інструкції</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.open">
+        <source xml:lang="en">Show my instructions</source>
+        <target>Показати мої інструкції</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.project">
+        <source xml:lang="en">For a project,</source>
+        <target>Для проекту,</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.projectText">
+        <source xml:lang="en">add rules to a file in your repository, such as AGENTS.md: "Use the components in src/ui instead of plain HTML" or "Never put API keys or passwords in code". Everyone who works on the project gets the same results.</source>
+        <target>додайте правила до файлу у вашому репозиторії, такі як AGENTS.md: "Використовуйте компоненти з src/ui замість простого HTML" або "Ніколи не вставляйте API ключі чи паролі в код". Усі, хто працює над проектом, отримують однакові результати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.prompt">
+        <source xml:lang="en">Create an instruction file that ensures that </source>
+        <target>Створіть файл інструкцій, який забезпечує, що</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.summary">
+        <source xml:lang="en">Instructions are files that tell the agent how you want it to work. The agent reads them with every request, so you stop repeating yourself and get results that fit from the start.</source>
+        <target>Інструкції — це файли, які вказують агенту, як ви хочете, щоб він працював. Агент читає їх з кожним запитом, щоб ви не повторювалися і отримували результати, які підходять з самого початку.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.tip">
+        <source xml:lang="en">Keep each rule short and specific. When you correct the agent on the same thing twice, it's a rule worth adding.</source>
+        <target>Тримайте кожне правило коротким і конкретним. Коли ви виправляєте агента з одного й того ж питання двічі, це правило варто додати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.title">
+        <source xml:lang="en">Teach the agent your project's rules</source>
+        <target>Навчіть агента правила вашого проєкту.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.user">
+        <source xml:lang="en">For yourself,</source>
+        <target>Для себе,</target>
+      </trans-unit>
+      <trans-unit id="levelUp.instructions.userText">
+        <source xml:lang="en">add user instructions that apply in every project: "Keep responses short and simple", "Ask before you add a new dependency", or "Explain your plan before you change more than a few files".</source>
+        <target>додати інструкції для користувачів, які застосовуються в кожному проекті: "Тримайте відповіді короткими та простими", "Запитуйте, перш ніж додати нову залежність", або "Поясніть свій план, перш ніж змінити більше ніж кілька файлів".</target>
+      </trans-unit>
+      <trans-unit id="levelUp.intermediate">
+        <source xml:lang="en">Intermediate</source>
+        <target>Середній</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.illustration">
+        <source xml:lang="en">While the agent works, one follow-up steers the running request and another waits in the queue until the request is done.</source>
+        <target>Поки агент працює, один запит на подальші дії керує виконанням запиту, а інший чекає в черзі, поки запит не буде завершено.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.keyword">
+        <source xml:lang="en">Queue and Steer</source>
+        <target>Черга та Керування</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.queue">
+        <source xml:lang="en">Add to Queue</source>
+        <target>Додати до черги</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.queueText">
+        <source xml:lang="en">waits, and is sent as soon as the current request is done.</source>
+        <target>чекає і надсилається, як тільки поточний запит буде виконано.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.steer">
+        <source xml:lang="en">Steer with Message</source>
+        <target>Керувати з повідомленням</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.steerText">
+        <source xml:lang="en">joins the running request after the agent's next step, so the agent can change course right away.</source>
+        <target>приєднується до запиту на виконання після наступного кроку агента, щоб агент міг відразу змінити напрямок.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.summary">
+        <source xml:lang="en">You don't have to wait for a request to finish before you send the next message. Type it while the agent works, and decide whether it should change what the agent is doing now or wait for its turn.</source>
+        <target>Вам не потрібно чекати, поки запит завершиться, перш ніж надіслати наступне повідомлення. Наберіть його, поки агент працює, і вирішіть, чи має це змінити те, що агент робить зараз, чи чекати своєї черги.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.tip">
+        <source xml:lang="en">Queue up the next few tasks before you take a break, and come back to all of them done.</source>
+        <target>Ставте в чергу наступні кілька завдань перед тим, як зробити перерву, і поверніться до всіх з них, коли вони будуть виконані.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.queueAndSteer.title">
+        <source xml:lang="en">Keep talking while the agent works</source>
+        <target>Продовжуйте говорити, поки агент працює.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.browse">
+        <source xml:lang="en">Show my skills</source>
+        <target>Показати мої навички</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.create">
+        <source xml:lang="en">Create a Skill</source>
+        <target>Створити навичку</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.illustration">
+        <source xml:lang="en">The user explains in a long request, twice, how to write the release notes. The steps become a skill, and from then on "Write the release notes" is enough: the agent uses the skill on its own.</source>
+        <target>Користувач двічі пояснює в довгому запиті, як написати примітки до випуску. Кроки стають навичкою, і з того часу "Написати примітки до випуску" є достатньо: агент використовує навичку самостійно.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.keyword">
+        <source xml:lang="en">Skills</source>
+        <target>Навички</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.prompt">
+        <source xml:lang="en">Create a skill for </source>
+        <target>Створіть навичку для</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.step1">
+        <source xml:lang="en">Notice when you explain the same task in chat again and again.</source>
+        <target>Зверніть увагу, коли ви знову і знову пояснюєте одне й те саме завдання в чаті.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.step2">
+        <source xml:lang="en">Turn it into a skill: describe the steps, the files involved, and what done looks like.</source>
+        <target>Перетворіть це на навичку: опишіть кроки, файли, які беруть участь, і як виглядає завершене завдання.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.step3">
+        <source xml:lang="en">Next time, just ask. The agent finds the matching skill on its own.</source>
+        <target>Наступного разу просто запитайте. Агент знаходить відповідну навичку самостійно.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.summary">
+        <source xml:lang="en">A skill teaches the agent how to do one task well, such as writing release notes or adding an API endpoint. Unlike instructions, the agent loads a skill only when a request needs it. So you can have many skills, and a short request is enough to use one.</source>
+        <target>Навичка навчає агента, як добре виконувати одне завдання, наприклад, писати примітки до випуску або додавати API-інтерфейс. На відміну від інструкцій, агент завантажує навичку лише тоді, коли в запиті є потреба в ній. Тож ви можете мати багато навичок, і короткий запит достатній, щоб використати одну з них.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.skills.title">
+        <source xml:lang="en">Turn repeated requests into skills</source>
+        <target>Перетворіть повторювані запити на навички</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.illustration">
+        <source xml:lang="en">In the Agents window, the user sends three tasks one after the other, each in a new worktree. While the others work, the user asks the first session for a change, then merges it. The other sessions are merged as soon as they're done.</source>
+        <target>У вікні Агентів користувач надсилає три завдання одне за одним, кожне в новому робочому дереві. Поки інші працюють, користувач запитує першу сесію про зміну, а потім об'єднує її. Інші сесії об'єднуються, як тільки вони завершені.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.keyword">
+        <source xml:lang="en">Worktrees</source>
+        <target>Робочі дерева</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.step1">
+        <source xml:lang="en">When you start a session in the Agents window, choose New Worktree instead of Branch.</source>
+        <target>Коли ви починаєте сесію у вікні Агентів, виберіть Новий робочий каталог замість Гілки.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.step2">
+        <source xml:lang="en">Every session is a chat: keep asking for changes until you like the result.</source>
+        <target>Кожна сесія — це спілкування: продовжуйте просити про зміни, поки вам не сподобається результат.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.step3">
+        <source xml:lang="en">Merge a session as soon as it's ready. The others keep working.</source>
+        <target>Об'єднайте сесію, як тільки вона буде готова. Інші продовжують працювати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.summary">
+        <source xml:lang="en">Get more done by running several tasks at the same time, without them getting in each other's way. With a worktree, an agent works in its own copy of your code, on its own branch, while your main folder stays as it is. As soon as a task is ready, merge it, while the others keep working.</source>
+        <target>Зробіть більше, виконуючи кілька завдань одночасно, не заважаючи одне одному. З worktree агент працює у своїй власній копії вашого коду, на своїй власній гілці, тоді як ваша основна папка залишається незмінною. Як тільки завдання готове, об'єднайте його, поки інші продовжують працювати.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.tip">
+        <source xml:lang="en">After you send a task, think of another change the agent could make at the same time. Choose New Worktree when you send it, then switch between both tasks whenever one of them needs you.</source>
+        <target>Після того, як ви надішлете завдання, подумайте про ще одну зміну, яку агент міг би зробити в той же час. Виберіть New Worktree, коли ви його надсилаєте, а потім перемикайтеся між обома завданнями, коли одне з них потребує вас.</target>
+      </trans-unit>
+      <trans-unit id="levelUp.worktrees.title">
+        <source xml:lang="en">Give each agent its own copy of your code</source>
+        <target>Дайте кожному агенту його власну копію вашого коду.</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/workbench/contrib/chat/common/levelUp/levelUpWorkspaceConnectors" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="levelUp.connectors.algolia">
+        <source xml:lang="en">"Which searches found nothing this week?"</source>
+        <target>"Які пошуки не дали результатів цього тижня?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.azureDevOps">
+        <source xml:lang="en">"Which work items are assigned to me in this sprint?"</source>
+        <target>"Які робочі елементи призначені мені в цьому спринті?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.buildkite">
+        <source xml:lang="en">"Why did the last build on main fail?"</source>
+        <target>"Чому останнє збирання на main не вдалося?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.clickhouse">
+        <source xml:lang="en">"Which tables take up the most space?"</source>
+        <target>"Які таблиці займають найбільше місця?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.cloudflare">
+        <source xml:lang="en">"Show me the errors my Worker logged in the last hour."</source>
+        <target>"Покажи мені помилки, які мій працівник зафіксував за останню годину."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.cypress">
+        <source xml:lang="en">"Which tests failed in the last Cypress Cloud run, and why?"</source>
+        <target>"Які тести не пройшли в останньому запуску Cypress Cloud і чому?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.launchdarkly">
+        <source xml:lang="en">"Turn on the new checkout flag for internal users."</source>
+        <target>"Увімкніть новий прапорець оформлення замовлення для внутрішніх користувачів."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.neon">
+        <source xml:lang="en">"Create a branch of the database to try this migration on."</source>
+        <target>"Створіть гілку бази даних, щоб спробувати цю міграцію."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.netlify">
+        <source xml:lang="en">"Why did the last deploy of the site fail?"</source>
+        <target>"Чому останнє розгортання сайту не вдалося?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.planetscale">
+        <source xml:lang="en">"Which queries were the slowest this week?"</source>
+        <target>"Які запити були найповільнішими цього тижня?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.sanity">
+        <source xml:lang="en">"Find the blog posts that don't have a cover image."</source>
+        <target>"Знайдіть блоги, які не мають обкладинки."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.semgrep">
+        <source xml:lang="en">"Check this change for security issues."</source>
+        <target>"Перевірте цю зміну на наявність проблем з безпекою."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.sentry">
+        <source xml:lang="en">"Which new errors are the most common since the last release?"</source>
+        <target>"Які нові помилки є найпоширенішими з моменту останнього випуску?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.statsig">
+        <source xml:lang="en">"How is the new checkout experiment doing?"</source>
+        <target>"Як проходить новий експеримент з оформленням замовлення?"</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.supabase">
+        <source xml:lang="en">"Add a profiles table to the database, with a row for each user."</source>
+        <target>"Додайте таблицю профілів до бази даних, з рядком для кожного користувача."</target>
+      </trans-unit>
+      <trans-unit id="levelUp.connectors.vercel">
+        <source xml:lang="en">"Why did the latest preview deployment fail?"</source>
+        <target>"Чому не вдалося останнє попереднє розгортання?"</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/common/model/chatModel" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="codeCitation">
@@ -36648,9 +38277,13 @@ To make this the starting permission level for new sessions, change the [{0}](co
   </file>
   <file original="src/vs/workbench/contrib/chat/common/modelSelection" source-language="en" datatype="plaintext" target-language="uk">
     <body>
-      <trans-unit id="chat.defaultModel.policyOverrideDescription">
-        <source xml:lang="en">Your organization sets "{0}" as the default for new conversations. Your saved preference "{1}" is preserved but does not apply while this policy is in effect. You can choose another model for each conversation.</source>
-        <target>Ваша організація встановлює "{0}" як за замовчуванням для нових розмов. Ваше збережене налаштування "{1}" зберігається, але не застосовується, поки ця політика діє. Ви можете вибрати іншу модель для кожної розмови.</target>
+      <trans-unit id="chat.defaultModel.organizationDefaultLastUsed">
+        <source xml:lang="en">Your organization sets "{0}" as the default for new chats. If you set a model here, new chats start on it instead. Otherwise, they start on the model you last chose, if you have one.</source>
+        <target>Ваша організація встановлює "{0}" як стандартне для нових чатів. Якщо ви встановите модель тут, нові чати почнуться на ній замість цього. В іншому випадку, вони почнуться на моделі, яку ви обрали останньою, якщо така є.</target>
+      </trans-unit>
+      <trans-unit id="chat.defaultModel.organizationDefaultSoft">
+        <source xml:lang="en">Your organization sets "{0}" as the default for new chats. If you set a model here, new chats start on it instead.</source>
+        <target>Ваша організація встановлює "{0}" як значення за замовчуванням для нових чатів. Якщо ви встановите модель тут, нові чати починатимуться з неї замість цього.</target>
       </trans-unit>
       <trans-unit id="chat.defaultModel.policyValueDescription">
         <source xml:lang="en">Your organization sets "{0}" as the default for new conversations. You can choose another model for each conversation.</source>
@@ -37036,6 +38669,10 @@ To make this the starting permission level for new sessions, change the [{0}](co
   </file>
   <file original="src/vs/workbench/contrib/chat/common/plugins/pluginMarketplaceService" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="archivePluginNotSupported">
+        <source xml:lang="en">Archive-based plugins cannot be installed by the Local harness. Switch to the Copilot harness to install this plugin.</source>
+        <target>Плагіни на основі архіву не можуть бути встановлені локальним хардом. Перейдіть на хард Copilot, щоб встановити цей плагін.</target>
+      </trans-unit>
       <trans-unit id="pluginMarketplace.httpReadFailed">
         <source xml:lang="en">Unable to read marketplace '{0}' (HTTP {1}).</source>
         <target>Неможливо прочитати ринок '{0}' (HTTP {1}).</target>
@@ -40321,6 +41958,26 @@ Example: `['src/**/*.ts', 'test/**']`</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/electron-browser/agentSessions/agentsWindowEntryPointSpotlight" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="chat.agentsWindowEntryPoint.description">
+        <source xml:lang="en">It opens with this folder, ready for you to start a new task.</source>
+        <target>Він відкривається з цією папкою, готовою для вас, щоб розпочати нове завдання.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentsWindowEntryPoint.title">
+        <source xml:lang="en">Open the Agents Window Here</source>
+        <target>Відкрийте вікно агентів тут</target>
+      </trans-unit>
+      <trans-unit id="chat.agentsWindowEntryPoint.understood">
+        <source xml:lang="en">Understood</source>
+        <target>Зрозуміло</target>
+      </trans-unit>
+      <trans-unit id="chat.showAgentsWindowEntryPoint">
+        <source xml:lang="en">Show Where to Open the Agents Window</source>
+        <target>Показати, де відкрити вікно агентів</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/electron-browser/agentSessions/agentsWindowInvitation" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="agentsWindowInvitation.mute">
@@ -40483,6 +42140,62 @@ Example: `['src/**/*.ts', 'test/**']`</source>
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/workbench/contrib/chat/electron-browser/gitHubEnvironmentDevTunnel" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="gitHubEnvironmentDevTunnel.failed">
+        <source xml:lang="en">The Dev Tunnel on the shared computer couldn't start. See the Remote Tunnel Service log on the shared computer for details.</source>
+        <target>Тунель розробника на спільному комп'ютері не зміг запуститися. Перегляньте журнал служби віддаленого тунелю на спільному комп'ютері для отримання деталей.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signIn">
+        <source xml:lang="en">Sign In</source>
+        <target>Увійти</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInAccountMismatch">
+        <source xml:lang="en">You signed in to Dev Tunnels with the GitHub account '{0}', but this computer is shared with the GitHub account '{1}'. Sign in with '{1}' instead.</source>
+        <target>Ви увійшли в Dev Tunnels з обліковим записом GitHub '{0}', але цей комп'ютер спільний з обліковим записом GitHub '{1}'. Увійдіть з '{1}' замість цього.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInAccountMismatchNoAccount">
+        <source xml:lang="en">You signed in to Dev Tunnels with the GitHub account '{0}', but this computer is shared with a different GitHub account. Sign in with that account instead.</source>
+        <target>Ви увійшли в Dev Tunnels з обліковим записом GitHub '{0}', але цей комп'ютер спільний з іншим обліковим записом GitHub. Увійдіть з цим обліковим записом замість цього.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInAgain">
+        <source xml:lang="en">Sign In Again</source>
+        <target>Увійти знову</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInFailed">
+        <source xml:lang="en">Couldn't sign in to Dev Tunnels: {0}</source>
+        <target>Не вдалося увійти до Dev Tunnels: {0}</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInRejected">
+        <source xml:lang="en">Dev Tunnels rejected the sign-in that VS Code on the shared computer has for the GitHub account that the computer is shared with. On the shared computer, run 'Remote Tunnels: Turn on Remote Tunnel Access...' from the Command Palette and sign in with that account again, then retry.</source>
+        <target>Dev Tunnels відхилив вхід, який VS Code на спільному комп'ютері має для облікового запису GitHub, з яким комп'ютер спільно використовується. На спільному комп'ютері запустіть 'Remote Tunnels: Увімкнути доступ до віддаленого тунелю...' з палітри команд і знову увійдіть з цим обліковим записом, а потім спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInRequest">
+        <source xml:lang="en">VS Code on another computer asked to share this computer through a Dev Tunnel, so that its editor windows can open folders on this computer. Sign in to Dev Tunnels with the GitHub account '{0}', which this computer is shared with?</source>
+        <target>VS Code на іншому комп'ютері запропонував поділитися цим комп'ютером через Dev Tunnel, щоб його вікна редактора могли відкривати папки на цьому комп'ютері. Увійдіть у Dev Tunnels за допомогою облікового запису GitHub '{0}', з яким цей комп'ютер поділено?</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInRequestNoAccount">
+        <source xml:lang="en">VS Code on another computer asked to share this computer through a Dev Tunnel, so that its editor windows can open folders on this computer. Sign in to Dev Tunnels with the GitHub account that this computer is shared with?</source>
+        <target>VS Code на іншому комп'ютері запропонував поділитися цим комп'ютером через Dev Tunnel, щоб його вікна редактора могли відкривати папки на цьому комп'ютері. Увійти в Dev Tunnels з обліковим записом GitHub, з яким цей комп'ютер поділений?</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signInRequired">
+        <source xml:lang="en">VS Code on the shared computer has no Dev Tunnels sign-in for the GitHub account that the computer is shared with. On the shared computer, run 'Remote Tunnels: Turn on Remote Tunnel Access...' from the Command Palette and sign in with that account, then try again.</source>
+        <target>VS Code на спільному комп'ютері не має входу в Dev Tunnels для облікового запису GitHub, з яким комп'ютер спільний. На спільному комп'ютері запустіть 'Remote Tunnels: Увімкнути доступ до віддаленого тунелю...' з палітри команд і увійдіть з цим обліковим записом, потім спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.signedIn">
+        <source xml:lang="en">VS Code on this computer is now signed in to Dev Tunnels with the GitHub account '{0}'. You can try again on the other computer.</source>
+        <target>VS Code на цьому комп'ютері тепер увійшов у Dev Tunnels з обліковим записом GitHub '{0}'. Ви можете спробувати ще раз на іншому комп'ютері.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.timedOut">
+        <source xml:lang="en">The Dev Tunnel on the shared computer didn't connect in time. See the Remote Tunnel Service log on the shared computer for details.</source>
+        <target>Тунель розробника на спільному комп'ютері не підключився вчасно. Перегляньте журнал служби віддаленого тунелю на спільному комп'ютері для отримання деталей.</target>
+      </trans-unit>
+      <trans-unit id="gitHubEnvironmentDevTunnel.unsupported">
+        <source xml:lang="en">VS Code on the shared computer doesn't support Dev Tunnels.</source>
+        <target>VS Code на спільному комп'ютері не підтримує Dev Tunnels.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/chat/electron-browser/remoteConnectionsSharing" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="remoteConnections.devTunnel.detail">
@@ -40501,9 +42214,9 @@ Example: `['src/**/*.ts', 'test/**']`</source>
         <source xml:lang="en">Disabled by your organization. Contact your administrator to enable GitHub Environments.</source>
         <target>Вимкнено вашою організацією. Зверніться до свого адміністратора, щоб увімкнути GitHub Environments.</target>
       </trans-unit>
-      <trans-unit id="remoteConnections.githubEnvironment.unavailable">
-        <source xml:lang="en">GitHub Environments are currently unavailable.</source>
-        <target>GitHub середовища наразі недоступні.</target>
+      <trans-unit id="remoteConnections.githubEnvironment.requireSSOUnsatisfied">
+        <source xml:lang="en">Requires an account in an organization approved by your administrator to enable GitHub Environments.</source>
+        <target>Потрібен обліковий запис в організації, схваленій вашим адміністратором, щоб увімкнути GitHub Environments.</target>
       </trans-unit>
       <trans-unit id="remoteConnections.invalidName">
         <source xml:lang="en">Enter a sharing name without control characters.</source>
@@ -40532,6 +42245,14 @@ Example: `['src/**/*.ts', 'test/**']`</source>
       <trans-unit id="remoteConnections.setupFailed">
         <source xml:lang="en">Couldn't change sharing. Check your settings and try again.</source>
         <target>Не вдалося змінити налаштування спільного доступу. Перевірте свої налаштування та спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="remoteConnections.switch.devTunnelDetail">
+        <source xml:lang="en">Shared through a Dev Tunnel. Turning this off stops it. Turning it on again shares as a GitHub environment.</source>
+        <target>Спільно через Dev Tunnel. Вимкнення цього зупиняє його. Увімкнення знову ділиться як середовище GitHub.</target>
+      </trans-unit>
+      <trans-unit id="remoteConnections.switch.githubEnvironmentDetail">
+        <source xml:lang="en">Share as a GitHub environment. Connect from VS Code, the browser-based Agents window, or supported Copilot clients.</source>
+        <target>Поділіться як середовищем GitHub. Підключайтеся з VS Code, вікна агентів на базі браузера або підтримуваних клієнтів Copilot.</target>
       </trans-unit>
     </body>
   </file>
@@ -40591,7 +42312,7 @@ Example: `['src/**/*.ts', 'test/**']`</source>
       </trans-unit>
       <trans-unit id="remoteConnections.githubEnvironment">
         <source xml:lang="en">GitHub Environments</source>
-        <target>Зареєструйте цей пристрій як середовище GitHub для доступу до віддалених агентів (попередній перегляд). Віддалені клієнти отримують доступ з правами довіреного власника до сесій, інструментів та ресурсів робочого простору. Дії сесії відображаються в GitHub для каталогізації та зберігання історії. Зміст розмови не шифрується з кінця в кінець.</target>
+        <target>Зареєструйте цей комп'ютер як середовище GitHub для доступу віддалених агентів. Віддалені клієнти отримують доступ з правами довіреного власника до сесій, інструментів та ресурсів робочого простору. Дії сесії відображаються в GitHub для зберігання каталогу та історії. Зміст розмови не зашифрований з кінця в кінець.</target>
       </trans-unit>
       <trans-unit id="remoteConnections.githubEnvironmentMethod">
         <source xml:lang="en">GitHub Environment</source>
@@ -40637,10 +42358,6 @@ Example: `['src/**/*.ts', 'test/**']`</source>
         <source xml:lang="en">GitHub Environments is disabled by your organization. {0}</source>
         <target>GitHub Environments вимкнено у вашій організації. {0}</target>
       </trans-unit>
-      <trans-unit id="remoteConnections.preview">
-        <source xml:lang="en">Preview</source>
-        <target>Попередній перегляд</target>
-      </trans-unit>
       <trans-unit id="remoteConnections.registeredEnvironment">
         <source xml:lang="en">Registered as GitHub environment: {0}</source>
         <target>Зареєстровано як середовище GitHub: {0}</target>
@@ -40649,9 +42366,21 @@ Example: `['src/**/*.ts', 'test/**']`</source>
         <source xml:lang="en">Rename Remote Environment</source>
         <target>Змінити назву спільного доступу</target>
       </trans-unit>
+      <trans-unit id="remoteConnections.requireSSOFooter">
+        <source xml:lang="en">GitHub Environments requires an account in an organization approved by your administrator. {0}</source>
+        <target>GitHub Environments вимагає обліковий запис в організації, затвердженій вашим адміністратором. {0}</target>
+      </trans-unit>
+      <trans-unit id="remoteConnections.shareThisComputer">
+        <source xml:lang="en">Share This Computer</source>
+        <target>Поділитися цим комп'ютером</target>
+      </trans-unit>
       <trans-unit id="remoteConnections.sharedTunnel">
         <source xml:lang="en">Shared as Dev Tunnel: {0}</source>
         <target>Поділено як Dev Tunnel: {0}</target>
+      </trans-unit>
+      <trans-unit id="remoteConnections.sharingName">
+        <source xml:lang="en">Sharing name: {0}</source>
+        <target>Ім'я для спільного використання: {0}</target>
       </trans-unit>
       <trans-unit id="remoteConnections.viewManagedSetting">
         <source xml:lang="en">View the Organization-Managed GitHub Environments Setting</source>
@@ -40716,6 +42445,10 @@ Example: `['src/**/*.ts', 'test/**']`</source>
       <trans-unit id="chat.remoteConnections.compactMenu">
         <source xml:lang="en">Controls whether the Remote Connections menu shows each connection method on a single line, with its explanation on hover.</source>
         <target>Контролює, чи меню Дистанційні з'єднання показує кожен метод з'єднання в одному рядку, з його поясненням при наведенні.</target>
+      </trans-unit>
+      <trans-unit id="chat.remoteConnections.offerDevTunnel">
+        <source xml:lang="en">Controls whether the Agents window's Remote Connections menu and the Remote Environments editor offer Dev Tunnel as a connection method when GitHub Environments can be chosen. When off, they show a switch that shares this computer as a GitHub environment, and turning it off also stops a Dev Tunnel that shares this computer.</source>
+        <target>Контролює, чи меню Remote Connections вікна Agents та редактор Remote Environments пропонують Dev Tunnel як метод підключення, коли можна вибрати GitHub Environments. Коли вимкнено, вони показують перемикач, який ділиться цим комп'ютером як GitHub середовищем, а його вимкнення також зупиняє Dev Tunnel, що ділиться цим комп'ютером.</target>
       </trans-unit>
       <trans-unit id="chat.remoteConnections.showConnectedDevices">
         <source xml:lang="en">Controls whether the Remote Connections button shows how many other devices are connected while this computer is shared.</source>

@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="src/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="layoutSettingsDelete">
+        <source xml:lang="en">The settings of a layout are deleted with the layout.</source>
+        <target>Налаштування макета видаляються разом з макетом.</target>
+      </trans-unit>
+      <trans-unit id="layoutSettingsFolder">
+        <source xml:lang="en">The resource is a folder.</source>
+        <target>Ресурс - це папка.</target>
+      </trans-unit>
+      <trans-unit id="layoutSettingsNotFound">
+        <source xml:lang="en">The layout does not exist.</source>
+        <target>Макет не існує.</target>
+      </trans-unit>
+      <trans-unit id="layoutSettingsRename">
+        <source xml:lang="en">The settings of a layout cannot be moved.</source>
+        <target>Налаштування макета не можуть бути переміщені.</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/workbench/contrib/namedLayouts/browser/namedLayouts" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="activeNamedLayout">
@@ -18,9 +38,17 @@
         <source xml:lang="en">Active</source>
         <target>Активний</target>
       </trans-unit>
+      <trans-unit id="activeLayoutControl">
+        <source xml:lang="en">Layout: {0}</source>
+        <target>Макет: {0}</target>
+      </trans-unit>
       <trans-unit id="createdLayout">
         <source xml:lang="en">Created layout {0} and switched to it.</source>
         <target>Створено макет {0} і переключено на нього.</target>
+      </trans-unit>
+      <trans-unit id="customizeLayout">
+        <source xml:lang="en">Customize Layout...</source>
+        <target>Налаштувати макет...</target>
       </trans-unit>
       <trans-unit id="deleteActiveLayoutDetail">
         <source xml:lang="en">It is the active layout, so the window switches to the default layout.</source>
@@ -47,6 +75,14 @@
         <source xml:lang="en">Deleted layout {0}.</source>
         <target>Видалено макет {0}.</target>
       </trans-unit>
+      <trans-unit id="layoutControl">
+        <source xml:lang="en">Layout</source>
+        <target>Макет</target>
+      </trans-unit>
+      <trans-unit id="layoutDensity">
+        <source xml:lang="en">Layout Density</source>
+        <target>Щільність макета</target>
+      </trans-unit>
       <trans-unit id="layoutName">
         <source xml:lang="en">Layout name</source>
         <target>Назва макета</target>
@@ -59,13 +95,21 @@
         <source xml:lang="en">A layout with the name {0} already exists.</source>
         <target>Макет з назвою {0} вже існує.</target>
       </trans-unit>
+      <trans-unit id="layoutNameIcon">
+        <source xml:lang="en">A layout name can't contain icon syntax such as {0}.</source>
+        <target>Ім'я макета не може містити синтаксис іконки, такий як {0}.</target>
+      </trans-unit>
       <trans-unit id="layoutNoLongerExists">
         <source xml:lang="en">The layout {0} no longer exists.</source>
         <target>Макет {0} більше не існує.</target>
       </trans-unit>
       <trans-unit id="namedLayouts.enabled">
-        <source xml:lang="en">Controls whether the layout of a window can be saved as a named layout, and whether a window can switch between named layouts. A named layout contains the arrangement of the side bars, the panel and the editor groups, and the views pinned to them. Changes made while a named layout is active are saved into that layout.</source>
-        <target>Контролює, чи можна зберегти макет вікна як іменований макет, і чи може вікно перемикатися між іменованими макетами. Іменований макет містить розташування бічних панелей, панелі та груп редакторів, а також види, закріплені за ними. Зміни, внесені під час активного іменованого макета, зберігаються в цей макет.</target>
+        <source xml:lang="en">Controls whether the layout of a window can be saved as a named layout, and whether a window can switch between named layouts. A named layout contains the arrangement of the side bars, the panel and the editor groups, the views pinned to them, and the layout settings that it changes, such as whether editors show tabs. Changes made while a named layout is active are saved into that layout. While enabled, the layout control in the title bar is a single button with a menu of the layouts, in place of what `#workbench.layoutControl.type#` configures.</source>
+        <target>Контролює, чи може макет вікна бути збережений як іменований макет, і чи може вікно перемикатися між іменованими макетами. Іменований макет містить розташування бічних панелей, панелі та груп редакторів, перегляди, закріплені за ними, а також налаштування макета, які він змінює, такі як те, чи показують редактори вкладки. Зміни, внесені під час активного іменованого макета, зберігаються в цьому макеті. Поки увімкнено, елемент керування макетом у заголовку є одною кнопкою з меню макетів, замість того, що налаштовує `#workbench.layoutControl.type#`.</target>
+      </trans-unit>
+      <trans-unit id="namedLayoutsIcon">
+        <source xml:lang="en">Icon of the layout control in the title bar while named layouts are enabled.</source>
+        <target>Іконка елемента управління макетом у заголовку, коли активовані іменовані макети.</target>
       </trans-unit>
       <trans-unit id="newLayout">
         <source xml:lang="en">New Layout...</source>
@@ -78,6 +122,14 @@
       <trans-unit id="newLayoutPrompt">
         <source xml:lang="en">Name of the new layout, created from the current layout of the window</source>
         <target>Назва нового макету, створеного на основі поточного макету вікна</target>
+      </trans-unit>
+      <trans-unit id="panel">
+        <source xml:lang="en">Panel</source>
+        <target>Панель</target>
+      </trans-unit>
+      <trans-unit id="primarySideBar">
+        <source xml:lang="en">Primary Side Bar</source>
+        <target>Основна бічна панель</target>
       </trans-unit>
       <trans-unit id="renameLayout">
         <source xml:lang="en">Rename Layout...</source>
@@ -100,12 +152,16 @@
         <target>Зберегти макет</target>
       </trans-unit>
       <trans-unit id="saveLayout.description">
-        <source xml:lang="en">Saves the changes of the active layout. They are also saved when the window switches to another layout or closes.</source>
-        <target>Зберігає зміни активного макету. Вони також зберігаються, коли вікно переключається на інший макет або закривається.</target>
+        <source xml:lang="en">Saves the changes of the active layout right away. They are also saved periodically, and when the window switches to another layout or closes.</source>
+        <target>Зберігає зміни активного макету одразу. Вони також зберігаються періодично, а також коли вікно переключається на інший макет або закривається.</target>
       </trans-unit>
       <trans-unit id="savedLayout">
         <source xml:lang="en">Saved layout {0}.</source>
         <target>Збережене макет {0}.</target>
+      </trans-unit>
+      <trans-unit id="secondarySideBar">
+        <source xml:lang="en">Secondary Side Bar</source>
+        <target>Другорядна бічна панель</target>
       </trans-unit>
       <trans-unit id="switchLayout">
         <source xml:lang="en">Switch Layout...</source>
@@ -134,6 +190,10 @@
       <trans-unit id="defaultLayout">
         <source xml:lang="en">Default</source>
         <target>За замовчуванням</target>
+      </trans-unit>
+      <trans-unit id="unknownLayoutSettings">
+        <source xml:lang="en">The layout does not exist.</source>
+        <target>Макет не існує.</target>
       </trans-unit>
     </body>
   </file>

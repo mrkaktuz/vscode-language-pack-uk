@@ -262,6 +262,10 @@
   </file>
   <file original="src/vs/sessions/contrib/providers/remoteAgentHost/browser/createDevContainerTool" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="createDevContainer.appleContainerDisabled">
+        <source xml:lang="en">New Dev Containers cannot use Apple container (appleContainer) while {0} is disabled.</source>
+        <target>Нові контейнери розробки не можуть використовувати контейнер Apple (appleContainer), поки {0} вимкнено.</target>
+      </trans-unit>
       <trans-unit id="createDevContainer.approvedHostUnavailable">
         <source xml:lang="en">The Dev Container was not created: the approved host {0} can no longer run Dev Containers. Available hosts: {1}</source>
         <target>Контейнер розробника не був створений: затверджений хост {0} більше не може запускати контейнери розробника. Доступні хости: {1}</target>
@@ -290,13 +294,17 @@
         <source xml:lang="en">Neither Docker nor WSL containers are available on this computer. Choose a host: {0}</source>
         <target>Ні Docker, ні контейнери WSL недоступні на цьому комп'ютері. Виберіть хост: {0}</target>
       </trans-unit>
+      <trans-unit id="createDevContainer.hostRequiredWithAppleContainer">
+        <source xml:lang="en">Neither Docker nor Apple container is available on this computer. Choose a host: {0}</source>
+        <target>Ні Docker, ні контейнер Apple недоступні на цьому комп'ютері. Виберіть хост: {0}</target>
+      </trans-unit>
       <trans-unit id="createDevContainer.hostRequiredWithoutWslc">
         <source xml:lang="en">Docker is not available on this computer. Choose a host: {0}</source>
         <target>Docker недоступний на цьому комп'ютері. Виберіть хост: {0}</target>
       </trans-unit>
       <trans-unit id="createDevContainer.invalidEngine">
-        <source xml:lang="en">{0} must be {1} or {2}.</source>
-        <target>{0} повинен бути {1} або {2}.</target>
+        <source xml:lang="en">{0} must be {1}, {2} or {3}.</source>
+        <target>{0} має бути {1}, {2} або {3}.</target>
       </trans-unit>
       <trans-unit id="createDevContainer.invalidHost">
         <source xml:lang="en">{0} must be a non-empty string.</source>
@@ -313,6 +321,10 @@
       <trans-unit id="createDevContainer.noHosts">
         <source xml:lang="en">No host can run Dev Containers. Start Docker or install WSL containers on this computer, or connect to an SSH, Tunnel, or WSL host that has Docker.</source>
         <target>Жоден хост не може запускати Dev Containers. Запустіть Docker або встановіть WSL контейнери на цьому комп'ютері, або підключіться до хоста SSH, Tunnel або WSL, який має Docker.</target>
+      </trans-unit>
+      <trans-unit id="createDevContainer.noHostsWithAppleContainer">
+        <source xml:lang="en">No host can run Dev Containers. Start Docker or install Apple container on this computer, or connect to an SSH, Tunnel, or WSL host that has Docker.</source>
+        <target>Жоден хост не може запускати Dev Containers. Запустіть Docker або встановіть Apple контейнер на цьому комп'ютері, або підключіться до хоста SSH, Tunnel або WSL, який має Docker.</target>
       </trans-unit>
       <trans-unit id="createDevContainer.noHostsWithoutWslc">
         <source xml:lang="en">No host can run Dev Containers. Start Docker on this computer, or connect to an SSH, Tunnel, or WSL host that has Docker.</source>
@@ -443,8 +455,8 @@
         <target>Додати новий SSH-хост...</target>
       </trans-unit>
       <trans-unit id="addRemoteAgentHost">
-        <source xml:lang="en">Add Remote Agent Host...</source>
-        <target>Додати хост віддаленого агента...</target>
+        <source xml:lang="en">Add WebSocket Host...</source>
+        <target>Додати хост WebSocket...</target>
       </trans-unit>
       <trans-unit id="addRemoteFailed">
         <source xml:lang="en">Failed to connect to remote agent host {0}.</source>
@@ -455,8 +467,8 @@
         <target>Вставте хост, хост:порт або URL WebSocket. Приклад: {0}</target>
       </trans-unit>
       <trans-unit id="addRemoteTitle">
-        <source xml:lang="en">Add Remote Agent Host</source>
-        <target>Додати хост віддаленого агента</target>
+        <source xml:lang="en">Add WebSocket Host</source>
+        <target>Додати хост WebSocket</target>
       </trans-unit>
       <trans-unit id="addRemoteValidationEmpty">
         <source xml:lang="en">Enter a remote agent host address.</source>
@@ -531,8 +543,8 @@
         <target>Введіть ім'я відображення для цього хоста віддаленого агента.</target>
       </trans-unit>
       <trans-unit id="nameRemoteTitle">
-        <source xml:lang="en">Name Remote Agent Host</source>
-        <target>Назва віддаленого агента хоста</target>
+        <source xml:lang="en">Name WebSocket Host</source>
+        <target>Назва хоста WebSocket</target>
       </trans-unit>
       <trans-unit id="nameRemoteValidationEmpty">
         <source xml:lang="en">Enter a name for this remote agent host.</source>
@@ -898,13 +910,21 @@
   </file>
   <file original="src/vs/sessions/contrib/providers/remoteAgentHost/electron-browser/devContainerAgentHostConnector.contribution" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="chat.agentHost.devContainer.appleContainer.enabled">
+        <source xml:lang="en">Controls whether new Dev Containers in the Agents window can use Apple's containerization (Apple's `container` CLI) on macOS 26 with Apple silicon, when {0} selects it or Docker is not available. When disabled, new Dev Containers don't use Apple container, and existing Dev Containers in Apple container keep working.</source>
+        <target>Контролює, чи можуть нові Dev Containers у вікні Агентів використовувати контейнеризацію Apple (CLI `container` від Apple) на macOS 26 з Apple silicon, коли {0} обирає це або Docker недоступний. Коли вимкнено, нові Dev Containers не використовують контейнер Apple, а існуючі Dev Containers у контейнері Apple продовжують працювати.</target>
+      </trans-unit>
       <trans-unit id="chat.agentHost.devContainer.containerEngine">
-        <source xml:lang="en">Controls the container engine for new Dev Containers in the Agents window. When the selected engine is not available on the machine that runs the Dev Container, the other engine is used. WSL containers are only used while {0} is enabled; otherwise, new Dev Containers use Docker. Existing Dev Containers keep their engine.</source>
-        <target>Керує контейнерним движком для нових Dev Containers у вікні Агентів. Коли вибраний движок недоступний на машині, що запускає Dev Container, використовується інший движок. Контейнери WSL використовуються лише тоді, коли {0} увімкнено; в іншому випадку нові Dev Containers використовують Docker. Існуючі Dev Containers зберігають свій движок.</target>
+        <source xml:lang="en">Controls the container engine for new Dev Containers in the Agents window. When the selected engine is not available on the machine that runs the Dev Container, another available engine is used, Docker first. WSL containers are only used while {0} is enabled, and Apple container only while {1} is enabled. Existing Dev Containers keep their engine.</source>
+        <target>Керує контейнерним двигуном для нових Dev Containers у вікні Агентів. Коли вибраний двигун недоступний на машині, що запускає Dev Container, використовується інший доступний двигун, спочатку Docker. Контейнери WSL використовуються лише тоді, коли {0} увімкнено, а контейнери Apple лише тоді, коли {1} увімкнено. Існуючі Dev Containers зберігають свій двигун.</target>
+      </trans-unit>
+      <trans-unit id="chat.agentHost.devContainer.containerEngine.appleContainer">
+        <source xml:lang="en">Use Apple's containerization (Apple's `container` CLI), which is available on macOS 26 with Apple silicon, while {0} is enabled. Its containers don't support Docker Compose or sandboxing.</source>
+        <target>Використовуйте контейнеризацію Apple (CLI `container` від Apple), яка доступна на macOS 26 з Apple silicon, поки {0} увімкнено. Його контейнери не підтримують Docker Compose або пісочницю.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.devContainer.containerEngine.ask">
-        <source xml:lang="en">Ask which engine to use when creating a Dev Container and both are available.</source>
-        <target>Запитайте, який двигун використовувати при створенні Dev Container, якщо обидва доступні.</target>
+        <source xml:lang="en">Ask which engine to use when creating a Dev Container and more than one is available.</source>
+        <target>Запитайте, який двигун використовувати при створенні Dev Container, якщо доступно більше ніж один.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.devContainer.containerEngine.docker">
         <source xml:lang="en">Use Docker.</source>
@@ -927,8 +947,8 @@
         <target>Увімкніть запуск сесій Agent Host у контейнерах розробки.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.devContainer.environments.enabled">
-        <source xml:lang="en">Enable creating Dev Container environments on this computer and on SSH, Tunnel, and WSL hosts that have Docker or WSL containers (wslc), from Remote Environments in the Agents window. An environment is a container from a base Linux image that keeps its files in a container volume and can be chosen in the Environment picker. One on a remote host connects and disconnects with that host. One on this computer starts when you first use it. Requires Dev Container Agent Host sessions to be enabled.</source>
-        <target>Увімкніть створення середовищ Dev Container на цьому комп'ютері та на хостах SSH, Tunnel і WSL, які мають контейнери Docker або WSL (wslc), з Remote Environments у вікні Agents. Середовище - це контейнер з базового образу Linux, який зберігає свої файли в обсязі контейнера і може бути вибрано в селекторі середовищ. Одне на віддаленому хості підключається та відключається від цього хоста. Одне на цьому комп'ютері запускається, коли ви вперше його використовуєте. Потрібно, щоб сеанси Dev Container Agent Host були увімкнені.</target>
+        <source xml:lang="en">Enable creating Dev Container environments on this computer and on SSH, Tunnel, and WSL hosts that have Docker, WSL containers (wslc) or Apple container, from Remote Environments in the Agents window. An environment is a container from a base Linux image that keeps its files in a container volume and can be chosen in the Environment picker. One on a remote host connects and disconnects with that host. One on this computer starts when you first use it. Requires Dev Container Agent Host sessions to be enabled.</source>
+        <target>Увімкніть створення середовищ Dev Container на цьому комп'ютері та на хостах SSH, Tunnel і WSL, які мають Docker, контейнери WSL (wslc) або Apple контейнер, з Remote Environments у вікні Agents. Середовище - це контейнер з базового образу Linux, який зберігає свої файли в обсязі контейнера і може бути вибрано в вибірнику середовищ. Одне на віддаленому хості підключається та відключається від цього хоста. Одне на цьому комп'ютері запускається, коли ви його вперше використовуєте. Потрібно, щоб сеанси Dev Container Agent Host були увімкнені.</target>
       </trans-unit>
       <trans-unit id="chat.agentHost.devContainer.handoff.enabled">
         <source xml:lang="en">Let agents in the Agents window create Dev Container environments and continue a task in a new session inside one, guided by the built-in `dev-container-handoff` skill. Also enables the remote session tools, as {0} does. Requires {1}.</source>
@@ -977,6 +997,10 @@
       <trans-unit id="devContainerAgentHost.workspaceRequired">
         <source xml:lang="en">Dev Container Agent Hosts require a local, SSH, Tunnel, or WSL workspace.</source>
         <target>Сесії Dev Container вимагають робочого простору.</target>
+      </trans-unit>
+      <trans-unit id="devContainerEngine.appleContainerUnavailable">
+        <source xml:lang="en">Apple container is not available on the machine that runs this Dev Container.</source>
+        <target>Контейнер Apple недоступний на машині, що виконує цей Dev Container.</target>
       </trans-unit>
       <trans-unit id="devContainerEngine.dockerUnavailable">
         <source xml:lang="en">Docker is not available on the machine that runs this Dev Container.</source>
@@ -1054,6 +1078,120 @@
       </trans-unit>
     </body>
   </file>
+  <file original="src/vs/sessions/contrib/providers/remoteAgentHost/electron-browser/installAppleContainerCommand" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="installAppleContainer">
+        <source xml:lang="en">Install Apple Container</source>
+        <target>Встановити контейнер Apple</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.checking">
+        <source xml:lang="en">Looking up the latest release of Apple container...</source>
+        <target>Шукаю останнє випуск Apple контейнера...</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.confirmInstall">
+        <source xml:lang="en">Install Apple container {0}?</source>
+        <target>Встановити контейнер Apple {0}?</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.confirmInstallDetail">
+        <source xml:lang="en">Apple container runs Dev Containers in lightweight virtual machines on this Mac. This downloads Apple's installer package ({0}) from GitHub, verifies that Apple signed and notarized it, and opens it with macOS Installer, which asks for an administrator password.</source>
+        <target>Контейнер Apple запускає Dev Containers у легких віртуальних машинах на цьому Mac. Це завантажує пакет установника Apple ({0}) з GitHub, перевіряє, що Apple підписала та нотаризувала його, і відкриває його за допомогою установника macOS, який запитує пароль адміністратора.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.confirmUpdate">
+        <source xml:lang="en">Update Apple container from {0} to {1}?</source>
+        <target>Оновити контейнер Apple з {0} на {1}?</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.confirmUpdateDetail">
+        <source xml:lang="en">This downloads Apple's installer package ({0}) from GitHub, verifies that Apple signed and notarized it, and opens it with macOS Installer, which asks for an administrator password.
+
+Updating stops Apple container's services first, which stops its running containers, including Dev Containers.</source>
+        <target>Це завантажує пакет установника Apple ({0}) з GitHub, перевіряє, що Apple підписала та нотаризувала його, і відкриває його за допомогою установника macOS, який запитує пароль адміністратора.
+
+Оновлення спочатку зупиняє служби контейнерів Apple, що зупиняє їхні запущені контейнери, включаючи контейнери розробки.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.downloading">
+        <source xml:lang="en">Downloading... {0}%</source>
+        <target>Завантаження... {0}%</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.failed">
+        <source xml:lang="en">Could not install Apple container: {0}</source>
+        <target>Не вдалося встановити контейнер Apple: {0}</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.install">
+        <source xml:lang="en">&amp;&amp;Install</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Встановити</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.installed">
+        <source xml:lang="en">Apple container {0} is installed. Dev Containers can now use it.</source>
+        <target>Контейнер Apple {0} встановлено. Контейнери розробника тепер можуть його використовувати.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.installing">
+        <source xml:lang="en">Installing Apple container {0}</source>
+        <target>Встановлення контейнера Apple {0}</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.lookupFailed">
+        <source xml:lang="en">Could not look up the latest release of Apple container: {0}</source>
+        <target>Не вдалося знайти останнє оновлення контейнера Apple: {0}</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.newer">
+        <source xml:lang="en">Apple container {0} is installed, which is newer than the latest release, {1}.</source>
+        <target>Контейнер Apple {0} встановлено, він новіший за останнє випуск, {1}.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.notInstalled">
+        <source xml:lang="en">Apple container {0} was not installed. macOS Installer quit before it finished.</source>
+        <target>Контейнер Apple {0} не був встановлений. Установник macOS завершив роботу до закінчення.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.otherExecutable">
+        <source xml:lang="en">Dev Containers use Apple container at {0}, which Apple's installer package doesn't update. Update it the way you installed it, for example with Homebrew.</source>
+        <target>Контейнери розробки використовують контейнер Apple на {0}, який пакет установника Apple не оновлює. Оновіть його так, як ви його встановили, наприклад, за допомогою Homebrew.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.otherExecutableVersion">
+        <source xml:lang="en">Dev Containers use Apple container {0} at {1}, which Apple's installer package doesn't update. Update it the way you installed it, for example with Homebrew.</source>
+        <target>Контейнери розробки використовують контейнер Apple {0} за адресою {1}, який не оновлюється пакетом установника Apple. Оновіть його так, як ви його встановили, наприклад, за допомогою Homebrew.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.stoppingServices">
+        <source xml:lang="en">Stopping Apple container's services...</source>
+        <target>Зупинка служб контейнера Apple...</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.unsupportedArchitecture">
+        <source xml:lang="en">Apple container needs a Mac with Apple silicon.</source>
+        <target>Контейнер Apple потребує Mac з Apple silicon.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.unsupportedMacOS">
+        <source xml:lang="en">Apple container needs macOS 26 or later.</source>
+        <target>Контейнер Apple потребує macOS 26 або новішої версії.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.unsupportedMacOSVersion">
+        <source xml:lang="en">Apple container needs macOS 26 or later. This Mac runs macOS {0}.</source>
+        <target>Контейнер Apple потребує macOS 26 або новішої версії. Цей Mac працює на macOS {0}.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.unsupportedPlatform">
+        <source xml:lang="en">Apple container is only available on macOS.</source>
+        <target>Контейнер Apple доступний лише на macOS.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.upToDate">
+        <source xml:lang="en">Apple container {0} is installed. It is the latest release.</source>
+        <target>Контейнер Apple {0} встановлено. Це останнє випуск.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.update">
+        <source xml:lang="en">&amp;&amp;Update</source>
+        <note>&amp;&amp; denotes a mnemonic</note>
+        <target>&amp;&amp;Оновити</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.verifying">
+        <source xml:lang="en">Verifying the package's signature...</source>
+        <target>Перевірка підпису пакета...</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.versionUnknown">
+        <source xml:lang="en">Could not read the version of the installed Apple container. Check that `container --version` works, or uninstall it with uninstall-container.sh, then try again.</source>
+        <target>Не вдалося прочитати версію встановленого контейнера Apple. Перевірте, чи працює `container --version`, або видаліть його за допомогою uninstall-container.sh, а потім спробуйте ще раз.</target>
+      </trans-unit>
+      <trans-unit id="installAppleContainer.waitingForInstaller">
+        <source xml:lang="en">Waiting for macOS Installer to finish...</source>
+        <target>Очікування завершення установника macOS...</target>
+      </trans-unit>
+    </body>
+  </file>
   <file original="src/vs/sessions/contrib/providers/remoteAgentHost/electron-browser/remoteAgentHostLocationPreferenceCommand" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="changeRemoteAgentHostLocationPreference">
@@ -1101,8 +1239,12 @@
         <target>Якщо підключення не вдається, сповіщення показує помилку з дією Виправити, а дія підключення середовища показує попередження, поки пізніша спроба не буде успішною. Наведіть курсор на попередження або відкрийте Доступний перегляд, щоб прочитати помилку, а потім виберіть Підключити, щоб спробувати ще раз. Середовища, які потребують оновлення сервера, показують Оновлення потрібне. Коли сервер можна оновити звідси, Підключення просить спочатку оновити його, а Оновити сервер у Додаткових діях також оновлює його. Коли доступна новіша версія сервера для підключеного середовища, його рядок про це повідомляє, а Додаткові дії пропонують Оновити сервер. Він запитує спочатку, оскільки встановлення новішої версії перезапускає сервер і перериває сесії, що на ньому працюють. Нова сесія відкриває композитор з вибраним підключеним середовищем. Вона не пропонується для середовищ, які не може вибрати вибір середовища, такі як середовища GitHub. Сесії можуть продовжувати працювати на віддаленому комп'ютері після відключення; це залежить від їхньої поведінки під час виконання та від того, чи залишається віддалений комп'ютер активним і підключеним до Інтернету.</target>
       </trans-unit>
       <trans-unit id="remotes.help.describedThisComputer">
-        <source xml:lang="en">This computer shows its sharing name and the options under Share with other devices: Off, plus GitHub Environment (Preview) and Dev Tunnel when available. Each option says which apps can connect through it. Use Tab to reach the options and the arrow keys to move between them, then press Enter or Space to choose one. Choosing an option starts or stops sharing right away, and the status below the options announces the progress. While sharing is off, the status says what sharing is for; while sharing, it says how to connect from another device. If sharing doesn't start or stop, the error appears below the options with Try Again and Open Sharing Log. Rename Sharing Name changes the name other devices see. Local sessions keep running directly on this computer whether sharing is on or off.</source>
-        <target>Цей комп'ютер показує своє ім'я для спільного використання та параметри під "Поділитися з іншими пристроями": Вимкнено, а також GitHub Environment (Попередній перегляд) і Dev Tunnel, коли доступно. Кожен параметр вказує, які програми можуть підключатися через нього. Використовуйте Tab, щоб перейти до параметрів, і стрілки, щоб переміщатися між ними, потім натисніть Enter або Space, щоб вибрати один. Вибір параметра негайно починає або зупиняє спільний доступ, а статус під параметрами оголошує про прогрес. Поки спільний доступ вимкнено, статус вказує, для чого призначений спільний доступ; під час спільного доступу він говорить, як підключитися з іншого пристрою. Якщо спільний доступ не починається або не зупиняється, помилка з'являється під параметрами з "Спробувати ще раз" та "Відкрити журнал спільного доступу". Зміна імені спільного доступу змінює ім'я, яке бачать інші пристрої. Локальні сеанси продовжують працювати безпосередньо на цьому комп'ютері, незалежно від того, чи увімкнено спільний доступ.</target>
+        <source xml:lang="en">This computer shows its sharing name and the options under Share with other devices: Off, plus GitHub Environment and Dev Tunnel when available. Each option says which apps can connect through it. Use Tab to reach the options and the arrow keys to move between them, then press Enter or Space to choose one. Choosing an option starts or stops sharing right away, and the status below the options announces the progress. While sharing is off, the status says what sharing is for; while sharing, it says how to connect from another device. If sharing doesn't start or stop, the error appears below the options with Try Again and Open Sharing Log. Rename Sharing Name changes the name other devices see. Local sessions keep running directly on this computer whether sharing is on or off.</source>
+        <target>Цей комп'ютер показує своє ім'я для спільного використання та параметри під "Поділитися з іншими пристроями": Вимкнено, а також GitHub Environment і Dev Tunnel, коли вони доступні. Кожен параметр вказує, які додатки можуть підключатися через нього. Використовуйте Tab, щоб дістатися до параметрів, і стрілки для переміщення між ними, потім натисніть Enter або Space, щоб вибрати один. Вибір параметра миттєво починає або зупиняє спільний доступ, а статус під параметрами оголошує про прогрес. Поки спільний доступ вимкнено, статус вказує, для чого потрібен спільний доступ; під час спільного доступу він вказує, як підключитися з іншого пристрою. Якщо спільний доступ не починається або не зупиняється, помилка з'являється під параметрами з "Спробувати ще раз" та "Відкрити журнал спільного доступу". Зміна імені спільного доступу змінює ім'я, яке бачать інші пристрої. Локальні сесії продовжують працювати безпосередньо на цьому комп'ютері, незалежно від того, чи увімкнено спільний доступ, чи вимкнено.</target>
+      </trans-unit>
+      <trans-unit id="remotes.help.describedThisComputerSwitch">
+        <source xml:lang="en">This computer shows its sharing name and the Share with other devices switch, with a description below it. Use Tab to reach the switch, then press Enter or Space to turn sharing on or off. Turning it on shares this computer as a GitHub environment, and the status below announces the progress. While sharing is off, the status says what sharing is for; while sharing, it says how to connect from another device. If sharing doesn't start or stop, the error appears below the status with Try Again and Open Sharing Log. When a Dev Tunnel already shares this computer, the switch is on and its description names the Dev Tunnel; turning it off stops the Dev Tunnel. Rename Sharing Name changes the name other devices see. Local sessions keep running directly on this computer whether sharing is on or off.</source>
+        <target>Цей комп'ютер показує своє ім'я для спільного доступу та перемикач "Поділитися з іншими пристроями", з описом нижче. Використовуйте Tab, щоб дістатися до перемикача, потім натисніть Enter або Space, щоб увімкнути або вимкнути спільний доступ. Увімкнення спільного доступу ділить цей комп'ютер як середовище GitHub, а статус нижче оголошує про прогрес. Поки спільний доступ вимкнено, статус говорить, для чого потрібен спільний доступ; під час спільного доступу він говорить, як підключитися з іншого пристрою. Якщо спільний доступ не починається або не зупиняється, помилка з'являється нижче статусу з кнопками "Спробувати знову" та "Відкрити журнал спільного доступу". Коли Dev Tunnel вже ділить цей комп'ютер, перемикач увімкнено, а його опис називає Dev Tunnel; вимкнення зупиняє Dev Tunnel. Зміна імені для спільного доступу змінює ім'я, яке бачать інші пристрої. Локальні сесії продовжують працювати безпосередньо на цьому комп'ютері, незалежно від того, увімкнено спільний доступ чи вимкнено.</target>
       </trans-unit>
       <trans-unit id="remotes.help.devContainers">
         <source xml:lang="en">Dev Containers are containers from a base Linux image that keep their files in a Docker volume. The Dev Containers group appears while one exists or while this computer or a connected host has Docker. Its header and More Actions next to Refresh offer Create Dev Container, which asks whether to create it on this computer or on a connected host when there is more than one choice. Connected SSH, WSL, and tunnel rows whose host has Docker also offer Create Dev Container for that host. A new Dev Container appears in the group right away and shows Connecting until its container has started, and you can create more in the meantime. While the group is empty, it describes Dev Containers and offers a Create Dev Container link. The group names each Dev Container with its host, and each can be chosen in the Environment picker. A Dev Container on a remote host connects and disconnects together with its host. One on this computer starts when you first use it, such as when you choose it in the Environment picker, and its row offers Connect and Disconnect. Every Dev Container row offers Rename and Delete. Delete asks for confirmation before removing the container and its files.</source>
@@ -1159,6 +1301,10 @@
       <trans-unit id="remotes.help.segmentedThisComputer">
         <source xml:lang="en">This computer shows how it is shared with other devices. Its Allow Connections Here options are Off, GitHub Environments when available, and Dev Tunnels; they match the Remote Connections menu in the title bar. Use Tab to reach the options and the arrow keys to move between them, then press Enter or Space to choose one. Choosing an option starts or stops sharing; the status next to the options announces the result. Rename Sharing Name changes the name other devices see. Local sessions keep running directly on this computer whether sharing is on or off.</source>
         <target>Цей комп'ютер показує, як він ділиться з іншими пристроями. Його параметри Дозволити з'єднання тут вимкнені, GitHub Environments, коли доступні, та Dev Tunnels; вони відповідають меню Віддалені з'єднання в рядку заголовка. Використовуйте Tab, щоб дістатися до параметрів, і стрілки, щоб переміщатися між ними, а потім натисніть Enter або Space, щоб вибрати один. Вибір параметра починає або зупиняє спільний доступ; статус поруч із параметрами оголошує результат. Перейменування Імені спільного доступу змінює ім'я, яке бачать інші пристрої. Локальні сесії продовжують працювати безпосередньо на цьому комп'ютері, незалежно від того, чи увімкнено спільний доступ.</target>
+      </trans-unit>
+      <trans-unit id="remotes.help.segmentedThisComputerSwitch">
+        <source xml:lang="en">This computer shows how it is shared with other devices. Its Share with other devices switch turns sharing on as a GitHub environment, or off; it matches the Remote Connections menu in the title bar. Hover the switch, or read its accessible description, to learn which apps can connect. Use Tab to reach the switch, then press Enter or Space to turn sharing on or off; the status next to the switch announces the result. When a Dev Tunnel already shares this computer, the switch is on and its description names the Dev Tunnel; turning it off stops the Dev Tunnel. Rename Sharing Name changes the name other devices see. Local sessions keep running directly on this computer whether sharing is on or off.</source>
+        <target>Цей комп'ютер показує, як він ділиться з іншими пристроями. Його перемикач "Поділитися з іншими пристроями" вмикає або вимикає спільний доступ як середовище GitHub; він відповідає меню "Віддалені з'єднання" в рядку заголовка. Наведіть курсор на перемикач або прочитайте його доступний опис, щоб дізнатися, які програми можуть підключатися. Використовуйте Tab, щоб дістатися до перемикача, а потім натисніть Enter або Space, щоб увімкнути або вимкнути спільний доступ; статус поруч із перемикачем оголошує результат. Коли Dev Tunnel вже ділиться цим комп'ютером, перемикач увімкнено, а його опис називає Dev Tunnel; вимкнення його зупиняє Dev Tunnel. Зміна імені спільного доступу змінює ім'я, яке бачать інші пристрої. Локальні сесії продовжують працювати безпосередньо на цьому комп'ютері, незалежно від того, увімкнено спільний доступ чи вимкнено.</target>
       </trans-unit>
       <trans-unit id="remotes.help.sorting">
         <source xml:lang="en">Search and Filter are aligned to the right above the table, with Refresh and More Actions beside them. The Filter button inside Search offers Sort By, Group By, and Reset Filter. Sort By uses Status, Name, Last Activity, System, or Type. Status is selected by default. Tab to a column header and press Enter or Space, or click it, to sort; activate it again to reverse the direction. Last Activity starts with recent observations first. Missing observations stay last in either direction. Group By offers None, selected by default, Type, or Status. Grouping replaces the corresponding column with group headings instead of repeating it in each row. Reset Filter restores Status ordering, no grouping, and an empty search. Search matches names, SSH addresses, connection types, status labels, system details, and activity text. Use arrow keys to navigate submenus and Enter to select an option.</source>

@@ -58,6 +58,10 @@
         <source xml:lang="en">Needs attention alert ignored until this session needs attention again.</source>
         <target>Попередження про потребу уваги ігнорувалося, поки ця сесія знову не потребує уваги.</target>
       </trans-unit>
+      <trans-unit id="noMatchingSessions">
+        <source xml:lang="en">No matching sessions</source>
+        <target>Немає відповідних сесій</target>
+      </trans-unit>
       <trans-unit id="sessions">
         <source xml:lang="en">Sessions</source>
         <target>Сесії</target>
@@ -85,6 +89,10 @@
       <trans-unit id="lessCustomizations">
         <source xml:lang="en">Less</source>
         <target>Менше</target>
+      </trans-unit>
+      <trans-unit id="mcpServersPanelEntryPoint">
+        <source xml:lang="en">MCP Servers</source>
+        <target>MCP Сервери</target>
       </trans-unit>
       <trans-unit id="moreCustomizations">
         <source xml:lang="en">More</source>
@@ -146,6 +154,10 @@
       <trans-unit id="sessions.list.agentTools.enabled">
         <source xml:lang="en">Controls whether agents can read and organize the Sessions list: create, nest, and reorder custom groups, move, pin, and archive sessions, and change the list's grouping, sorting, and filters. This only applies to the Sessions list of the Agents window.</source>
         <target>Контролює, чи можуть агенти читати та організовувати список Сесій: створювати, вкладати та змінювати порядок користувацьких груп, переміщати, закріплювати та архівувати сесії, а також змінювати групування, сортування та фільтри списку. Це стосується лише списку Сесій у вікні Агенти.</target>
+      </trans-unit>
+      <trans-unit id="sessions.list.nestedStatus.enabled">
+        <source xml:lang="en">Controls whether the Sessions list clarifies the status of nested sessions. A session's icon shows its own status, and its second row summarizes updates from its nested sessions. In Compact View, collapsed sessions and sections show the status that needs attention most at the end of the row, with a hover that lists the sessions behind it. When disabled, a collapsed session's icon shows the combined status of the session and its nested sessions instead, and {0} controls the status of collapsed sections. This only applies to the Sessions list of the Agents window.</source>
+        <target>Контролює, чи список Сесій уточнює статус вкладених сесій. Іконка сесії показує її власний статус, а другий рядок підсумовує оновлення з її вкладених сесій. У Компактному вигляді згорнуті сесії та секції показують статус, який потребує уваги найбільше, в кінці рядка, з підказкою, яка перераховує сесії за ним. Коли ця опція вимкнена, іконка згорнутої сесії показує комбінований статус сесії та її вкладених сесій, а {0} контролює статус згорнуті секції. Це стосується лише списку Сесій вікна Агентів.</target>
       </trans-unit>
       <trans-unit id="sessions.newSessionButton.style">
         <source xml:lang="en">Controls the visual style of the New Session button.</source>
@@ -505,6 +517,10 @@
         <source xml:lang="en">Search sessions by name or folder</source>
         <target>Шукати сесії за назвою або папкою</target>
       </trans-unit>
+      <trans-unit id="searchSessionsWithMessages">
+        <source xml:lang="en">Search sessions by name, folder, or message</source>
+        <target>Шукайте сесії за назвою, папкою або повідомленням</target>
+      </trans-unit>
       <trans-unit id="sessionGridLayout">
         <source xml:lang="en">Session Layout</source>
         <target>Макет сесії</target>
@@ -530,8 +546,12 @@
         <target>Перейти до наступної сесії</target>
       </trans-unit>
       <trans-unit id="sessionsPickerNeedsInput">
-        <source xml:lang="en">needs attention</source>
-        <target>потребує уваги</target>
+        <source xml:lang="en">needs input</source>
+        <target>потребує введення</target>
+      </trans-unit>
+      <trans-unit id="sessionsPickerOtherMatches">
+        <source xml:lang="en">other matches</source>
+        <target>інші матчі</target>
       </trans-unit>
       <trans-unit id="sessionsPickerUnread">
         <source xml:lang="en">unread</source>
@@ -576,6 +596,26 @@
       <trans-unit id="widenSession">
         <source xml:lang="en">Increase Session Width</source>
         <target>Збільшити ширину сесії</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/sessions/contrib/sessions/browser/sessionsCommandCenterSearch" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="matchingSessions">
+        <source xml:lang="en">{0} matching sessions</source>
+        <target>{0} відповідних сесій</target>
+      </trans-unit>
+      <trans-unit id="oneMatchingSession">
+        <source xml:lang="en">1 matching session</source>
+        <target>1 відповідна сесія</target>
+      </trans-unit>
+      <trans-unit id="searchSessionsAriaLabel">
+        <source xml:lang="en">Search sessions by title or message</source>
+        <target>Шукайте сесії за заголовком або повідомленням</target>
+      </trans-unit>
+      <trans-unit id="searchSessionsPlaceholder">
+        <source xml:lang="en">Search sessions</source>
+        <target>Сесії пошуку</target>
       </trans-unit>
     </body>
   </file>
@@ -693,6 +733,10 @@
         <source xml:lang="en">Another session still requires attention</source>
         <target>Інша сесія все ще потребує уваги.</target>
       </trans-unit>
+      <trans-unit id="searchCommandCenterSessions">
+        <source xml:lang="en">Search Sessions</source>
+        <target>Пошукові сесії</target>
+      </trans-unit>
       <trans-unit id="sessionAttentionReminderIcon">
         <source xml:lang="en">Icon reminding the user that another session still requires attention.</source>
         <target>Іконка, що нагадує користувачу, що інша сесія все ще потребує уваги.</target>
@@ -726,12 +770,12 @@
         <target>Не вдалося в {0}.</target>
       </trans-unit>
       <trans-unit id="sessions.notification.needsInput">
-        <source xml:lang="en">Attention needed.</source>
-        <target>Потрібна увага.</target>
+        <source xml:lang="en">Needs input.</source>
+        <target>Потрібен ввід.</target>
       </trans-unit>
       <trans-unit id="sessions.notification.needsInputWithWorkspace">
-        <source xml:lang="en">Attention needed in {0}.</source>
-        <target>Увага потрібна в {0}.</target>
+        <source xml:lang="en">Needs input in {0}.</source>
+        <target>Потрібен вхід у {0}.</target>
       </trans-unit>
       <trans-unit id="sessions.notification.openSession">
         <source xml:lang="en">Open Session</source>
@@ -1388,6 +1432,10 @@ Compare the starting and ending HEAD and summarize only newly pulled commits, gr
       <trans-unit id="automationsPartialUnavailable">
         <source xml:lang="en">Some automations are unavailable.</source>
         <target>Деякі автоматизації недоступні.</target>
+      </trans-unit>
+      <trans-unit id="automationsSwitchedToModal">
+        <source xml:lang="en">Switched to the Automations modal.</source>
+        <target>Переключено на модальне вікно Автоматизацій.</target>
       </trans-unit>
       <trans-unit id="automationsTitle">
         <source xml:lang="en">Automations</source>

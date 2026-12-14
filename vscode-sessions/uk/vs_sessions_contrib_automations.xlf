@@ -522,6 +522,14 @@
         <source xml:lang="en">No customizations are available for this target.</source>
         <target>Немає доступних налаштувань для цієї цілі.</target>
       </trans-unit>
+      <trans-unit id="automation.customizations.errorKeepsSaved">
+        <source xml:lang="en">Customizations couldn't be loaded. Saving keeps the customizations this automation already uses.</source>
+        <target>Не вдалося завантажити налаштування. Збереження зберігає налаштування, які вже використовує ця автоматизація.</target>
+      </trans-unit>
+      <trans-unit id="automation.customizations.errorUsesAll">
+        <source xml:lang="en">Customizations couldn't be loaded. Saving includes every enabled customization.</source>
+        <target>Не вдалося завантажити налаштування. Збереження включає всі активовані налаштування.</target>
+      </trans-unit>
       <trans-unit id="automation.customizations.heading">
         <source xml:lang="en">Customizations</source>
         <target>Налаштування</target>
@@ -534,6 +542,10 @@
         <source xml:lang="en">Loading…</source>
         <target>Завантаження…</target>
       </trans-unit>
+      <trans-unit id="automation.customizations.notLoaded">
+        <source xml:lang="en">Not loaded</source>
+        <target>Не завантажено</target>
+      </trans-unit>
       <trans-unit id="automation.customizations.outdated">
         <source xml:lang="en">Outdated</source>
         <target>Застарілий</target>
@@ -541,6 +553,10 @@
       <trans-unit id="automation.customizations.outdatedHint">
         <source xml:lang="en">Outdated customizations will be updated when the automation is saved.</source>
         <target>Застарілі налаштування будуть оновлені, коли автоматизацію буде збережено.</target>
+      </trans-unit>
+      <trans-unit id="automation.customizations.retry">
+        <source xml:lang="en">Retry</source>
+        <target>Спробувати знову</target>
       </trans-unit>
       <trans-unit id="automation.customizations.summary">
         <source xml:lang="en">{0} of {1} customizations</source>
@@ -1070,6 +1086,10 @@
         <source xml:lang="en">Save</source>
         <target>Зберегти</target>
       </trans-unit>
+      <trans-unit id="automation.dialog.saveFailedAfterClose">
+        <source xml:lang="en">Automation '{0}' wasn't saved. {1}</source>
+        <target>Автоматизацію '{0}' не було збережено. {1}</target>
+      </trans-unit>
       <trans-unit id="automation.dialog.saving">
         <source xml:lang="en">Saving…</source>
         <target>Збереження…</target>
@@ -1153,6 +1173,10 @@
       <trans-unit id="automationOpenExternal">
         <source xml:lang="en">Open on GitHub</source>
         <target>Відкрити на GitHub</target>
+      </trans-unit>
+      <trans-unit id="automationOpenRunOnGitHub">
+        <source xml:lang="en">Open on GitHub: {0}, {1}</source>
+        <target>Відкрити на GitHub: {0}, {1}</target>
       </trans-unit>
       <trans-unit id="automationOpenRunSession">
         <source xml:lang="en">Open session: {0}, {1}</source>
@@ -1286,6 +1310,10 @@
         <source xml:lang="en">More run history shown.</source>
         <target>Показано більше історії запусків.</target>
       </trans-unit>
+      <trans-unit id="moreSessionsShown">
+        <source xml:lang="en">More sessions shown.</source>
+        <target>Більше сесій показано.</target>
+      </trans-unit>
       <trans-unit id="renameAutomationRunSessionAction">
         <source xml:lang="en">Rename...</source>
         <target>Перейменувати...</target>
@@ -1309,6 +1337,10 @@
       <trans-unit id="showMoreHistoryLabel">
         <source xml:lang="en">Show more run history, {0} remaining</source>
         <target>Показати більше історії виконання, {0} залишилось</target>
+      </trans-unit>
+      <trans-unit id="showMoreSessionsLabel">
+        <source xml:lang="en">Show more sessions, {0} remaining</source>
+        <target>Показати більше сесій, {0} залишилося</target>
       </trans-unit>
       <trans-unit id="stopAutomationRunSessionAction">
         <source xml:lang="en">Stop</source>
@@ -1419,8 +1451,8 @@
         <target>Запит на виконання автоматизації '{0}'.</target>
       </trans-unit>
       <trans-unit id="chat.automations.modal">
-        <source xml:lang="en">Opens Automations in an alternative modal catalogue. The default cards and history view is unchanged when disabled.</source>
-        <target>Відкриває Автоматизації в альтернативному модальному каталозі. За замовчуванням картки та перегляд історії залишаються незмінними, коли вимкнено.</target>
+        <source xml:lang="en">Changes the Automations layout to a modal, with Session history and Templates in a sidebar and your automations in a table you can sort and filter. Each row has Run Now and Edit, and the details beside the list show the latest run's status and results. When disabled, Automations uses the cards and history view.</source>
+        <target>Змінює макет Автоматизацій на модальне вікно, з історією сеансів та Шаблонами в бічній панелі, а ваші автоматизації в таблиці, яку можна сортувати та фільтрувати. Кожен рядок має кнопки Запустити зараз і Редагувати, а деталі поруч зі списком показують статус та результати останнього запуску. Коли вимкнено, Автоматизації використовують картки та перегляд історії.</target>
       </trans-unit>
       <trans-unit id="loadingAutomations">
         <source xml:lang="en">Loading automations...</source>
@@ -1463,32 +1495,32 @@
   <file original="src/vs/sessions/contrib/automations/browser/automationsEditor" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="automations.modal.help.actions">
-        <source xml:lang="en">Use Sort By to choose a column and sort direction. The On column contains enable checkboxes. Right-click a row or press Shift+F10 on the focused row to edit, run, enable, disable, or delete that automation. Edit opens the automation dialog with its saved values. Save applies your changes; Cancel or Escape leaves it unchanged and returns to the modal. Run requests execution from the automation's provider; Last run updates when the provider publishes progress. Delete asks for confirmation before removing the automation, its run history, and associated sessions. Escape dismisses the menu and returns focus to the table. Unavailable providers cannot be changed. Create with Agent starts a new draft. Create Manually opens a separate automation dialog; its dropdown offers Import Automation. Escape closes only the top dialog. View options offers Refresh cloud automations and, when available, Show automations created by others.</source>
-        <target>Використовуйте Сортувати за, щоб вибрати стовпець і напрямок сортування. Стовпець Увімкнено містить прапорці для активації. Клацніть правою кнопкою миші на рядок або натисніть Shift+F10 на виділеному рядку, щоб редагувати, виконувати, увімкнути, вимкнути або видалити цю автоматизацію. Редагувати відкриває діалог автоматизації з її збереженими значеннями. Зберегти застосовує ваші зміни; Скасувати або Escape залишає його незмінним і повертає до модального вікна. Виконати запитує виконання від постачальника автоматизації; Останнє виконання оновлюється, коли постачальник публікує прогрес. Видалити запитує підтвердження перед видаленням автоматизації, її історії виконань та пов'язаних сесій. Escape закриває меню і повертає фокус до таблиці. Непридатні постачальники не можуть бути змінені. Створити з Агентом починає новий проект. Створити вручну відкриває окремий діалог автоматизації; його випадаюче меню пропонує Імпортувати автоматизацію. Escape закриває лише верхнє діалогове вікно. Опції перегляду пропонують Оновити хмарні автоматизації і, коли доступно, Показати автоматизації, створені іншими.</target>
+        <source xml:lang="en">Each row ends with Run Now, Edit and More Actions, which show on hover, selection or keyboard focus. Select Last run to open that run's session, or its page on GitHub for a cloud run without one. A schedule's hover shows its cron expression, time zone and next run; with the automation's details open, the Accessible View shows them too. Edit and Create Manually open a form beside the list, and the dropdown beside Create Manually offers Import Automation. On Templates, select a template to open the form with its values. Create with Agent closes the modal and starts a chat where you describe the automation.</source>
+        <target>Кожен рядок закінчується кнопками "Запустити зараз", "Редагувати" та "Більше дій", які з'являються при наведенні, виборі або фокусі клавіатури. Виберіть "Останній запуск", щоб відкрити сесію цього запуску або його сторінку на GitHub для хмарного запуску без неї. Наведення на розклад показує його cron-вираз, часовий пояс та наступний запуск; з відкритими деталями автоматизації Доступний перегляд також їх показує. "Редагувати" та "Створити вручну" відкривають форму поруч зі списком, а випадаюче меню поруч зі "Створити вручну" пропонує "Імпортувати автоматизацію". У "Шаблонах" виберіть шаблон, щоб відкрити форму з його значеннями. "Створити з агентом" закриває модальне вікно та починає чат, де ви описуєте автоматизацію.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.help.filters">
+        <source xml:lang="en">The environments button lists where automations run; choose one to filter the table, connect a remote, or open Manage Remotes.</source>
+        <target>Кнопка середовища перераховує, де виконуються автоматизації; виберіть одне, щоб відфільтрувати таблицю, підключити віддалене з'єднання або відкрити Управління віддаленими з'єднаннями.</target>
       </trans-unit>
       <trans-unit id="automations.modal.help.history">
-        <source xml:lang="en">The details pane includes run history for only the selected automation. Tab into the sessions list, use Up and Down Arrow to navigate, and press Enter to open a run. Opening a run closes the modal and opens that exact session. History updates as providers publish runs and sessions become available. Loading and unavailable messages mean history may be incomplete. Closing details stops observing that history.</source>
-        <target>Панель деталей містить історію виконання лише для обраної автоматизації. Перейдіть до списку сесій, використовуйте клавіші зі стрілками вгору та вниз для навігації, і натисніть Enter, щоб відкрити виконання. Відкриття виконання закриває модальне вікно та відкриває цю конкретну сесію. Історія оновлюється, коли постачальники публікують виконання, і сесії стають доступними. Повідомлення про завантаження та недоступність означають, що історія може бути неповною. Закриття деталей припиняє спостереження за цією історією.</target>
-      </trans-unit>
-      <trans-unit id="automations.modal.help.historyPages">
-        <source xml:lang="en">History initially shows the ten most recent entries, plus sessions that are running or need input. Activate Show More to reveal twenty more entries and focus the first newly shown entry. No history is deleted.</source>
-        <target>Історія спочатку показує десять найновіших записів, а також сесії, які зараз працюють або потребують введення. Активуйте Показати більше, щоб розкрити ще двадцять записів і зосередити увагу на першому новому показаному записі. Ніяка історія не видаляється.</target>
-      </trans-unit>
-      <trans-unit id="automations.modal.help.moreActions">
-        <source xml:lang="en">The row context menu also offers Open on GitHub, Duplicate, Export, and Remove end date when applicable. Run remains unavailable while its request is pending or waiting for history. At narrow widths, categories, catalogue and details are stacked vertically; scroll to reach details.</source>
-        <target>Контекстне меню рядка також пропонує Відкрити на GitHub, Дублювати, Експортувати та Видалити дату завершення, коли це доречно. Запуск залишається недоступним, поки його запит перебуває в очікуванні або чекає на історію. На вузьких ширинах категорії, каталог і деталі розташовані вертикально; прокрутіть, щоб дістатися до деталей.</target>
+        <source xml:lang="en">Session history lists the sessions automations started, newest first, and an automation's details list the sessions it started. Sessions that can open are buttons: use Tab to move between them, and Enter or Space to open one, which closes the modal. A failed session offers Run Again, inline and in its context menu. Activate Show More at the end of a list to show more sessions.</source>
+        <target>Історія сесій відображає сесії, які були розпочаті автоматизаціями, з найновішими спочатку, а деталі автоматизації перераховують сесії, які вона розпочала. Сесії, які можна відкрити, є кнопками: використовуйте Tab для переміщення між ними, а Enter або Space для відкриття однієї, що закриває модальне вікно. Неуспішна сесія пропонує "Запустити знову", вбудовано та в її контекстному меню. Активуйте "Показати більше" в кінці списку, щоб відобразити більше сесій.</target>
       </trans-unit>
       <trans-unit id="automations.modal.help.navigation">
-        <source xml:lang="en">Use Tab and Shift+Tab to reach categories, search, state filter, Sort By, creation controls, and the table. Use Down Arrow from Search to enter the table, then Up and Down Arrow to navigate. Enter opens the selected automation's details. Close Details returns focus to the table. Escape closes the modal and returns focus to its opener.</source>
-        <target>Використовуйте Tab та Shift+Tab, щоб перейти до категорій, пошуку, фільтру за станом, Сортувати за, елементів керування створенням та таблиці. Використовуйте стрілку вниз з Пошуку, щоб увійти в таблицю, а потім стрілки вгору та вниз для навігації. Enter відкриває деталі вибраної автоматизації. Закрити деталі повертає фокус до таблиці. Escape закриває модальне вікно і повертає фокус до його відкривача.</target>
+        <source xml:lang="en">The sidebar lists Session history and Templates, then the automation categories. Every page offers Create with Agent and Create Manually. On a category, the filters are the state filter, the environments, workspace and harness filters when they show, Refresh, and search. In the state filter, use Left and Right Arrow to move between options.</source>
+        <target>Бокова панель містить історію сесій та шаблони, а потім категорії автоматизації. Кожна сторінка пропонує "Створити з агентом" та "Створити вручну". У категорії фільтрами є фільтр стану, фільтри середовищ, робочого простору та пристрою, коли вони відображаються, "Оновити" та пошук. У фільтрі стану використовуйте стрілки вліво та вправо для переміщення між опціями.</target>
       </trans-unit>
       <trans-unit id="automations.modal.help.overview">
-        <source xml:lang="en">You are in the Automations modal. It uses the same provider-owned automations as the default view. Closing the modal does not stop automations.</source>
-        <target>Ви знаходитесь у модальному вікні Автоматизацій. Воно використовує ті ж автоматизації, що належать постачальнику, як і в режимі за замовчуванням. Закриття модального вікна не зупиняє автоматизації.</target>
+        <source xml:lang="en">You are in the Automations modal, which lists your automations, the sessions they started and templates.</source>
+        <target>Ви знаходитесь у модальному вікні Автоматизацій, яке містить ваші автоматизації, сесії, які вони розпочали, та шаблони.</target>
       </trans-unit>
       <trans-unit id="automations.modal.help.scope">
-        <source xml:lang="en">The default Automations view also offers history across all automations and templates. Turn off chat.automations.modal to return to that view.</source>
-        <target>За замовчуванням перегляд автоматизацій також пропонує історію всіх автоматизацій та шаблонів. Вимкніть chat.automations.modal, щоб повернутися до цього перегляду.</target>
+        <source xml:lang="en">To return to the cards and history view, choose Switch to Previous View in View options.</source>
+        <target>Щоб повернутися до карток і перегляду історії, виберіть Переключитися на попередній перегляд у параметрах перегляду.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.help.status">
+        <source xml:lang="en">The top bar shows loading and host problems. Their details show on hover and in the Accessible View, {0}.</source>
+        <target>Верхня панель показує проблеми з завантаженням та хостом. Їхні деталі з'являються при наведенні курсору та в Доступному вигляді, {0}.</target>
       </trans-unit>
       <trans-unit id="automations.modal.name">
         <source xml:lang="en">Automations</source>
@@ -1514,9 +1546,33 @@
         <source xml:lang="en">Import Automation...</source>
         <target>Імпорт автоматизації...</target>
       </trans-unit>
+      <trans-unit id="automations.modal.openLatestSession">
+        <source xml:lang="en">Open Latest Session</source>
+        <target>Відкрити останню сесію</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgain">
+        <source xml:lang="en">Run Again</source>
+        <target>Запустити знову</target>
+      </trans-unit>
       <trans-unit id="automations.modal.showSession">
         <source xml:lang="en">Show in Sessions List</source>
         <target>Показати в списку сесій</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.switchToPreviousView">
+        <source xml:lang="en">Switch to Previous View</source>
+        <target>Переключитися на попередній вигляд</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.switchedToPreviousView">
+        <source xml:lang="en">Switched to the cards and history view.</source>
+        <target>Переключено на перегляд карток та історії.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.turnOff">
+        <source xml:lang="en">Turn Off</source>
+        <target>Вимкнути</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.turnOn">
+        <source xml:lang="en">Turn On</source>
+        <target>Увімкнути</target>
       </trans-unit>
       <trans-unit id="automations.modal.viewOptions">
         <source xml:lang="en">View options</source>
@@ -1527,36 +1583,320 @@
   <file original="src/vs/sessions/contrib/automations/browser/automationsModalHistory" source-language="en" datatype="plaintext" target-language="uk">
     <body>
       <trans-unit id="automations.modal.history">
-        <source xml:lang="en">Run history</source>
-        <target>Історія запусків</target>
+        <source xml:lang="en">Sessions started by this automation</source>
+        <target>Сесії, розпочаті цією автоматизацією</target>
       </trans-unit>
       <trans-unit id="automations.modal.historyEmpty">
-        <source xml:lang="en">No runs yet.</source>
-        <target>Ще немає забитих м'ячів.</target>
+        <source xml:lang="en">No sessions yet.</source>
+        <target>Ще немає сесій.</target>
       </trans-unit>
       <trans-unit id="automations.modal.historyError">
-        <source xml:lang="en">Run history could not be refreshed. Showing available runs.</source>
-        <target>Історію виконання не вдалося оновити. Показуються доступні запуски.</target>
+        <source xml:lang="en">Sessions couldn't be refreshed. Showing the sessions available.</source>
+        <target>Сесії не вдалося оновити. Показуються доступні сесії.</target>
       </trans-unit>
       <trans-unit id="automations.modal.historyFor">
-        <source xml:lang="en">Run history for {0}</source>
-        <target>Історія виконання для {0}</target>
+        <source xml:lang="en">Sessions started by {0}</source>
+        <target>Сесії, розпочаті {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.historyForAll">
+        <source xml:lang="en">Sessions started by automations</source>
+        <target>Сесії, розпочаті автоматизаціями</target>
       </trans-unit>
       <trans-unit id="automations.modal.historyLoading">
-        <source xml:lang="en">Loading run history...</source>
-        <target>Завантаження історії запусків...</target>
+        <source xml:lang="en">Loading sessions...</source>
+        <target>Завантаження сесій...</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.historyManageRemotes">
+        <source xml:lang="en">Manage Remotes</source>
+        <target>Керувати віддаленими підключеннями</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.historyRefresh">
+        <source xml:lang="en">Refresh</source>
+        <target>Оновити</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.historyRefreshing">
+        <source xml:lang="en">Refreshing...</source>
+        <target>Оновлення...</target>
       </trans-unit>
       <trans-unit id="automations.modal.historyRun">
         <source xml:lang="en">{0}. {1}. {2}.</source>
         <target>{0}. {1}. {2}.</target>
       </trans-unit>
+      <trans-unit id="automations.modal.historyRunNoRerun">
+        <source xml:lang="en">{0}. {1}. {2}. {3}</source>
+        <target>{0}. {1}. {2}. {3}</target>
+      </trans-unit>
       <trans-unit id="automations.modal.historySessionsUnavailable">
-        <source xml:lang="en">Run sessions are not available yet.</source>
-        <target>Сесії запуску ще недоступні.</target>
+        <source xml:lang="en">These sessions aren't available yet.</source>
+        <target>Ці сесії ще недоступні.</target>
       </trans-unit>
       <trans-unit id="automations.modal.historyUnavailable">
-        <source xml:lang="en">Some run history may be unavailable.</source>
-        <target>Деяка історія запусків може бути недоступною.</target>
+        <source xml:lang="en">Some sessions may be unavailable.</source>
+        <target>Деякі сесії можуть бути недоступні.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.sessions">
+        <source xml:lang="en">Sessions</source>
+        <target>Сесії</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="src/vs/sessions/contrib/automations/browser/automationsModalPresentation" source-language="en" datatype="plaintext" target-language="uk">
+    <body>
+      <trans-unit id="automations.modal.enablement.completed">
+        <source xml:lang="en">This one-time automation already ran and won't run again, so there's nothing to turn on or off.</source>
+        <target>Ця одноразова автоматизація вже виконалася і більше не буде виконуватися, тому немає нічого, що потрібно вмикати або вимикати.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.enablement.completedAt">
+        <source xml:lang="en">This one-time automation already ran on {0} and won't run again, so there's nothing to turn on or off.</source>
+        <target>Ця одноразова автоматизація вже була виконана на {0} і більше не буде запущена, тому немає нічого, що потрібно вмикати або вимикати.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.enablement.ended">
+        <source xml:lang="en">It turned off when its end date passed on {0}. Turning it on removes the end date.</source>
+        <target>Воно вимкнулося, коли закінчився термін дії на {0}. Увімкнення його видаляє дату закінчення.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.enablement.endedLocked">
+        <source xml:lang="en">{0} {1}</source>
+        <target>{0} {1}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.enablement.endedOn">
+        <source xml:lang="en">Its end date passed on {0}, so it no longer runs on its schedule.</source>
+        <target>Його дата закінчення пройшла {0}, тому він більше не виконується за своїм графіком.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.enablement.ends">
+        <source xml:lang="en">Turns off after {0}.</source>
+        <target>Вимикається через {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.connectingEnded">
+        <source xml:lang="en">You can see its current state or change it once {0} finishes connecting.</source>
+        <target>Ви можете побачити його поточний стан або змінити його, як тільки {0} закінчить підключення.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.connectingOff">
+        <source xml:lang="en">You can see its current state or turn it on once {0} finishes connecting.</source>
+        <target>Ви можете побачити його поточний стан або увімкнути його, коли {0} закінчить підключення.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.connectingOn">
+        <source xml:lang="en">It is still enabled on {0}. You can see its current state or change it once {0} finishes connecting.</source>
+        <target>Воно все ще ввімкнене на {0}. Ви можете побачити його поточний стан або змінити його, як тільки {0} закінчить підключення.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.disabled">
+        <source xml:lang="en">Automations are turned off on {0}, so it doesn't run there until they're turned back on.</source>
+        <target>Автоматизації вимкнено на {0}, тому вони не виконуються там, поки їх не ввімкнуть знову.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.disconnectedEnded">
+        <source xml:lang="en">Reconnect to {0} to see its current state or change it.</source>
+        <target>Перепідключіться до {0}, щоб побачити його поточний стан або змінити його.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.disconnectedOff">
+        <source xml:lang="en">Reconnect to {0} to see its current state or turn it on.</source>
+        <target>Перепідключіться до {0}, щоб побачити його поточний стан або ввімкнути його.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.disconnectedOn">
+        <source xml:lang="en">It is still enabled on {0}. Reconnect to see its current state or change it.</source>
+        <target>Воно все ще ввімкнене на {0}. Підключіться знову, щоб побачити його поточний стан або змініть його.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.error">
+        <source xml:lang="en">Automations couldn't be loaded completely. Select Refresh to try again.</source>
+        <target>Автоматизації не вдалося завантажити повністю. Виберіть Оновити, щоб спробувати ще раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.incompatible">
+        <source xml:lang="en">Update the agent host on {0} to change it.</source>
+        <target>Оновіть хост агента на {0}, щоб змінити його.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.loading">
+        <source xml:lang="en">You can change it when automations finish loading.</source>
+        <target>Ви можете змінити це, коли автоматизації закінчать завантаження.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.other">
+        <source xml:lang="en">It can't be changed right now.</source>
+        <target>Це не можна змінити прямо зараз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.permission">
+        <source xml:lang="en">Your GitHub account can't manage automations in this repository.</source>
+        <target>Ваш обліковий запис GitHub не може керувати автоматизаціями в цьому репозиторії.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.unavailable">
+        <source xml:lang="en">You can change it when {0} is available again.</source>
+        <target>Ви можете змінити це, коли {0} знову буде доступний.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.unavailableReason">
+        <source xml:lang="en">{0} is unavailable. {1}</source>
+        <target>{0} недоступний. {1}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lock.unsupported">
+        <source xml:lang="en">{0} doesn't support automations.</source>
+        <target>{0} не підтримує автоматизації.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgainEvents">
+        <source xml:lang="en">This automation runs when its GitHub events happen, so it can't be run on request.</source>
+        <target>Ця автоматизація виконується, коли відбуваються її події GitHub, тому її не можна запустити за запитом.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgainHost">
+        <source xml:lang="en">Its host is unavailable. Try again when the host is back.</source>
+        <target>Хост недоступний. Спробуйте ще раз, коли хост повернеться.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgainOff">
+        <source xml:lang="en">Turn this cloud automation on to run it again.</source>
+        <target>Увімкніть цю автоматизацію хмари, щоб запустити її знову.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgainOneTime">
+        <source xml:lang="en">One-time automations run only once, so this one can't run again.</source>
+        <target>Одноразові автоматизації виконуються лише один раз, тому ця не може запуститися знову.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgainPermission">
+        <source xml:lang="en">Your GitHub account can't run automations in this repository.</source>
+        <target>Ваш обліковий запис GitHub не може виконувати автоматизації в цьому репозиторії.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runAgainUnavailable">
+        <source xml:lang="en">This automation can't run right now.</source>
+        <target>Ця автоматизація не може зараз виконатися.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.cron">
+        <source xml:lang="en">Cron: {0}</source>
+        <target>Cron: {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.cronExpression">
+        <source xml:lang="en">Cron expression: {0}</source>
+        <target>Cron вираз: {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.cronTimeZone">
+        <source xml:lang="en">Time zone: {0}</source>
+        <target>Часовий пояс: {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.cronUnknown">
+        <source xml:lang="en">Uses a cron expression that VS Code cannot describe.</source>
+        <target>Використовує вираз cron, який VS Code не може описати.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.custom">
+        <source xml:lang="en">Custom schedule</source>
+        <target>Індивідуальний графік</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.customSentence">
+        <source xml:lang="en">Uses a schedule that VS Code cannot show.</source>
+        <target>Використовує розклад, який VS Code не може відобразити.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.daily">
+        <source xml:lang="en">Every day at {0}</source>
+        <target>Кожного дня о {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.dailySentence">
+        <source xml:lang="en">Runs every day at {0}.</source>
+        <target>Виконується щодня о {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.ended">
+        <source xml:lang="en">Its end date passed on {0}.</source>
+        <target>Його дата закінчення минула {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.endedNoRuns">
+        <source xml:lang="en">Its end date passed on {0}, so it won't run on its schedule.</source>
+        <target>Його дата закінчення минула {0}, тому він не буде виконуватись за розкладом.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.ends">
+        <source xml:lang="en">Turns off after {0}.</source>
+        <target>Вимикається після {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.eventsSentence">
+        <source xml:lang="en">Runs on these GitHub events: {0}.</source>
+        <target>Запускається на цих подіях GitHub: {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.hostLocal">
+        <source xml:lang="en">Uses the time zone of the computer that runs it.</source>
+        <target>Використовує часовий пояс комп'ютера, на якому він працює.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.hourly">
+        <source xml:lang="en">Every hour</source>
+        <target>Кожну годину</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.hourlySentence">
+        <source xml:lang="en">Runs every hour.</source>
+        <target>Запускається кожну годину.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.localTimeZone">
+        <source xml:lang="en">local time</source>
+        <target>місцевий час</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.manual">
+        <source xml:lang="en">Manual</source>
+        <target>Посібник</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.manualSentence">
+        <source xml:lang="en">Runs only when you select Run now.</source>
+        <target>Виконується лише тоді, коли ви вибираєте Запустити зараз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.next">
+        <source xml:lang="en">Next run: {0}</source>
+        <target>Наступний запуск: {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.off">
+        <source xml:lang="en">Off, so it won't run on its schedule.</source>
+        <target>Вимкнено, тому воно не працюватиме за своїм графіком.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.once">
+        <source xml:lang="en">Once</source>
+        <target>Один раз</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.onceAt">
+        <source xml:lang="en">Once on {0}</source>
+        <target>Одного разу на {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.onceAtSentence">
+        <source xml:lang="en">Runs once on {0}.</source>
+        <target>Виконується один раз на {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.onceSentence">
+        <source xml:lang="en">Runs once.</source>
+        <target>Виконується один раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.ranOnce">
+        <source xml:lang="en">Ran once</source>
+        <target>Запущено один раз</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.ranOnceAt">
+        <source xml:lang="en">Ran once on {0}</source>
+        <target>Запущено один раз на {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.ranOnceAtSentence">
+        <source xml:lang="en">Already ran on {0}. One-time automations run only once.</source>
+        <target>Вже виконано на {0}. Одноразові автоматизації виконуються лише один раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.ranOnceSentence">
+        <source xml:lang="en">Already ran. One-time automations run only once.</source>
+        <target>Вже виконано. Одноразові автоматизації виконуються лише один раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.utc">
+        <source xml:lang="en">Runs at {0} UTC on GitHub. Times here are in your time zone.</source>
+        <target>Запускається о {0} UTC на GitHub. Час тут вказано у вашому часовому поясі.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.weekdays">
+        <source xml:lang="en">Weekdays at {0}</source>
+        <target>Будні дні о {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.weekdaysSentence">
+        <source xml:lang="en">Runs Monday through Friday at {0}.</source>
+        <target>Працює з понеділка по п'ятницю о {0}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.weekly">
+        <source xml:lang="en">Every {0} at {1}</source>
+        <target>Кожен {0} на {1}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.schedule.weeklySentence">
+        <source xml:lang="en">Runs every {0} at {1}.</source>
+        <target>Виконується кожні {0} о {1}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.ended">
+        <source xml:lang="en">Ended</source>
+        <target>Завершено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.off">
+        <source xml:lang="en">Off</source>
+        <target>Вимкнено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.on">
+        <source xml:lang="en">On</source>
+        <target>На</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.ranOnce">
+        <source xml:lang="en">Ran once</source>
+        <target>Запущено один раз</target>
       </trans-unit>
     </body>
   </file>
@@ -1570,133 +1910,502 @@
         <source xml:lang="en">All automations</source>
         <target>Усі автоматизації</target>
       </trans-unit>
+      <trans-unit id="automations.modal.allEnvironments">
+        <source xml:lang="en">All environments</source>
+        <target>Усі середовища</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.allHarnesses">
+        <source xml:lang="en">All harnesses</source>
+        <target>Усі ремені</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.allWorkspaces">
+        <source xml:lang="en">All workspaces</source>
+        <target>Усі робочі простори</target>
+      </trans-unit>
       <trans-unit id="automations.modal.anyState">
-        <source xml:lang="en">All States</source>
-        <target>Усі штати</target>
+        <source xml:lang="en">All</source>
+        <target>Усе</target>
       </trans-unit>
-      <trans-unit id="automations.modal.categories">
-        <source xml:lang="en">Automation categories</source>
-        <target>Категорії автоматизації</target>
+      <trans-unit id="automations.modal.anyStateDescription">
+        <source xml:lang="en">Every automation</source>
+        <target>Кожна автоматизація</target>
       </trans-unit>
-      <trans-unit id="automations.modal.categoryCount">
-        <source xml:lang="en">{0} ({1})</source>
-        <target>{0} ({1})</target>
+      <trans-unit id="automations.modal.cancelForm">
+        <source xml:lang="en">Cancel</source>
+        <target>Скасувати</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.categoryMany">
+        <source xml:lang="en">{0}, {1} automations</source>
+        <target>{0}, {1} автоматизацій</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.categoryOne">
+        <source xml:lang="en">{0}, 1 automation</source>
+        <target>{0}, 1 автоматизація</target>
       </trans-unit>
       <trans-unit id="automations.modal.chat">
         <source xml:lang="en">Chat</source>
         <target>Чат</target>
       </trans-unit>
-      <trans-unit id="automations.modal.closeDetails">
-        <source xml:lang="en">Close Details</source>
-        <target>Закрити деталі</target>
-      </trans-unit>
       <trans-unit id="automations.modal.cloud">
         <source xml:lang="en">Cloud</source>
         <target>Хмара</target>
       </trans-unit>
-      <trans-unit id="automations.modal.cloudDisabled">
-        <source xml:lang="en">Cloud automations are disabled.</source>
-        <target>Автоматизації хмари вимкнені.</target>
+      <trans-unit id="automations.modal.cloudDescription">
+        <source xml:lang="en">Your automations that run on GitHub, even when VS Code is closed.</source>
+        <target>Ваші автоматизації, які працюють на GitHub, навіть коли VS Code закрито.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.columnHeaders">
+        <source xml:lang="en">Automation columns</source>
+        <target>Стовпці автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.connect">
+        <source xml:lang="en">Connect</source>
+        <target>Підключити</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.connectTo">
+        <source xml:lang="en">Connect to {0}</source>
+        <target>Підключитися до {0}</target>
       </trans-unit>
       <trans-unit id="automations.modal.count">
         <source xml:lang="en">{0} automations found</source>
         <target>Знайдено {0} автоматизацій</target>
       </trans-unit>
       <trans-unit id="automations.modal.description">
-        <source xml:lang="en">Agent sessions that run on a schedule or when something happens.</source>
-        <target>Сесії агентів, які виконуються за розкладом або коли щось трапляється.</target>
+        <source xml:lang="en">Automations start agent sessions on a schedule or when something happens.</source>
+        <target>Автоматизації запускають сесії агентів за розкладом або коли відбувається щось.</target>
       </trans-unit>
       <trans-unit id="automations.modal.details">
         <source xml:lang="en">Automation details</source>
         <target>Деталі автоматизації</target>
       </trans-unit>
-      <trans-unit id="automations.modal.disabled">
-        <source xml:lang="en">Disabled</source>
-        <target>Вимкнено</target>
+      <trans-unit id="automations.modal.detailsSection">
+        <source xml:lang="en">Details</source>
+        <target>Деталі</target>
       </trans-unit>
-      <trans-unit id="automations.modal.enabled">
-        <source xml:lang="en">Enabled</source>
-        <target>Увімкнено</target>
+      <trans-unit id="automations.modal.durationHours">
+        <source xml:lang="en">{0} hr {1} min</source>
+        <target>{0} год {1} хв</target>
       </trans-unit>
-      <trans-unit id="automations.modal.error">
-        <source xml:lang="en">The catalogue could not be read completely. Use Refresh to try again.</source>
-        <target>Каталог не вдалося прочитати повністю. Використайте Оновити, щоб спробувати ще раз.</target>
+      <trans-unit id="automations.modal.durationMinutes">
+        <source xml:lang="en">{0} min</source>
+        <target>{0} хв</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.durationSeconds">
+        <source xml:lang="en">{0} sec</source>
+        <target>{0} сек</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.edit">
+        <source xml:lang="en">Edit</source>
+        <target>Редагувати</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.editNamed">
+        <source xml:lang="en">Edit {0}</source>
+        <target>Редагувати {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentConnecting">
+        <source xml:lang="en">Connecting...</source>
+        <target>Підключення...</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentDisconnected">
+        <source xml:lang="en">Not connected</source>
+        <target>Не підключено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentFiltered">
+        <source xml:lang="en">Showing automations on {0}. {1}</source>
+        <target>Показ автоматизацій на {0}. {1}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentMany">
+        <source xml:lang="en">{0} automations</source>
+        <target>{0} автоматизацій</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentOne">
+        <source xml:lang="en">1 automation</source>
+        <target>1 автоматизація</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentUnavailable">
+        <source xml:lang="en">Unavailable</source>
+        <target>Недоступно</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environments">
+        <source xml:lang="en">Environments</source>
+        <target>Середовища</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentsButton">
+        <source xml:lang="en">Environments. {0}</source>
+        <target>Середовища. {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.environmentsDetails">
+        <source xml:lang="en">Filter automations by where they run.</source>
+        <target>Фільтруйте автоматизації за місцем їх виконання.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factCreated">
+        <source xml:lang="en">Created</source>
+        <target>Створено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factEndedNoRuns">
+        <source xml:lang="en">Ended, so it won't run on its schedule</source>
+        <target>Закінчено, тому він не буде працювати за своїм графіком</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factEndedOn">
+        <source xml:lang="en">Ended</source>
+        <target>Завершено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factEnds">
+        <source xml:lang="en">Turns off</source>
+        <target>Вимикає</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factHarness">
+        <source xml:lang="en">Harness</source>
+        <target>Упряжь</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factManual">
+        <source xml:lang="en">Only when you run it</source>
+        <target>Тільки коли ви його запустите</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factNextRun">
+        <source xml:lang="en">Next run</source>
+        <target>Наступний запуск</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factOff">
+        <source xml:lang="en">Off, so it won't run</source>
+        <target>Вимкнено, тому не буде працювати</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factRanOnce">
+        <source xml:lang="en">Already ran, so it won't run again</source>
+        <target>Вже запущено, тому не запуститься знову</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factRunsOn">
+        <source xml:lang="en">Runs on</source>
+        <target>Запускається на</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factSchedule">
+        <source xml:lang="en">Schedule</source>
+        <target>Розклад</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.factWorkspace">
+        <source xml:lang="en">Workspace</source>
+        <target>Робоча область</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.filesMany">
+        <source xml:lang="en">{0} files changed</source>
+        <target>{0} файлів змінено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.filesOne">
+        <source xml:lang="en">1 file changed</source>
+        <target>1 файл змінено</target>
       </trans-unit>
       <trans-unit id="automations.modal.filter">
         <source xml:lang="en">Filter automations by state</source>
         <target>Фільтрувати автоматизації за станом</target>
       </trans-unit>
-      <trans-unit id="automations.modal.loading">
-        <source xml:lang="en">Loading automations...</source>
-        <target>Завантаження автоматизацій...</target>
+      <trans-unit id="automations.modal.filters">
+        <source xml:lang="en">Automation filters</source>
+        <target>Фільтри автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.latestRun">
+        <source xml:lang="en">Latest run</source>
+        <target>Останній запуск</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.manageRemotes">
+        <source xml:lang="en">Manage Remotes</source>
+        <target>Керувати віддаленими</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.more">
+        <source xml:lang="en">More actions</source>
+        <target>Більше дій</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.moreActions">
+        <source xml:lang="en">More actions for {0}</source>
+        <target>Більше дій для {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.needsInputDetail">
+        <source xml:lang="en">Waiting for your answer. Open the session to reply.</source>
+        <target>Чекаю на вашу відповідь. Відкрийте сесію, щоб відповісти.</target>
       </trans-unit>
       <trans-unit id="automations.modal.never">
         <source xml:lang="en">Never</source>
         <target>Ніколи</target>
       </trans-unit>
+      <trans-unit id="automations.modal.notRunYet">
+        <source xml:lang="en">Not run yet</source>
+        <target>Ще не запущено</target>
+      </trans-unit>
       <trans-unit id="automations.modal.onlyDisabled">
         <source xml:lang="en">Disabled</source>
         <target>Вимкнено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.onlyDisabledDescription">
+        <source xml:lang="en">Automations that are off or have ended</source>
+        <target>Автоматизації, які вимкнені або завершені</target>
       </trans-unit>
       <trans-unit id="automations.modal.onlyEnabled">
         <source xml:lang="en">Enabled</source>
         <target>Увімкнено</target>
       </trans-unit>
+      <trans-unit id="automations.modal.onlyEnabledDescription">
+        <source xml:lang="en">Automations that are on and haven't ended, including ones on a host VS Code can't reach right now</source>
+        <target>Автоматизації, які активні і ще не завершилися, включаючи ті, до яких хост VS Code наразі не може отримати доступ.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.panelSwitch">
+        <source xml:lang="en">On</source>
+        <target>На</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.panelSwitchLocked">
+        <source xml:lang="en">Automation {0}. {1}</source>
+        <target>Автоматизація {0}. {1}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.panelSwitchNamed">
+        <source xml:lang="en">Turn on automation {0}</source>
+        <target>Увімкнути автоматизацію {0}</target>
+      </trans-unit>
       <trans-unit id="automations.modal.personal">
         <source xml:lang="en">Personal</source>
         <target>Особистий</target>
       </trans-unit>
-      <trans-unit id="automations.modal.refreshError">
-        <source xml:lang="en">Could not refresh automations. Use Refresh to try again.</source>
-        <target>Не вдалося оновити автоматизації. Використайте Оновити, щоб спробувати ще раз.</target>
+      <trans-unit id="automations.modal.personalDescription">
+        <source xml:lang="en">Automations that run on this computer or on your remote hosts.</source>
+        <target>Автоматизації, які виконуються на цьому комп'ютері або на ваших віддалених хостах.</target>
       </trans-unit>
-      <trans-unit id="automations.modal.remotes">
-        <source xml:lang="en">{0}/{1} remotes connected</source>
-        <target>{0}/{1} підключених віддалених пристроїв</target>
+      <trans-unit id="automations.modal.prompt">
+        <source xml:lang="en">Prompt</source>
+        <target>Запит</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.pullRequest">
+        <source xml:lang="en">Pull request</source>
+        <target>Запит на злиття</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.ranOnceNotice">
+        <source xml:lang="en">{0} already ran. One-time automations run only once.</source>
+        <target>{0} вже виконано. Автоматизації одноразового виконання запускаються лише один раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.refresh">
+        <source xml:lang="en">Refresh Automations</source>
+        <target>Оновити автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.refreshedStatus">
+        <source xml:lang="en">Automations refreshed.</source>
+        <target>Автоматизації оновлено.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.refreshing">
+        <source xml:lang="en">Refreshing Automations</source>
+        <target>Оновлювальні автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.refreshingStatus">
+        <source xml:lang="en">Refreshing automations...</source>
+        <target>Оновлення автоматизацій...</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.remotesAllConnected">
+        <source xml:lang="en">All {0} remotes are connected.</source>
+        <target>Усі {0} віддалені підключені.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.remotesCountDetails">
+        <source xml:lang="en">{0} of {1} remotes connected. Automations on a remote that isn't connected show here once you connect it.</source>
+        <target>{0} з {1} підключених віддалених пристроїв. Автоматизації на віддаленому пристрої, який не підключений, з'являться тут, як тільки ви його підключите.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.remotesSummary">
+        <source xml:lang="en">{0} of {1} remotes connected</source>
+        <target>{0} з {1} підключених віддалених систем</target>
       </trans-unit>
       <trans-unit id="automations.modal.repository">
         <source xml:lang="en">Repository</source>
         <target>Репозиторій</target>
       </trans-unit>
+      <trans-unit id="automations.modal.repositoryDescription">
+        <source xml:lang="en">Automations shared with everyone who can see the repository.</source>
+        <target>Автоматизації, поділені з усіма, хто може бачити репозиторій.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.rowEdit">
+        <source xml:lang="en">Edit</source>
+        <target>Редагувати</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.rowEditLabel">
+        <source xml:lang="en">Edit {0}</source>
+        <target>Редагувати {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.rowMore">
+        <source xml:lang="en">More Actions</source>
+        <target>Більше дій</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.rowMoreLabel">
+        <source xml:lang="en">More actions for {0}</source>
+        <target>Більше дій для {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.rowRun">
+        <source xml:lang="en">Run Now</source>
+        <target>Запустити зараз</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.rowRunLabel">
+        <source xml:lang="en">Run {0} now</source>
+        <target>Запустіть {0} зараз</target>
+      </trans-unit>
       <trans-unit id="automations.modal.rowSummary">
-        <source xml:lang="en">{0}. {1}. Runs on {2}. Last run: {3}. {4}.</source>
-        <target>{0}. {1}. Виконується на {2}. Останній запуск: {3}. {4}.</target>
+        <source xml:lang="en">{0}. {1}. Runs on {2}. Last run: {3}. {4}</source>
+        <target>{0}. {1}. Запускається на {2}. Останній запуск: {3}. {4}</target>
       </trans-unit>
       <trans-unit id="automations.modal.runAt">
         <source xml:lang="en">{0} {1}</source>
         <target>{0} {1}</target>
       </trans-unit>
+      <trans-unit id="automations.modal.runNamed">
+        <source xml:lang="en">Run {0} now</source>
+        <target>Запустіть {0} зараз</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.runNow">
+        <source xml:lang="en">Run now</source>
+        <target>Запустити зараз</target>
+      </trans-unit>
       <trans-unit id="automations.modal.search">
         <source xml:lang="en">Search automations</source>
         <target>Пошукові автоматизації</target>
       </trans-unit>
-      <trans-unit id="automations.modal.sortBy">
-        <source xml:lang="en">Sort By</source>
-        <target>Сортувати за</target>
+      <trans-unit id="automations.modal.sections">
+        <source xml:lang="en">Automation sections</source>
+        <target>Розділи автоматизації</target>
       </trans-unit>
-      <trans-unit id="automations.modal.sortChanged">
-        <source xml:lang="en">Sorted by {0}.</source>
-        <target>Сортовано за {0}.</target>
+      <trans-unit id="automations.modal.sessionHistoryPage">
+        <source xml:lang="en">Session history</source>
+        <target>Історія сесії</target>
       </trans-unit>
-      <trans-unit id="automations.modal.sortLabel">
-        <source xml:lang="en">Sort automations</source>
-        <target>Сортувати автоматизації</target>
+      <trans-unit id="automations.modal.sessionsDescription">
+        <source xml:lang="en">Sessions your automations started, newest first.</source>
+        <target>Сесії, які розпочали ваші автоматизації, найновіші спочатку.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.showLess">
+        <source xml:lang="en">Show less</source>
+        <target>Показати менше</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.showMore">
+        <source xml:lang="en">Show more</source>
+        <target>Показати більше</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.startedAt">
+        <source xml:lang="en">Started {0}</source>
+        <target>Почато {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.startedJustNow">
+        <source xml:lang="en">Started just now</source>
+        <target>Почато щойно</target>
       </trans-unit>
       <trans-unit id="automations.modal.starting">
         <source xml:lang="en">Starting run...</source>
         <target>Початок виконання...</target>
       </trans-unit>
+      <trans-unit id="automations.modal.status.cloudOff">
+        <source xml:lang="en">Cloud automations are turned off</source>
+        <target>Автоматизації хмари вимкнені.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.cloudOffDetails">
+        <source xml:lang="en">Turn on the {0} setting to see and manage cloud automations.</source>
+        <target>Увімкніть налаштування {0}, щоб переглядати та керувати автоматизаціями в хмарі.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.connecting">
+        <source xml:lang="en">{0} is connecting</source>
+        <target>{0} підключається</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.disabled">
+        <source xml:lang="en">Automations are off on {0}</source>
+        <target>Автоматизації вимкнені на {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.disconnected">
+        <source xml:lang="en">{0} is disconnected</source>
+        <target>{0} відключено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.error">
+        <source xml:lang="en">Some automations couldn't be loaded</source>
+        <target>Деякі автоматизації не вдалося завантажити.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.errorDetails">
+        <source xml:lang="en">The automations catalogue could not be read completely. Select Refresh to try again.</source>
+        <target>Каталог автоматизацій не вдалося прочитати повністю. Виберіть Оновити, щоб спробувати ще раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.hosts">
+        <source xml:lang="en">{0} hosts are unavailable</source>
+        <target>{0} хостів недоступні</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.incompatible">
+        <source xml:lang="en">{0} needs an update</source>
+        <target>{0} потребує оновлення</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.loading">
+        <source xml:lang="en">Loading automations...</source>
+        <target>Завантаження автоматизацій...</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.loadingDetails">
+        <source xml:lang="en">Loading automations from your agent hosts and GitHub.</source>
+        <target>Завантаження автоматизацій з ваших агентських хостів та GitHub.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.recover">
+        <source xml:lang="en">Select Refresh to check again.</source>
+        <target>Виберіть Оновити, щоб перевірити ще раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.recoverRemote">
+        <source xml:lang="en">Reconnect it in Manage Remotes, or select Refresh to check again.</source>
+        <target>Перепідключіть його в Управлінні віддаленими, або виберіть Оновити, щоб перевірити ще раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.recoverRemotes">
+        <source xml:lang="en">Reconnect remotes in Manage Remotes, or select Refresh to check again.</source>
+        <target>Перепідключіть пульти в Управлінні пультами, або виберіть Оновити, щоб перевірити ще раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.refreshFailed">
+        <source xml:lang="en">Couldn't refresh automations</source>
+        <target>Не вдалося оновити автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.refreshFailedDetails">
+        <source xml:lang="en">{0}
+Check your connection, then select Refresh to try again.</source>
+        <target>{0} Перевірте своє з'єднання, а потім виберіть Оновити, щоб спробувати ще раз.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.unavailable">
+        <source xml:lang="en">{0} is unavailable</source>
+        <target>{0} недоступний</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.status.unsupported">
+        <source xml:lang="en">{0} doesn't support automations</source>
+        <target>{0} не підтримує автоматизації</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.statusJustNowDuration">
+        <source xml:lang="en">Just now, took {0}</source>
+        <target>Щойно, взяв {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.statusTimeDuration">
+        <source xml:lang="en">{0}, took {1}</source>
+        <target>{0}, взяв {1}</target>
+      </trans-unit>
       <trans-unit id="automations.modal.table">
-        <source xml:lang="en">Automations. Columns: Name, Schedule, Runs on, Last run, On.</source>
-        <target>Автоматизації. Стовпці: Ім'я, Розклад, Виконується в, Останнє виконання, У.</target>
+        <source xml:lang="en">Automations. Columns: Name, Schedule, Runs on, Last run, Enabled.</source>
+        <target>Автоматизації. Стовпці: Ім'я, Розклад, Виконується в, Останній запуск, Увімкнено.</target>
       </trans-unit>
       <trans-unit id="automations.modal.tableWithHelp">
         <source xml:lang="en">{0} Use {1} for accessibility help.</source>
         <target>{0} Використовуйте {1} для допомоги з доступністю.</target>
       </trans-unit>
-      <trans-unit id="automations.modal.unavailable">
-        <source xml:lang="en">Some providers are unavailable. Showing available automations.</source>
-        <target>Деякі постачальники недоступні. Показуються доступні автоматизації.</target>
+      <trans-unit id="automations.modal.templateRow">
+        <source xml:lang="en">{0}. {1}. {2}.</source>
+        <target>{0}. {1}. {2}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.templateRowWithSource">
+        <source xml:lang="en">{0}. {1}. {2}. From {3}.</source>
+        <target>{0}. {1}. {2}. З {3}.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.templateSource">
+        <source xml:lang="en">From {0}</source>
+        <target>З {0}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.templates">
+        <source xml:lang="en">Templates</source>
+        <target>Шаблони</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.templatesDescription">
+        <source xml:lang="en">Start from a template. You can change anything before you save it.</source>
+        <target>Почніть з шаблону. Ви можете змінити будь-що перед тим, як зберегти його.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.templatesPage">
+        <source xml:lang="en">Templates</source>
+        <target>Шаблони</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.thisComputer">
+        <source xml:lang="en">This Computer</source>
+        <target>Цей комп'ютер</target>
       </trans-unit>
       <trans-unit id="automations.modal.unknownRun">
         <source xml:lang="en">Unknown</source>
@@ -1706,77 +2415,111 @@
   </file>
   <file original="src/vs/sessions/contrib/automations/browser/automationsTableRenderers" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="automations.modal.enabledColumn">
+        <source xml:lang="en">Enabled</source>
+        <target>Увімкнено</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.enablementText">
+        <source xml:lang="en">{0}. {1}</source>
+        <target>{0}. {1}</target>
+      </trans-unit>
       <trans-unit id="automations.modal.lastRun">
         <source xml:lang="en">Last run</source>
         <target>Останній запуск</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lastRunHoverWithOpenHint">
+        <source xml:lang="en">{0}
+{1}</source>
+        <target>{0}
+{1}</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lastRunOpenGitHub">
+        <source xml:lang="en">Select to open it on GitHub.</source>
+        <target>Виберіть, щоб відкрити його на GitHub.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.lastRunOpenSession">
+        <source xml:lang="en">Select to open its session.</source>
+        <target>Виберіть, щоб відкрити його сесію.</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.locked">
+        <source xml:lang="en">Automation {0}. {1}</source>
+        <target>Автоматизація {0}. {1}</target>
       </trans-unit>
       <trans-unit id="automations.modal.name">
         <source xml:lang="en">Name</source>
         <target>Автоматизації</target>
       </trans-unit>
-      <trans-unit id="automations.modal.on">
-        <source xml:lang="en">On</source>
-        <target>На</target>
-      </trans-unit>
-      <trans-unit id="automations.modal.providerUnavailable">
-        <source xml:lang="en">Its provider is unavailable.</source>
-        <target>Його постачальник недоступний.</target>
-      </trans-unit>
-      <trans-unit id="automations.modal.readOnly">
-        <source xml:lang="en">Automation {0} cannot be changed. {1}</source>
-        <target>Автоматизацію {0} не можна змінити. {1}</target>
-      </trans-unit>
       <trans-unit id="automations.modal.schedule">
         <source xml:lang="en">Schedule</source>
         <target>Розклад</target>
       </trans-unit>
-      <trans-unit id="automations.modal.sort.disabled">
-        <source xml:lang="en">Disabled First</source>
-        <target>Вимкнено спочатку</target>
-      </trans-unit>
-      <trans-unit id="automations.modal.sort.enabled">
-        <source xml:lang="en">Enabled First</source>
-        <target>Увімкнено перше</target>
-      </trans-unit>
       <trans-unit id="automations.modal.sort.nameAscending">
-        <source xml:lang="en">Name (A-Z)</source>
-        <target>Ім'я (А-Я)</target>
+        <source xml:lang="en">A to Z</source>
+        <target>А до Я</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.nameDescending">
-        <source xml:lang="en">Name (Z-A)</source>
-        <target>Ім'я (Z-А)</target>
+        <source xml:lang="en">Z to A</source>
+        <target>Z до A</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.newest">
-        <source xml:lang="en">Last Run (Newest First)</source>
-        <target>Останній запуск (новіший спочатку)</target>
+        <source xml:lang="en">newest first</source>
+        <target>новіші спочатку</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.oldest">
-        <source xml:lang="en">Last Run (Oldest First)</source>
-        <target>Останній запуск (найстаріший спочатку)</target>
+        <source xml:lang="en">oldest first</source>
+        <target>найстаріші спочатку</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.scheduleAscending">
-        <source xml:lang="en">Schedule (A-Z)</source>
-        <target>Розклад (A-Z)</target>
+        <source xml:lang="en">next run soonest first</source>
+        <target>наступний запуск спочатку найближчий</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.scheduleDescending">
-        <source xml:lang="en">Schedule (Z-A)</source>
-        <target>Розклад (Z-А)</target>
+        <source xml:lang="en">next run latest first</source>
+        <target>наступний запуск останніми спочатку</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.targetAscending">
-        <source xml:lang="en">Runs on (A-Z)</source>
-        <target>Запускається на (A-Z)</target>
+        <source xml:lang="en">A to Z</source>
+        <target>Від А до Я</target>
       </trans-unit>
       <trans-unit id="automations.modal.sort.targetDescending">
-        <source xml:lang="en">Runs on (Z-A)</source>
-        <target>Запускається на (Z-A)</target>
+        <source xml:lang="en">Z to A</source>
+        <target>Z до A</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.failed">
+        <source xml:lang="en">Failed</source>
+        <target>Не вдалося</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.needsInput">
+        <source xml:lang="en">Needs input</source>
+        <target>Потрібен вхід</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.none">
+        <source xml:lang="en">Never</source>
+        <target>Ніколи</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.running">
+        <source xml:lang="en">Running</source>
+        <target>Запуск</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.starting">
+        <source xml:lang="en">Starting</source>
+        <target>Початок</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.succeeded">
+        <source xml:lang="en">Succeeded</source>
+        <target>Успішно</target>
+      </trans-unit>
+      <trans-unit id="automations.modal.state.unknown">
+        <source xml:lang="en">Unknown</source>
+        <target>Невідомо</target>
       </trans-unit>
       <trans-unit id="automations.modal.target">
         <source xml:lang="en">Runs on</source>
         <target>Запускається на</target>
       </trans-unit>
       <trans-unit id="automations.modal.toggle">
-        <source xml:lang="en">Enable automation {0}</source>
-        <target>Увімкнути автоматизацію {0}</target>
+        <source xml:lang="en">Turn on automation {0}</source>
+        <target>Увімкніть автоматизацію {0}</target>
       </trans-unit>
     </body>
   </file>

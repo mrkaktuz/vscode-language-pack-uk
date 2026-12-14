@@ -2,6 +2,14 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file original="extensions/vscode.pdf-preview/bundle" source-language="en" datatype="plaintext" target-language="uk">
     <body>
+      <trans-unit id="++CODE++ccc395585d0d8a76f67e760ac8ea75be30d6156996cedf0d254c1e65d68ade08">
+        <source xml:lang="en">({0} of {1})</source>
+        <target>({0} з {1})</target>
+      </trans-unit>
+      <trans-unit id="++CODE++7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed">
+        <source xml:lang="en">Close</source>
+        <target>Закрити</target>
+      </trans-unit>
       <trans-unit id="++CODE++ac37b12500b2bdb42bbed91ea6dd2064e681f278a1297013659436782dff40f9">
         <source xml:lang="en">Enter the password of {0}.</source>
         <target>Введіть пароль для {0}.</target>
@@ -9,10 +17,6 @@
       <trans-unit id="++CODE++822b2ae4542bc74b8fccf9ec3e08408d33d35b919101760dc27e1ea7822f1818">
         <source xml:lang="en">Find</source>
         <target>Знайти</target>
-      </trans-unit>
-      <trans-unit id="++CODE++cd4bdd9e4be9597b6a743d0b19ec31144c28848770eba8843867164b43b8fac4">
-        <source xml:lang="en">Find in PDF</source>
-        <target>Знайти в PDF</target>
       </trans-unit>
       <trans-unit id="++CODE++5ece01f4db3e2b0ca6a80451c51a92e8940965469c77076eab1ce63e414709c4">
         <source xml:lang="en">Fit Page</source>
@@ -25,10 +29,6 @@
       <trans-unit id="++CODE++32db18febe30fbc73d30b8e1e1b0eb94917750532061e7531eeaf66b09e0266e">
         <source xml:lang="en">Go to Page</source>
         <target>Перейти на сторінку</target>
-      </trans-unit>
-      <trans-unit id="++CODE++ab6c18777ff6b7e6dcc0bdf4bcf24ba3ef7d18b8d4bfa4a1375de1ffc556c1f0">
-        <source xml:lang="en">Go to a section of the document</source>
-        <target>Перейдіть до розділу документа</target>
       </trans-unit>
       <trans-unit id="++CODE++c3444146c5b8dfa3333940d0bcea0ba77008104e3f053cdfe4195849e4927dde">
         <source xml:lang="en">Next Match</source>
@@ -45,6 +45,14 @@
       <trans-unit id="++CODE++c63ff39e1bb42433f5e4e571cc925001974ac4bb696ee6ebdc290ddb464755ae">
         <source xml:lang="en">PDF Zoom</source>
         <target>PDF Зум</target>
+      </trans-unit>
+      <trans-unit id="++CODE++0a30a815d67d7dd2018fe18f4e995a26f3b753369cd4327e9b6034b50a2cd153">
+        <source xml:lang="en">Page</source>
+        <target>Сторінка</target>
+      </trans-unit>
+      <trans-unit id="++CODE++dd85ddabd46fbbfc6525c895f7b774c0f7713ea8581dd6842ab1d8eb78486b18">
+        <source xml:lang="en">Page and Zoom</source>
+        <target>Сторінка та масштаб</target>
       </trans-unit>
       <trans-unit id="++CODE++502a79508657c705339bac0d2557f8cae4f9d6c9ba0821326c04871570b87e17">
         <source xml:lang="en">Page {0}</source>
@@ -82,9 +90,21 @@
         <source xml:lang="en">This document has no page {0}.</source>
         <target>Цей документ не має сторінки {0}.</target>
       </trans-unit>
-      <trans-unit id="++CODE++1909cfa1e350e463383bfbc900435c71b83fe3d357f80ce93f7f97dcc2f6eff2">
-        <source xml:lang="en">Type a page number between 1 and {0}</source>
-        <target>Введіть номер сторінки від 1 до {0}</target>
+      <trans-unit id="++CODE++509c517ede79fef060a5f3a109fd1f45951eef2c7970b25c20992011e36a4070">
+        <source xml:lang="en">Zoom</source>
+        <target>Zoom</target>
+      </trans-unit>
+      <trans-unit id="++CODE++5a982cf9dc11b4ec88b6151a75c4b45e269a5694c941c3c4c96689bed0c7d312">
+        <source xml:lang="en">Zoom In</source>
+        <target>Збільшити</target>
+      </trans-unit>
+      <trans-unit id="++CODE++24649ee0c7a92fd868db079f46ef6b58509081e8b0e8b9ed929606f33c62831d">
+        <source xml:lang="en">Zoom Out</source>
+        <target>Зменшити масштаб</target>
+      </trans-unit>
+      <trans-unit id="++CODE++af1ab9abc91ad3998b7fb04d2a0578131a7fec67b9298f756c0fc2eeed5c393c">
+        <source xml:lang="en">of {0}</source>
+        <target>з {0}</target>
       </trans-unit>
       <trans-unit id="++CODE++9fea8201753aa74d07526b957c3b193baf893f3246074b750a113588c55dedc7">
         <source xml:lang="en">{0} of {1}</source>
@@ -126,28 +146,24 @@
         <source xml:lang="en">Provides a built-in preview for PDF files.</source>
         <target>Надає вбудований попередній перегляд для PDF-файлів.</target>
       </trans-unit>
-      <trans-unit id="command.saveAs">
-        <source xml:lang="en">Save As...</source>
-        <target>Зберегти як...</target>
-      </trans-unit>
       <trans-unit id="command.selectZoom">
         <source xml:lang="en">Select Zoom Level...</source>
         <target>Виберіть рівень масштабування...</target>
       </trans-unit>
       <trans-unit id="customEditor.accessibilityHelpContent">
-        <source xml:lang="en">The PDF preview shows the pages of a PDF file. You can read and select their text and follow links. The commands of the preview are in the status bar, in the editor title and in the Command Palette:
-- Find&lt;keybinding:pdfPreview.find&gt; searches the whole document and shows the number of matches. Press Enter for the next match and Escape to close the find input.
+        <source xml:lang="en">The PDF preview shows the pages of a PDF file. You can read and select their text and follow links. The commands of the preview are in the status bar, in the editor title, in the toolbar at the bottom of the preview and in the Command Palette:
+- Find&lt;keybinding:pdfPreview.find&gt; opens the find widget at the top of the preview. It searches the whole document and shows the number of matches. Press Enter for the next match, Shift+Enter for the previous one and Escape to close the find widget.
 - Find Next&lt;keybinding:pdfPreview.findNext&gt; and Find Previous&lt;keybinding:pdfPreview.findPrevious&gt; continue the last search.
-- Go to Page&lt;keybinding:pdfPreview.goToPage&gt; moves to a page by its number or label.
-- Go to Section&lt;keybinding:pdfPreview.goToSection&gt; moves to a section of the document's outline.
-- Select Zoom Level&lt;keybinding:pdfPreview.selectZoom&gt;, Zoom In&lt;keybinding:pdfPreview.zoomIn&gt; and Zoom Out&lt;keybinding:pdfPreview.zoomOut&gt; change the size of the pages.
+- Go to Page&lt;keybinding:pdfPreview.goToPage&gt; moves the focus to the page number in the toolbar. Type the number or the label of a page and press Enter to go there, or press Escape to return to the document.
+- Go to Symbol in Editor&lt;keybinding:workbench.action.gotoSymbol&gt; lists the sections of the document's outline and moves to the one you pick. Go to Section in the editor title does the same. The Outline view and the breadcrumbs show the sections too, with the section of the current page.
+- Select Zoom Level&lt;keybinding:pdfPreview.selectZoom&gt;, Zoom In&lt;keybinding:pdfPreview.zoomIn&gt; and Zoom Out&lt;keybinding:pdfPreview.zoomOut&gt; change the size of the pages. The toolbar has them too: press Tab from the page number to reach them.
 - Save As&lt;keybinding:workbench.action.files.saveAs&gt; saves a copy of the file.</source>
-        <target>Попередній перегляд PDF показує сторінки PDF-файлу. Ви можете читати та вибирати їхній текст і переходити за посиланнями. Команди попереднього перегляду знаходяться в рядку стану, у заголовку редактора та в палітрі команд:
-- Знайти&lt;keybinding:pdfPreview.find&gt; шукає в усьому документі та показує кількість збігів. Натисніть Enter для наступного збігу та Escape, щоб закрити поле вводу пошуку.
-- Знайти наступне&lt;keybinding:pdfPreview.findNext&gt; і Знайти попереднє&lt;keybinding:pdfPreview.findPrevious&gt; продовжують останній пошук.
-- Перейти до сторінки&lt;keybinding:pdfPreview.goToPage&gt; переходить до сторінки за її номером або міткою.
-- Перейти до розділу&lt;keybinding:pdfPreview.goToSection&gt; переходить до розділу структури документа.
-- Вибрати рівень збільшення&lt;keybinding:pdfPreview.selectZoom&gt;, Збільшити&lt;keybinding:pdfPreview.zoomIn&gt; і Зменшити&lt;keybinding:pdfPreview.zoomOut&gt; змінюють розмір сторінок.
+        <target>Попередній перегляд PDF показує сторінки PDF-файлу. Ви можете читати та вибирати їхній текст і переходити за посиланнями. Команди перегляду знаходяться в рядку стану, у заголовку редактора, на панелі інструментів внизу перегляду та в палітрі команд:
+- Знайти&lt;keybinding:pdfPreview.find&gt; відкриває віджет пошуку вгорі перегляду. Він шукає в усьому документі та показує кількість збігів. Натисніть Enter для наступного збігу, Shift+Enter для попереднього та Escape, щоб закрити віджет пошуку.
+- Знайти наступний&lt;keybinding:pdfPreview.findNext&gt; та Знайти попередній&lt;keybinding:pdfPreview.findPrevious&gt; продовжують останній пошук.
+- Перейти до сторінки&lt;keybinding:pdfPreview.goToPage&gt; переміщує фокус на номер сторінки в панелі інструментів. Введіть номер або назву сторінки та натисніть Enter, щоб перейти туди, або натисніть Escape, щоб повернутися до документа.
+- Перейти до символу в редакторі&lt;keybinding:workbench.action.gotoSymbol&gt; перераховує розділи структури документа та переміщає до вибраного вами. Перейти до розділу в заголовку редактора робить те ж саме. Вид структури та хлібні крихти також показують розділи, включаючи розділ поточної сторінки.
+- Вибрати рівень масштабування&lt;keybinding:pdfPreview.selectZoom&gt;, Масштабувати вгору&lt;keybinding:pdfPreview.zoomIn&gt; та Масштабувати вниз&lt;keybinding:pdfPreview.zoomOut&gt; змінюють розмір сторінок. Панель інструментів також має їх: натисніть Tab з номера сторінки, щоб дістатися до них.
 - Зберегти як&lt;keybinding:workbench.action.files.saveAs&gt; зберігає копію файлу.</target>
       </trans-unit>
       <trans-unit id="command.zoomIn">
